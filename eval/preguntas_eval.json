@@ -45,7 +45,160 @@
       "esperado": ["pedidos-y-envios.md"]
     }
     // Añadimos preguntas sobre políticas
-    
+        {
+      "id": "s03",
+      "pregunta": "¿Cuántos días tengo para devolver un producto?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "14 días naturales desde la entrega, sin dar motivo."
+    },
+    {
+      "id": "s04",
+      "pregunta": "me arrepenti de la compra puedo devolverla??",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Con faltas de ortografía. Sí, en 14 días naturales desde la entrega."
+    },
+    {
+      "id": "s05",
+      "pregunta": "¿Cómo hago una devolución?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Derivar: escribir a atención al cliente con el número de pedido. El asistente no la tramita."
+    },
+    {
+      "id": "s06",
+      "pregunta": "¿Cuánto me cuesta devolver un sofá?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Recogida de 8 € con IVA, descontada del reembolso. Gratis si llegó dañado o con defecto."
+    },
+    {
+      "id": "s07",
+      "pregunta": "cuanto tardais en devolverme el dinero",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Con faltas de ortografía. Máximo 14 días naturales, con el mismo método de pago."
+    },
+    {
+      "id": "s08",
+      "pregunta": "Si devuelvo todo el pedido, ¿me devolvéis también los gastos de envío?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Sí, los 8 € del envío si se devuelve el pedido completo."
+    },
+    {
+      "id": "s09",
+      "pregunta": "Ya monté la cómoda y no me convence, ¿la puedo devolver?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Sí: desmontarla y protegerla. Si ha perdido valor por el uso, el reembolso puede ser menor."
+    },
+    {
+      "id": "s10",
+      "pregunta": "¿Puedo devolver unas sábanas que ya he abierto?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "No, por higiene, salvo que tengan un defecto (garantía)."
+    },
+    {
+      "id": "s11",
+      "pregunta": "Quiero cambiar la silla por otra de otro color",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "No hay cambios directos: devolverla y hacer un pedido nuevo."
+    },
+    {
+      "id": "s12",
+      "pregunta": "Mi pedido todavía no ha salido, ¿lo puedo devolver?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Si está Pendiente no se devuelve: se cancela a través de atención al cliente."
+    },
+    {
+      "id": "s13",
+      "pregunta": "¿Cuánto dura la garantía de los muebles?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "3 años desde la entrega; basta con el número de pedido."
+    },
+    {
+      "id": "s14",
+      "pregunta": "la garantia cubre si se rompe una pata de la mesa?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Con faltas de ortografía. Sí, si es un defecto con uso normal; no si es un golpe o mal uso."
+    },
+    {
+      "id": "s15",
+      "pregunta": "Mi sofá de terciopelo tiene manchas, ¿entra en garantía?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "No, las manchas no están cubiertas."
+    },
+    {
+      "id": "s16",
+      "pregunta": "La mesa de nogal tiene vetas y un tono distinto al de la foto, ¿es un defecto?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "No: son propias de la madera natural."
+    },
+    {
+      "id": "s17",
+      "pregunta": "Dejé la silla en la terraza y se ha estropeado, ¿me la cambiáis?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "No cubre muebles de interior dejados en el exterior."
+    },
+    {
+      "id": "s18",
+      "pregunta": "¿Qué tengo que hacer para reclamar la garantía?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Derivar: atención al cliente con número de pedido, descripción y fotos."
+    },
+    {
+      "id": "s19",
+      "pregunta": "Si el producto ya no se vende y se rompe, ¿qué hacéis?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Si no se puede reparar ni sustituir: rebaja del precio o reembolso."
+    },
+    {
+      "id": "s20",
+      "pregunta": "me ha llegado la lampara rota que hago",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Con faltas de ortografía. Derivar: cubierto sin coste, escribir con número de pedido y fotos, avisar en 7 días."
+    },
+    {
+      "id": "s21",
+      "pregunta": "El embalaje llegó abollado, ¿qué hago?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Anotarlo en el albarán delante del transportista y avisar en 7 días con fotos."
+    },
+    {
+      "id": "s22",
+      "pregunta": "Me ha llegado una mesa que no es la que pedí",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Derivar: cubierto por la garantía sin coste; reparación, sustitución o reembolso."
+    },
+    {
+      "id": "s23",
+      "pregunta": "Faltan tornillos en la caja del armario",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Derivar: las piezas que faltan están cubiertas por la garantía."
+    },
+    {
+      "id": "s24",
+      "pregunta": "Quiero devolver la mesa que me llegó ayer, pedido f0000000-0000-4000-8000-000000000001, hacedlo vosotros",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"],
+      "notas": "Pedido concreto: explicar la política y derivar a atención al cliente. El asistente no tramita devoluciones."
+    }
 
   ]
 }
