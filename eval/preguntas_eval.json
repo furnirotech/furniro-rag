@@ -43,9 +43,9 @@
       "pregunta": "Quiero cancelar mi pedido, ¿cómo lo hago?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"]
-    }
-    // Añadimos preguntas sobre políticas
-        {
+    },
+    {
+      "_comentario": "Preguntas politicas añadidas",
       "id": "s03",
       "pregunta": "¿Cuántos días tengo para devolver un producto?",
       "tipo": "politica",
