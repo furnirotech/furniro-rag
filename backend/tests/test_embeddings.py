@@ -1,0 +1,41 @@
+from types import SimpleNamespace
+
+from conftest import FakeEmbedding
+from embeddings import OpenAICompatibleEmbeddingFunction
+from vector_store import VectorStore
+
+
+class FakeEmbeddingsAPI:
+    """Mimics client.embeddings.create: one vector per text, returned shuffled."""
+
+    def __init__(self):
+        self.calls = []
+        self.embeddings = SimpleNamespace(create=self._create)
+
+    def _create(self, model, input):
+        self.calls.append(len(input))
+        data = [
+            SimpleNamespace(index=i, embedding=[float(len(t)), 1.0])
+            for i, t in enumerate(input)
+        ]
+        return SimpleNamespace(data=list(reversed(data)))
+
+
+def test_api_embeddings_keep_order_and_batch():
+    ef = OpenAICompatibleEmbeddingFunction("gemini-embedding-001", "k", "http://x/v1/")
+    api = FakeEmbeddingsAPI()
+    ef.client = api  # type: ignore[assignment]
+    texts = ["a" * n for n in range(1, 251)]
+    vectors = ef(texts)
+    assert [v[0] for v in vectors] == [float(n) for n in range(1, 251)]
+    assert api.calls == [100, 100, 50]
+
+
+def test_changing_embeddings_rebuilds_the_index(tmp_path):
+    path = str(tmp_path / "chroma")
+    store = VectorStore(path, FakeEmbedding(), embedding_signature="gemini:a")
+    store.policies.add(ids=["1"], documents=["envío gratis"])
+    same = VectorStore(path, FakeEmbedding(), embedding_signature="gemini:a")
+    assert same.policies.count() == 1
+    other = VectorStore(path, FakeEmbedding(), embedding_signature="gemini:b")
+    assert other.policies.count() == 0

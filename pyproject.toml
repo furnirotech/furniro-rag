@@ -1,0 +1,83 @@
+[project]
+name = "furniro-rag-starter"
+version = "0.1.0"
+description = "Asistente de atención al cliente con RAG para la tienda Furniro (bootcamp DS)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "chromadb>=1.0.15",
+    "openai>=1.99",
+    "fastapi>=0.116.1",
+    "uvicorn>=0.35.0",
+    "python-dotenv>=1.1.1",
+]
+
+[project.optional-dependencies]
+# Local embedding models (experiments only: PyTorch needs ~1 GB of RAM)
+local-embeddings = ["sentence-transformers>=5.0.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers",
+    "--disable-warnings",
+    "--color=yes"
+]
+markers = [
+    "unit: marks tests as unit tests",
+    "integration: marks tests as integration tests",
+    "api: marks tests as API tests",
+    "slow: marks tests as slow running",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.1",
+    "httpx>=0.25.0",
+    "black>=25.1.0",
+    "flake8>=7.3.0",
+    "isort>=6.0.1",
+    "mypy>=1.17.1",
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+known_first_party = ["backend"]
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503"]
+exclude = [".git", "__pycache__", ".venv", "build", "dist"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_configs = true
+exclude = ["build", "dist", ".venv"]

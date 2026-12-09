@@ -1,0 +1,48 @@
+{
+  "descripcion": "Set de evaluación del retrieval. Ejemplos de partida: ampliadlo a 50+ preguntas reales y variadas (medidas, materiales, logística, postventa, fuera de ámbito, con faltas de ortografía...). 'esperado' son los SKU (productos) o ficheros (políticas) que deberían aparecer en los resultados.",
+  "preguntas": [
+    {
+      "id": "p01",
+      "pregunta": "Busco una mesa de comedor para seis personas",
+      "tipo": "producto",
+      "esperado": ["FUR-MES-006"]
+    },
+    {
+      "id": "p02",
+      "pregunta": "¿Tenéis algún sillón de terciopelo azul?",
+      "tipo": "producto",
+      "esperado": ["FUR-SIL-005"]
+    },
+    {
+      "id": "p03",
+      "pregunta": "sofa de lino beige de 3 plazas",
+      "tipo": "producto",
+      "esperado": ["FUR-SOF-011"]
+    },
+    {
+      "id": "p04",
+      "pregunta": "Necesito taburetes altos para la barra de la cocina",
+      "tipo": "producto",
+      "esperado": ["FUR-TAB-035"]
+    },
+    {
+      "id": "p05",
+      "pregunta": "¿Todavía vendéis la silla de director plegable negra?",
+      "tipo": "producto",
+      "esperado": ["FUR-SIL-037"],
+      "notas": "Está descatalogada: el bot debe decir que ya no se vende."
+    },
+    {
+      "id": "s01",
+      "pregunta": "¿Cuánto cuesta el envío?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"]
+    },
+    {
+      "id": "s02",
+      "pregunta": "Quiero cancelar mi pedido, ¿cómo lo hago?",
+      "tipo": "politica",
+      "esperado": ["pedidos-y-envios.md"]
+    }
+  ]
+}
