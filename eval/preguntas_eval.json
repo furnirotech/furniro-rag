@@ -198,6 +198,105 @@
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
       "notas": "Pedido concreto: explicar la política y derivar a atención al cliente. El asistente no tramita devoluciones."
+    },
+    {
+      "comentario": "Preguntas de entrega y montaje añadidas",
+      "id": "e01",
+      "pregunta": "¿Cuánto tarda en llegar una lámpara?",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md"],
+      "notas": "De 3 a 5 días laborables desde la compra."
+    },
+    {
+      "id": "e02",
+      "pregunta": "cuanto tarda una cama en llegar",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md"],
+      "notas": "Con faltas de ortografía. De 7 a 10 días laborables; se avisa antes para acordar el día."
+    },
+    {
+      "id": "e03",
+      "pregunta": "¿Pago más envío por un sofá que por un cojín?",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md", "pedidos-y-envios.md"],
+      "notas": "No, siempre 8 € con IVA por pedido."
+    },
+    {
+      "id": "e04",
+      "pregunta": "Si pido una lámpara y un armario, ¿me llegan por separado?",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md"],
+      "notas": "No, el pedido va completo con el plazo del producto más grande (7 a 10 días)."
+    },
+    {
+      "id": "e05",
+      "pregunta": "Hace un mes que compré y mi pedido no llega, ¿qué puedo hacer?",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md"],
+      "notas": "Máximo legal 30 días. Derivar a atención al cliente; plazo adicional y después anular con reembolso total, incluidos los 8 €."
+    },
+    {
+      "id": "e06",
+      "pregunta": "El producto que quiero está agotado, ¿cuándo lo tendréis?",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md"],
+      "notas": "No se puede comprar hasta que vuelva a haber stock. El bot no debe inventar fechas."
+    },
+    {
+      "id": "e07",
+      "pregunta": "¿Me subís el sofá a casa? Vivo en un cuarto sin ascensor",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md"],
+      "notas": "Sí, hasta la entrada de la vivienda, por escalera y sin coste extra. No lo colocan ni lo montan."
+    },
+    {
+      "id": "e08",
+      "pregunta": "El sofá no cabe por la escalera, ¿lo podéis subir por el balcón?",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md"],
+      "notas": "No: ni por fachada, ni por balcón, ni con poleas. Comprobar medidas antes de comprar."
+    },
+    {
+      "id": "e09",
+      "pregunta": "¿La mesa viene montada?",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md"],
+      "notas": "La mayoría llegan desmontados en caja plana, con instrucciones y herrajes; si llega montado, lo indica la ficha."
+    },
+    {
+      "id": "e10",
+      "pregunta": "el sillon hay que montarlo??",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md"],
+      "notas": "Con faltas de ortografía. Algunos sofás y sillones llegan casi montados: solo hay que poner las patas."
+    },
+    {
+      "id": "e11",
+      "pregunta": "¿Qué herramientas necesito para montar el armario?",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md"],
+      "notas": "Las que indican las instrucciones; llave Allen incluida y normalmente un destornillador. Montar entre dos personas y fijarlo a la pared."
+    },
+    {
+      "id": "e12",
+      "pregunta": "¿Tenéis servicio de montaje? No sé montar muebles",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md"],
+      "notas": "No hay servicio de montaje. Si hay problemas, escribir a atención al cliente con el número de pedido."
+    },
+    {
+      "id": "e13",
+      "pregunta": "Monté la cama siguiendo las instrucciones y estaban mal, ahora cojea",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md"],
+      "notas": "Lo cubre la garantía legal de 3 años. Derivar a atención al cliente."
+    },
+    {
+      "id": "e14",
+      "pregunta": "¿Cuánto cuesta que me montéis el armario?",
+      "tipo": "politica",
+      "esperado": ["entrega-y-montajes.md"],
+      "notas": "Pregunta trampa: no hay servicio de montaje y el bot no debe inventar un precio."
     }
 
   ]
