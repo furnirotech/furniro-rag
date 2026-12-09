@@ -58,14 +58,41 @@ class ProductSearchTool(Tool):
                             "description": "Qué busca el cliente, en lenguaje natural",
                         },
                         "category": category_param,
+                        "min_price": {
+                        "type": "number",
+                        "description": (
+                            "Precio mínimo en euros, IVA incluido. Úsalo si el cliente dice "
+                            "'desde', 'a partir de', 'más de', 'inferior', 'inferior a' o 'mínimo' (opcional)"
+                        ),
+                    },
+                    "max_price": {
+                        "type": "number",
+                        "description": (
+                            "Precio máximo en euros, IVA incluido. Úsalo si el cliente dice "
+                            "'hasta', 'menos de', 'por debajo de', 'máximo', 'superior' o 'superior a'  (opcional)"
+                        ),
+                    },
                     },
                     "required": ["query"],
                 },
             },
         }
 
-    def execute(self, query: str, category: Optional[str] = None) -> str:
-        results = self.store.search_products(query=query, category=category)
+    def execute(
+    self,
+    query: str,
+    category: Optional[str] = None,
+    min_price: Optional[float] = None,
+    max_price: Optional[float] = None,
+) -> str:
+        if min_price is not None and max_price is not None and min_price > max_price:
+            return "El precio mínimo no puede ser mayor que el máximo."
+        results = self.store.search_products(
+            query=query,
+            category=category,
+            min_price=min_price,
+            max_price=max_price,
+        )
         if results.error:
             return results.error
         if results.is_empty():
