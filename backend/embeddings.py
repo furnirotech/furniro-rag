@@ -36,9 +36,16 @@ class OpenAICompatibleEmbeddingFunction(EmbeddingFunction):
         for start in range(0, len(texts), BATCH_SIZE):
             batch = texts[start : start + BATCH_SIZE]
             response = self._create_with_retry(batch)
-            # keep the API's order (it returns an index per item)
-            for item in sorted(response.data, key=lambda d: d.index):
-                vectors.append(item.embedding)
+            data = list(response.data)
+            if len(data) != len(batch):
+                raise RuntimeError(
+                    f"Embeddings API returned {len(data)} vectors for {len(batch)} texts"
+                )
+            # OpenAI returns an index per item; Gemini's endpoint may leave it
+            # as None, in which case the response order is the input order.
+            if all(item.index is not None for item in data):
+                data.sort(key=lambda d: d.index)
+            vectors.extend(item.embedding for item in data)
         return vectors  # type: ignore[return-value]
 
     def _create_with_retry(self, batch: List[str], attempts: int = 3) -> Any:
