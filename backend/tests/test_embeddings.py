@@ -31,6 +31,23 @@ def test_api_embeddings_keep_order_and_batch():
     assert api.calls == [100, 100, 50]
 
 
+def test_api_embeddings_without_index_keep_response_order():
+    """Gemini's OpenAI-compatible endpoint returns index=None."""
+
+    def create(model, input):
+        return SimpleNamespace(
+            data=[
+                SimpleNamespace(index=None, embedding=[float(len(t)), 1.0])
+                for t in input
+            ]
+        )
+
+    ef = OpenAICompatibleEmbeddingFunction("gemini-embedding-001", "k", "http://x/v1/")
+    ef.client = SimpleNamespace(embeddings=SimpleNamespace(create=create))  # type: ignore[assignment]
+    vectors = ef(["a", "bbb", "cc"])
+    assert [v[0] for v in vectors] == [1.0, 3.0, 2.0]
+
+
 def test_changing_embeddings_rebuilds_the_index(tmp_path):
     path = str(tmp_path / "chroma")
     store = VectorStore(path, FakeEmbedding(), embedding_signature="gemini:a")
