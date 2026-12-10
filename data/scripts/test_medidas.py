@@ -1,4 +1,4 @@
-"""Tests sin red ni IA de medidas.py y enriquecimiento.py.
+"""Tests sin red ni IA de medidas.py.
 
 uv run pytest data/scripts
 """
@@ -11,7 +11,6 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import enriquecimiento as en  # noqa: E402
 import medidas as md  # noqa: E402
 
 COLUMNAS_FASE1 = [
@@ -29,7 +28,7 @@ def producto(nombre, sku="FUR-NEW-001", **campos):
 
 
 class IAFalsa:
-    """Elige siempre `respuesta` (si está entre los candidatos) y anota las llamadas."""
+    """Elige `respuesta` si está entre los candidatos y anota las llamadas."""
 
     def __init__(self, respuesta=None, probabilidad=0.9):
         self.respuesta, self.probabilidad, self.llamadas = respuesta, probabilidad, []
@@ -37,30 +36,35 @@ class IAFalsa:
     def __call__(self, url, candidatos):
         self.llamadas.append(sorted(candidatos.values()))
         objeto = self.respuesta if self.respuesta in candidatos.values() else None
-        objeto = objeto or next(iter(candidatos.values()))
-        return objeto, "", self.probabilidad
+        return objeto or next(iter(candidatos.values())), "", self.probabilidad
 
 
-def correr(filas, descripciones=None, ia=None, correcciones=None):
+def correr(filas, descripciones=None, ia=None):
     fase1 = pd.DataFrame(filas, columns=COLUMNAS_FASE1)
     fotos = {f["id"]: "http://foto" for f in filas}
     return md.procesar(
         fase1,
         descripciones or {},
         fotos,
-        md.leer(md.OBJETOS_PATH),
-        correcciones or {},
+        md.leer_subtipos(),
+        md.leer_descripciones_ia(),
         ia,
     )
 
 
 def test_fase1_decide_sin_ia():
     df, _ = correr(
-        [producto("Sofá Niebla", plazas="3", forma_sofa="lineal")],
-        ia=IAFalsa(),
+        [producto("Sofá Niebla", plazas="3", forma_sofa="lineal")], ia=IAFalsa()
     )
     assert df.loc[0, "objeto"] == "sofa_3_plazas"
     assert "objeto:fase1" in df.loc[0, "fuente"]
+
+
+def test_medidas_salen_de_referencias_subtipo():
+    df, _ = correr([producto("Sofá Niebla", plazas="3", forma_sofa="lineal")])
+    ref = md.leer_subtipos()["sofa_3_plazas"]
+    assert [df.loc[0, k] for k in md.MEDIDAS] == [ref[k] for k in md.MEDIDAS]
+    assert "largo_cm:referencia_contrastada" in df.loc[0, "fuente"]
 
 
 def test_la_ia_solo_elige_entre_los_candidatos():
@@ -107,6 +111,13 @@ def test_medidas_de_la_fase1_no_se_tocan():
     assert "largo_cm:referencia" not in fila["fuente"]
 
 
+def test_fase1_no_se_modifica():
+    fase1 = pd.DataFrame([producto("Cojín Coral")], columns=COLUMNAS_FASE1)
+    copia = fase1.copy()
+    md.procesar(fase1, {}, {}, md.leer_subtipos(), {}, None)
+    pd.testing.assert_frame_equal(fase1, copia)
+
+
 def test_conjunto_se_desglosa_por_piezas():
     fila = producto(
         "Conjunto Bali",
@@ -116,47 +127,29 @@ def test_conjunto_se_desglosa_por_piezas():
     )
     df, _ = correr([fila])
     piezas = json.loads(df.loc[0, "componentes"])
-    assert piezas["sillon_exterior"]["unidades"] == 2
-    assert piezas["sofa_exterior_2_plazas"]["largo_cm"] == 150
+    assert piezas["sillón"]["unidades"] == 2
+    assert piezas["sofá 2 plazas"]["largo_cm"] == 150
     assert df.loc[0, "largo_cm"] == "" and not df.loc[0, "revisar"]
 
 
 def test_conjunto_con_otro_numero_de_piezas_se_marca():
-    fila = producto("Sillones Cuerda", es_conjunto="si", num_piezas="3")
-    df, _ = correr([fila])
+    df, _ = correr([producto("Sillones Cuerda", es_conjunto="si", num_piezas="3")])
     assert "piezas" in df.loc[0, "revisar"]
-
-
-def test_correccion_manual_gana_y_no_llama_a_la_ia():
-    ia = IAFalsa()
-    corr = {"FUR-NEW-001": {"objeto": "sofa_2_plazas"}}
-    df, _ = correr([producto("Sofá Otoño")], ia=ia, correcciones=corr)
-    assert df.loc[0, "objeto"] == "sofa_2_plazas" and not ia.llamadas
 
 
 def test_producto_nuevo_de_tipo_desconocido():
     ia = IAFalsa("espejo_rectangular")
     df, _ = correr([producto("Biombo Kioto")], ia=ia)
     assert df.loc[0, "objeto"] == "espejo_rectangular"
-    assert "no está en objeto.csv" in df.loc[0, "revisar"]
-    assert "sillon_exterior" not in ia.llamadas[0]  # las piezas no son candidatas
+    assert "no está en REGLAS" in df.loc[0, "revisar"]
 
 
-def test_objeto_csv_coherente():
-    objetos = md.leer(md.OBJETOS_PATH)
-    nombres = set(objetos["objeto"])
-    assert objetos["description"].is_unique and objetos["objeto"].is_unique
-    for comp in objetos["componentes"]:
-        for trozo in filter(None, (t.strip() for t in comp.split(";"))):
-            assert trozo.split()[0] in nombres
-    assert all(
-        objetos.loc[objetos["componentes"] == "", c].ne("").all() for c in md.MEDIDAS
-    )
-
-
-def test_enriquecimiento_un_candidato_no_mira_la_foto():
-    cands = en.catalogo(en.cargar_objetos(), solo={"cuna"})
-    assert en.elegir_objeto("url-que-no-existe", cands)[0] == "cuna"
+def test_reglas_y_referencias_coherentes():
+    subtipos = md.leer_subtipos()
+    sin_conjuntos = set(md.REGLAS) - set(md.CONJUNTOS)
+    assert sin_conjuntos <= set(subtipos)  # todos los subtipos tienen medidas
+    assert set(md.CONJUNTOS) <= set(md.REGLAS)
+    assert all(float(r["largo_cm"]) >= float(r["ancho_cm"]) for r in subtipos.values())
 
 
 @pytest.mark.skipif(not md.FASE1_PATH.exists(), reason="falta data/procesado/fase1.csv")
@@ -166,8 +159,8 @@ def test_catalogo_actual_sin_ia():
         md.leer(md.FASE1_PATH),
         dict(zip(productos["id"], productos["description"])),
         {},
-        md.leer(md.OBJETOS_PATH),
-        {},
+        md.leer_subtipos(),
+        md.leer_descripciones_ia(),
         None,
     )
     assert len(df) == 80 and not avisos
