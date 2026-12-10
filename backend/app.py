@@ -11,11 +11,13 @@ from typing import List, Optional
 from config import config
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from rag_system import RAGSystem
 from security import require_api_key
+
+from rate_limits import RateLimiter
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("api")
@@ -114,6 +116,27 @@ class DevStaticFiles(StaticFiles):
         if isinstance(response, FileResponse):
             response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
         return response
+
+limiter = RateLimiter(
+    max_requests=config.RATE_LIMIT_MAX,          # HAY QUE DECIDIRLO
+    window_seconds=config.RATE_LIMIT_WINDOW,    # HAY QUE DECIDIRLO
+)
+
+@app.middleware("http")
+async def rate_limit_mw(request, call_next):
+    path = request.url.path
+    if path == "/health" or not path.startswith("/api/"):
+        return await call_next(request)          # libre: health-check y estáticos
+
+    key = request.headers.get("x-api-key") or (request.client.host if request.client else "?")
+    if not limiter.allow(key):
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Demasiadas peticiones, inténtalo más tarde"},
+            headers={"Retry-After": str(int(limiter.window))},   
+        )
+    return await call_next(request)
+
 
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
