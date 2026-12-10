@@ -1,0 +1,81 @@
+﻿id,sku,nombre,categoria,largo_cm,alto_cm,ancho_cm,plazas,forma_sofa,es_conjunto,num_piezas,piezas,materiales,colores,peso_kg,montaje,fuente
+d0000000-0000-4000-8000-000000000001,FUR-SIL-001,Silla Nora,Sillas,,,,,,no,,,"{""pata"": ""Madera""}","{""asiento"": ""Blanco""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000002,FUR-SIL-002,Silla Leviosa,Sillas,,,,,,no,,,"{""cuerpo"": ""Tela / Lino""}","{""cuerpo"": ""Gris""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000003,FUR-TAB-003,Taburete Lolito,Sillas,,,,,,no,,,"{""cuerpo"": ""Madera""}","{""cuerpo"": ""Madera natural""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000004,FUR-SIL-004,Silla Respira,Sillas,,,,,,no,,,"{""pata"": ""Madera""}","{""cuerpo"": ""Blanco""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000005,FUR-SIL-005,Sillón Grifo,Sillas,,,,,,no,,,"{""cuerpo"": ""Terciopelo / Borreguito""}","{""cuerpo"": ""Azul""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000006,FUR-MES-006,Mesa Asgaard,Mesas,,,,6,,no,,,,,,si,plazas:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000007,FUR-MES-007,Mesa Nube,Mesas,,,,,,no,,,"{""cuerpo"": ""Madera""}","{""cuerpo"": ""Marrón""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000008,FUR-MES-008,Mesa Pingky,Mesas,,,,,,no,,,"{""cuerpo"": ""Madera""}",,,si,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000009,FUR-MES-009,Mesa Potty,Mesas,,,,4,,no,,,,"{""cuerpo"": ""Blanco""}",,si,plazas:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000010,FUR-ESC-010,Escritorio Bolt,Mesas,,,,2,,no,,,,"{""cuerpo"": ""Blanco""}",,si,plazas:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000011,FUR-SOF-011,Sofá Asgaard,Sofás,,,,3,lineal,no,,,"{""cuerpo"": ""Tela / Lino""}","{""cuerpo"": ""Beige / Crudo""}",,si,plazas:descripcion; forma_sofa:regla_tipo; materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000012,FUR-SOF-012,Sofá Kimbra,Sofás,,,,,chaise_longue,no,,,,"{""cuerpo"": ""Blanco""}",,si,forma_sofa:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000013,FUR-SOF-013,Sofá Bubble,Sofás,,,,2,lineal,no,,,"{""cuerpo"": ""Tela / Lino""}","{""cuerpo"": ""Multicolor""}",,si,plazas:descripcion; forma_sofa:regla_tipo; materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000014,FUR-SOF-014,Sofá Tortuga,Sofás,,,,,rinconera,no,,,,"{""cuerpo"": ""Gris""}",,si,forma_sofa:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000015,FUR-LAM-015,Lámpara Syltherine,Lámparas,,,,,,no,,,"{""cuerpo"": ""Mimbre / Ratán / Yute""}",,,si,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000016,FUR-LAM-016,Lámpara Luna,Lámparas,,,,,,no,,,,"{""cuerpo"": ""Blanco""}",,si,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000017,FUR-LAM-017,Lámpara Faro,Lámparas,,,,,,no,,,,"{""pantalla"": ""Blanco""}",,si,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000018,FUR-FLE-018,Flexo Duna,Lámparas,,,,,,no,,,,"{""brazo"": ""Negro""}",,si,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000019,FUR-CAM-019,Cama Ottawa,Dormitorio,,,,,,no,,,"{""cabecero"": ""Tela / Lino""}",,,si,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000020,FUR-BAN-020,Banco Kioto,Dormitorio,,,,,,no,,,,"{""cuerpo"": ""Blanco""}",,si,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000021,FUR-COM-021,Cómoda Oslo,Dormitorio,,,,,,no,,,"{""cuerpo"": ""Madera""}","{""cuerpo"": ""Madera natural""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000022,FUR-FUN-022,Funda nórdica Nilo,Dormitorio,,,,,,no,,,,"{""cuerpo"": ""Rosa"", ""estampado"": ""Multicolor""}",,no,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000023,FUR-ESP-023,Espejo Sol,Decoración,,,,,,no,,,"{""cuerpo"": ""Cristal / Espejo"", ""marco"": ""Madera""}","{""marco"": ""Madera natural""}",,no,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000024,FUR-JAR-024,Jarrón Brisa,Decoración,,,,,,no,,,"{""cuerpo"": ""Cerámica""}","{""cuerpo"": ""Blanco""}",,no,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000025,FUR-COJ-025,Cojín Coral,Decoración,45,45,,,,no,,,"{""cuerpo"": ""Tela / Lino""}",,,no,largo_cm:descripcion; alto_cm:descripcion; materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000026,FUR-ALF-026,Alfombra Sahara,Decoración,230,,160,,,no,,,"{""cuerpo"": ""Mimbre / Ratán / Yute""}",,,no,largo_cm:descripcion; ancho_cm:descripcion; materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000027,FUR-TAZ-027,Taza Muggo,Decoración,,,,,,no,,,"{""cuerpo"": ""Cerámica""}","{""interior"": ""Azul""}",,no,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000028,FUR-EST-028,Estantería Lira,Decoración,,,,,,no,,,"{""cuerpo"": ""Metal""}","{""cuerpo"": ""Negro""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000029,FUR-SOF-029,Sofá Chester,Sofás,,,,3,lineal,no,,,,"{""cuerpo"": ""Blanco""}",,si,plazas:descripcion; forma_sofa:regla_tipo; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000030,FUR-SOF-030,Sofá Otoño,Sofás,,,,,,no,,,"{""cuerpo"": ""Piel / Polipiel""}","{""cuerpo"": ""Terracota / Mostaza""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000031,FUR-CON-031,Conjunto Bali,Sofás,,,,,,si,4,sofá; sillón x2; mesa,,,,si,es_conjunto:descripcion; num_piezas:descripcion; piezas:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000032,FUR-SIL-032,Sillones Cuerda,Sofás,,,,,,si,2,sillón x2,"{""cuerpo"": ""Madera"", ""cuerda"": ""Cuerda trenzada""}",,,si,es_conjunto:descripcion; num_piezas:descripcion; piezas:descripcion; materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000033,FUR-SIL-033,Silla Lena,Sillas,,,,,,no,,,"{""cuerpo"": ""Madera""}","{""cojin"": ""Blanco""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000034,FUR-SIL-034,Silla Alma,Sillas,,,,,,no,,,"{""cuerpo"": ""Tela / Lino"", ""pata"": ""Madera""}","{""cuerpo"": ""Gris""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000035,FUR-TAB-035,Taburete Bruma,Sillas,,,,,,no,,,"{""cuerpo"": ""Madera""}",,,si,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000036,FUR-MEC-036,Mecedora Abril,Sillas,,,,,,no,,,"{""cuerpo"": ""Madera""}","{""cuerpo"": ""Madera natural""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000037,FUR-SIL-037,Silla Tilo,Sillas,,,,,,no,,,,"{""cuerpo"": ""Negro""}",,si,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000038,FUR-BUT-038,Butaca Rubí,Sillas,,,,,,no,,,"{""cuerpo"": ""Terciopelo / Borreguito""}","{""cuerpo"": ""Rojo"", ""pata"": ""Negro""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000039,FUR-SIL-039,Silla Cielo,Sillas,,,,,,no,,,"{""cuerpo"": ""Tela / Lino"", ""pata"": ""Madera""}","{""cuerpo"": ""Azul""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000040,FUR-PUF-040,Puf Coco,Sillas,,,,,,no,,,"{""cuerpo"": ""Lana""}",,,no,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000041,FUR-MES-041,Mesa Roble,Mesas,,,,8,,no,,,"{""cuerpo"": ""Madera""}","{""cuerpo"": ""Madera natural""}",,si,plazas:descripcion; materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000042,FUR-MES-042,Mesa Carrara,Mesas,,,,,,si,2,mesa de centro x2,"{""cuerpo"": ""Mármol"", ""metal"": ""Metal""}","{""cuerpo"": ""Blanco"", ""metal"": ""Dorado""}",,si,es_conjunto:descripcion; num_piezas:descripcion; piezas:descripcion; materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000043,FUR-MES-043,Mesas Duo,Mesas,,,,,,si,2,mesa auxiliar x2,"{""cuerpo"": ""Madera""}",,,si,es_conjunto:descripcion; num_piezas:descripcion; piezas:descripcion; materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000044,FUR-ESC-044,Escritorio Fiord,Mesas,,,,,,no,,,,"{""cuerpo"": ""Blanco""}",,si,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000045,FUR-MES-045,Mesa Olivo,Mesas,,,,,,no,,,"{""cuerpo"": ""Madera"", ""metal"": ""Metal""}",,,si,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000046,FUR-CON-046,Consola Vera,Mesas,,,,,,no,,,"{""cuerpo"": ""Madera""}",,,si,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000047,FUR-MES-047,Mesa Lago,Mesas,,,,4,,no,,,"{""cuerpo"": ""Madera""}",,,si,plazas:descripcion; materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000048,FUR-ESC-048,Escritorio Cumbre,Mesas,,,,,,no,,,,,,si,montaje:regla_tipo
+d0000000-0000-4000-8000-000000000049,FUR-SOF-049,Sofá Niebla,Sofás,,,,3,lineal,no,,,,"{""cuerpo"": ""Gris""}",,si,plazas:descripcion; forma_sofa:regla_tipo; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000050,FUR-SOF-050,Sofá cama Duo,Sofás,,,,,,no,,,"{""base"": ""Madera""}","{""cuerpo"": ""Gris""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000051,FUR-SOF-051,Sofá Esmeralda,Sofás,,,,,,no,,,"{""cuerpo"": ""Terciopelo / Borreguito"", ""pata"": ""Madera""}","{""cuerpo"": ""Verde""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000052,FUR-SOF-052,Sofá Habana,Sofás,,,,,,no,,,"{""cuerpo"": ""Piel / Polipiel""}","{""cuerpo"": ""Marrón""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000053,FUR-SOF-053,Sofá Noche,Sofás,,,,2,lineal,no,,,,"{""cuerpo"": ""Negro""}",,si,plazas:descripcion; forma_sofa:regla_tipo; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000054,FUR-SOF-054,Sofá Arena,Sofás,,,,,,no,,,"{""cuerpo"": ""Tela / Lino""}","{""cuerpo"": ""Beige / Crudo""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000055,FUR-SOF-055,Sofá Atlas,Sofás,,,,5,rinconera,no,,,,"{""cuerpo"": ""Gris""}",,si,plazas:descripcion; forma_sofa:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000056,FUR-SOF-056,Sofá Mimo,Sofás,,,,2,lineal,no,,,,"{""cuerpo"": ""Rosa""}",,si,plazas:descripcion; forma_sofa:regla_tipo; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000057,FUR-LAM-057,Lámpara Gota,Lámparas,,,,,,no,,,,"{""cuerpo"": ""Cobre""}",,si,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000058,FUR-LAM-058,Lámpara Grúa,Lámparas,,,,,,no,,,"{""cuerpo"": ""Metal""}","{""cuerpo"": ""Gris""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000059,FUR-LAM-059,Lámpara Seta,Lámparas,,,,,,no,,,,"{""cuerpo"": ""Terracota / Mostaza""}",,si,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000060,FUR-APL-060,Aplique Halo,Lámparas,,,,,,no,,,,"{""cuerpo"": ""Negro""}",,si,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000061,FUR-LAM-061,Lámpara Cesta,Lámparas,,,,,,no,,,"{""cuerpo"": ""Mimbre / Ratán / Yute""}",,,si,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000062,FUR-FLE-062,Flexo Cobre,Lámparas,,,,,,no,,,,"{""cuerpo"": ""Cobre""}",,si,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000063,FUR-GUI-063,Guirnalda Verbena,Lámparas,,,,,,no,,,,,,no,montaje:regla_tipo
+d0000000-0000-4000-8000-000000000064,FUR-LAM-064,Lámpara Tierra,Lámparas,,,,,,no,,,"{""pie"": ""Cerámica""}","{""pie"": ""Blanco""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000065,FUR-CAM-065,Cama Pino,Dormitorio,,,,,,no,,,"{""cuerpo"": ""Madera""}","{""cuerpo"": ""Madera natural""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000066,FUR-MES-066,Mesita Alba,Dormitorio,,,,,,no,,,,"{""cuerpo"": ""Azul""}",,si,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000067,FUR-ARM-067,Armario Nieve,Dormitorio,,,,,,no,,,,"{""cuerpo"": ""Blanco""}",,si,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000068,FUR-CAB-068,Cabecero Sol,Dormitorio,,,,,,no,,,"{""cuerpo"": ""Mimbre / Ratán / Yute""}",,,si,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000069,FUR-CUN-069,Cuna Luna,Dormitorio,,,,,,no,,,"{""cuerpo"": ""Madera""}","{""cuerpo"": ""Blanco""}",,si,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000070,FUR-SAB-070,Sábanas Lino,Dormitorio,,,,,,no,,,"{""cuerpo"": ""Tela / Lino""}",,,no,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000071,FUR-PER-071,Perchero Árbol,Dormitorio,,,,,,no,,,"{""cuerpo"": ""Madera""}",,,si,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000072,FUR-MAN-072,Manta Miel,Dormitorio,,,,,,no,,,"{""cuerpo"": ""Lana""}","{""cuerpo"": ""Terracota / Mostaza""}",,no,materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000073,FUR-MAC-073,Maceta Selva,Decoración,,,,,,no,,,"{""cuerpo"": ""Cerámica""}",,,no,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000074,FUR-REL-074,Reloj Tiempo,Decoración,,,,,,no,,,,"{""cuerpo"": ""Blanco""}",,no,colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000075,FUR-VEL-075,Vela Ámbar,Decoración,,,,,,no,,,"{""cuerpo"": ""Cera"", ""vaso"": ""Cristal / Espejo""}",,,no,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000076,FUR-LAN-076,Lámina Tarde,Decoración,50,70,,,,no,,,"{""cuerpo"": ""Papel / Lienzo""}","{""cuerpo"": ""Terracota / Mostaza""}",,no,largo_cm:descripcion; alto_cm:descripcion; materiales:descripcion; colores:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000077,FUR-CES-077,Cesta Nido,Decoración,,,,,,no,,,"{""cuerpo"": ""Mimbre / Ratán / Yute""}",,,no,materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000078,FUR-ESP-078,Espejo Aro,Decoración,60,60,,,,no,,,"{""cuerpo"": ""Cristal / Espejo""}",,,no,largo_cm:descripcion; alto_cm:descripcion; materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000079,FUR-ALF-079,Alfombra Bereber,Decoración,300,,200,,,no,,,"{""cuerpo"": ""Lana""}",,,no,largo_cm:descripcion; ancho_cm:descripcion; materiales:descripcion; montaje:regla_tipo
+d0000000-0000-4000-8000-000000000080,FUR-JAR-080,Jarrón Terracota,Decoración,,,,,,no,,,"{""cuerpo"": ""Cerámica""}","{""cuerpo"": ""Terracota / Mostaza""}",,no,materiales:descripcion; colores:descripcion; montaje:regla_tipo
