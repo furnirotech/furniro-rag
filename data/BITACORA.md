@@ -3,7 +3,7 @@
 Diario de trabajo: qué se hizo cada día, por qué, qué resultado dio y qué queda pendiente.
 Sirve para que quien entre en Datos tras la rotación sepa dónde estamos.
 
-## 9-12-2026 · Maria (Persona B)
+## 9-12-2026 
 
 ### 1. Política de entrega y montaje
 - **Fichero:** `data/politicas/entrega-y-montajes.md`
@@ -74,3 +74,33 @@ Sirve para que quien entre en Datos tras la rotación sepa dónde estamos.
 | FUR-MES-066 | ¿Tenéis una mesita de noche de 40 cm? | "No tenemos mesitas de 40 cm" | Falso negativo |
 | FUR-ARM-067 | ¿Cuánto mide de alto el armario blanco? | No dispone de esa información | Sin información |
 | FUR-COM-021 | ¿La cómoda Oslo es de madera maciza? | Madera clara, no indica si es maciza | Acierto parcial |
+
+## 10-12-2026 
+
+### 1. Reorganización de carpetas de `data/`
+- `seed.sql`: origen (no se mueve, el bot lo lee de aquí).
+- `datos_csv/`: tablas extraídas del seed (`products`, `categories`, `product_images`).
+- `procesado/`: resultados de cada fase del pipeline.
+- `scripts/`: código del pipeline.
+
+### 2. Fase 0: `scripts/get_tables.py`
+- Extrae las tablas del `seed.sql` con `sqlglot` y las guarda como CSV en `datos_csv/`.
+- Se añadieron `sqlglot` y `pandas` como dependencias.
+
+### 3. Fase 1: `scripts/fase1_descripcion.py` → `procesado/fase1.csv`
+- **Qué hace:** saca de la descripción todo lo que el texto dice, con reglas y regex. No inventa nada: lo que falta queda vacío para la fase 2 (OpenCLIP sobre la foto).
+- **Variables:** largo/alto/ancho (cm), plazas, forma_sofa, es_conjunto, num_piezas, piezas, materiales y colores (diccionario pieza → valor, p. ej. `{"cuerpo": "Rojo", "pata": "Negro"}`), peso_kg, montaje (si/no).
+- **Columna `fuente`:** origen de cada dato (`descripcion` o `regla_tipo`). La fase 2 añade las suyas al final (`estimado_clip`).
+- **Resultado (80 productos):** 5 con medidas, 11 con plazas, 4 conjuntos, la mayoría con color y material, 0 con peso, 80 con montaje.
+- **Decisiones:** categorías leídas del CSV (nada escrito a mano); color y material por pieza para no confundir el mueble con sus patas o su cojín; el montaje es una regla por tipo de producto, por eso cuenta como estimado.
+
+### 4. Problemas y cómo se resolvieron
+- Al juntar cambios con un compañero en `get_tables.py` se perdió la ruta `datos_csv`: se corrigió y se avisó.
+- GitHub Desktop guardó cambios en "Stashed Changes" al hacer el merge: se recuperaron con Restore.
+
+### Pendiente
+- Fase 2 (compañeros de deep learning): acordar el orden de medidas, leer los diccionarios con `fusionar_piezas()` y añadir Rojo y Cobre a sus colores.
+- `pipeline.py` que lance la fase 0, la 1 y la 2 seguidas.
+- Sección de daños duplicada (s23).
+- Dudas para FullStack: subida sin coste, kit antivuelco, envíos a Baleares y Canarias.
+- Repetir las 10 preguntas de producto del "antes" cuando el enriquecimiento esté en el bot.
