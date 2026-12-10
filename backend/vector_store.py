@@ -110,19 +110,37 @@ class VectorStore:
         self.products.upsert(
             ids=[p.sku for p in products],
             documents=[p.to_document() for p in products],
-            metadatas=[
-                {
-                    "sku": p.sku,
-                    "product_id": p.id,
-                    "name": p.name,
-                    "category": p.category,
-                    "price_eur": p.price_with_vat,
-                    "stock": p.stock,
-                    "status": p.status,
-                }
-                for p in products
-            ],
+            metadatas=[self._product_metadata(p) for p in products],
         )
+
+    @staticmethod
+    def _product_metadata(p: Product) -> Dict[str, Any]:
+        """Metadata saved with each product.
+
+        Chroma does not accept None (nor lists) as a value, so a measure the
+        product does not have is simply left out.
+        """
+        metadata: Dict[str, Any] = {
+            "sku": p.sku,
+            "product_id": p.id,
+            "name": p.name,
+            "category": p.category,
+            "price_eur": p.price_with_vat,
+            "stock": p.stock,
+            "status": p.status,
+        }
+        optional = {
+            "width_cm": p.width_cm,
+            "depth_cm": p.depth_cm,
+            "height_cm": p.height_cm,
+            "weight_kg": p.weight_kg,
+            "material": p.materials[0] if p.materials else None,
+            "color": p.colors[0] if p.colors else None,
+        }
+        for key, value in optional.items():
+            if value is not None:
+                metadata[key] = value
+        return metadata
 
     def add_policy_chunks(self, chunks: List[PolicyChunk]):
         """Index policy chunks (upsert by file + position)."""
@@ -160,6 +178,8 @@ class VectorStore:
         category: Optional[str] = None,
         only_active: bool = False,
         limit: Optional[int] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
     ) -> SearchResults:
         """Semantic search over products, with optional metadata filters."""
         filters: List[Dict[str, Any]] = []
@@ -167,6 +187,10 @@ class VectorStore:
             filters.append({"category": category})
         if only_active:
             filters.append({"status": "ACTIVE"})
+        if min_price is not None:
+            filters.append({"price_eur": {"$gte": min_price}})
+        if max_price is not None:
+            filters.append({"price_eur": {"$lte": max_price}})
         where = None
         if len(filters) == 1:
             where = filters[0]

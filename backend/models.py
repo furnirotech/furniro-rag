@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import List, Optional
 
 from pydantic import BaseModel
 
@@ -15,6 +15,13 @@ class Product(BaseModel):
     tax_rate: float  # 21 = 21 %
     stock: int
     status: str  # ACTIVE | INACTIVE
+    # --- Datos enriquecidos (vienen de data/enriquecimiento.csv) ---
+    width_cm: Optional[float] = None
+    depth_cm: Optional[float] = None
+    height_cm: Optional[float] = None
+    materials: List[str] = []  # el primero es el principal
+    colors: List[str] = []  # el primero es el predominante
+    weight_kg: Optional[float] = None
 
     @property
     def price_with_vat(self) -> float:
