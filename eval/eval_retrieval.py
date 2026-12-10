@@ -36,7 +36,6 @@ sys.path.insert(0, str(ROOT / "backend"))
 import embeddings  # noqa: E402
 from config import config  # noqa: E402
 from vector_store import VectorStore  # noqa: E402
-from openai import OpenAIError  # noqa: E402
 
 QUESTIONS_PATH = ROOT / "eval" / "preguntas_eval.json"
 RESULTS_DIR = ROOT / "eval" / "resultados"
@@ -122,8 +121,6 @@ def answer_availability(answer: str) -> str:
     """Classify availability language in a generated answer."""
     text = normalize_answer(answer)
 
-    if "no tenemos" in text and "catalogo" in text:
-        return "descatalogado"
     if any(term in text for term in DISCONTINUED_TERMS):
         return "descatalogado"
     if any(term in text for term in NEGATIVE_OUT_OF_STOCK):
@@ -182,11 +179,7 @@ def evaluate(
             row[f"hit@{k}"] = int(0 < rank <= k)
 
         if rag_system is not None:
-            try:
-                answer, sources = rag_system.query(q["pregunta"])
-            except OpenAIError as error:
-                answer = f"Error al generar la respuesta: {error}"
-                sources = []
+            answer, sources = rag_system.query(q["pregunta"])
             row["respuesta_generada"] = answer
             row["fuentes_generadas"] = "|".join(sources)
             row["respuesta_correcta"] = answer_matches(q, answer)
