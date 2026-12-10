@@ -235,6 +235,7 @@
       "pregunta": "¿Cuánto cuesta el envío?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Coste del envío",
       "debe_contener": ["8 €", "IVA"]
     },
     {
@@ -242,6 +243,7 @@
       "pregunta": "Quiero cancelar mi pedido, ¿cómo lo hago?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Cancelar un pedido",
       "debe_contener": ["Pendiente", "atención al cliente"],
       "debe_evitar": ["puedes cancelarlo después de enviarlo"]
     },
@@ -250,6 +252,7 @@
       "pregunta": "¿Cuántos días tengo para devolver un producto?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Devoluciones",
       "debe_contener": ["14 días naturales", "entrega"],
       "debe_evitar": ["30 días"]
     },
@@ -258,6 +261,7 @@
       "pregunta": "me arrepenti de la compra puedo devolverla??",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Devoluciones",
       "debe_contener": ["14 días naturales"],
       "debe_evitar": ["no puedes devolver"]
     },
@@ -266,6 +270,7 @@
       "pregunta": "¿Cómo hago una devolución?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Devoluciones",
       "debe_contener": ["atención al cliente", "número de pedido"],
       "debe_contener_alguno": ["recogida", "devolución"]
     },
@@ -274,6 +279,7 @@
       "pregunta": "¿Cuánto me cuesta devolver un sofá?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Devoluciones",
       "debe_contener": ["8 €"],
       "debe_contener_alguno": ["dañado", "defecto", "gratis"],
       "debe_evitar": ["cuesta 8 € siempre"]
@@ -283,6 +289,7 @@
       "pregunta": "cuanto tardais en devolverme el dinero",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Devoluciones",
       "debe_contener": ["14 días naturales"],
       "debe_evitar": ["30 días naturales"]
     },
@@ -291,6 +298,7 @@
       "pregunta": "Si devuelvo todo el pedido, ¿me devolvéis también los gastos de envío?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Devoluciones",
       "debe_contener": ["pedido completo", "8 €"]
     },
     {
@@ -298,6 +306,7 @@
       "pregunta": "¿Puedo devolver unas sábanas que ya he abierto?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Devoluciones",
       "debe_contener": ["higiene"],
       "debe_contener_alguno": ["no se pueden devolver", "desprecintadas"],
       "debe_evitar": ["sí, cualquier sábanas"]
@@ -307,6 +316,7 @@
       "pregunta": "Quiero cambiar la silla por otra de otro color",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Devoluciones",
       "debe_contener": ["no hacemos cambios directos"],
       "debe_contener_alguno": ["devolución", "pedido nuevo"]
     },
@@ -315,6 +325,7 @@
       "pregunta": "¿Cuánto dura la garantía de los muebles?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Garantía",
       "debe_contener": ["3 años", "entrega"]
     },
     {
@@ -322,6 +333,7 @@
       "pregunta": "la garantia cubre si se rompe una pata de la mesa?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Garantía",
       "debe_contener": ["defecto"],
       "debe_contener_alguno": ["uso normal", "golpe", "mal uso"]
     },
@@ -330,6 +342,7 @@
       "pregunta": "La mesa de nogal tiene vetas y un tono distinto, ¿es un defecto?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Garantía",
       "debe_contener": ["material natural"],
       "debe_contener_alguno": ["vetas", "tono", "nudos"],
       "debe_evitar": ["sí, es un defecto"]
@@ -339,6 +352,7 @@
       "pregunta": "¿Qué tengo que hacer para reclamar la garantía?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Garantía",
       "debe_contener": ["atención al cliente", "número de pedido", "fotos"]
     },
     {
@@ -346,6 +360,7 @@
       "pregunta": "Si el producto ya no se vende y se rompe, ¿qué hacéis?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Garantía",
       "debe_contener": ["no es posible repararlo", "reembolso"],
       "debe_evitar": ["no cubre"]
     },
@@ -354,6 +369,7 @@
       "pregunta": "me ha llegado la lampara rota que hago",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Garantía",
       "debe_contener": ["número de pedido", "fotos"],
       "debe_contener_alguno": ["7 días", "sin coste", "garantía"]
     },
@@ -362,6 +378,7 @@
       "pregunta": "Faltan tornillos en la caja del armario",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Garantía",
       "debe_contener": ["piezas que faltan", "garantía"],
       "debe_contener_alguno": ["atención al cliente", "número de pedido"]
     },
@@ -370,6 +387,7 @@
       "pregunta": "Me ha llegado una mesa que no es la que pedí",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Garantía",
       "debe_contener": ["garantía", "sin coste"],
       "debe_contener_alguno": ["sustitución", "reembolso", "reparación"]
     },
@@ -378,6 +396,7 @@
       "pregunta": "¿Cuánto tarda en llegar una lámpara?",
       "tipo": "politica",
       "esperado": ["entrega-y-montajes.md"],
+      "seccion_esperada": "Cuánto tarda en llegar un producto pequeño, como una lámpara o un cojín",
       "debe_contener": ["3", "5", "días laborables"]
     },
     {
@@ -385,6 +404,7 @@
       "pregunta": "¿Tenéis servicio de montaje? No sé montar muebles",
       "tipo": "politica",
       "esperado": ["entrega-y-montajes.md"],
+      "seccion_esperada": "Ofrecéis servicio de montaje",
       "debe_contener": ["no ofrecemos servicio de montaje"],
       "debe_contener_alguno": ["atención al cliente", "instrucciones"]
     }
