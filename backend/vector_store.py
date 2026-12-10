@@ -160,8 +160,6 @@ class VectorStore:
         category: Optional[str] = None,
         only_active: bool = False,
         limit: Optional[int] = None,
-        min_price: Optional[float] = None,
-        max_price: Optional[float] = None,
     ) -> SearchResults:
         """Semantic search over products, with optional metadata filters."""
         filters: List[Dict[str, Any]] = []
@@ -169,10 +167,6 @@ class VectorStore:
             filters.append({"category": category})
         if only_active:
             filters.append({"status": "ACTIVE"})
-        if min_price is not None:
-            filters.append({"price_eur": {"$gte": min_price}})
-        if max_price is not None:
-            filters.append({"price_eur": {"$lte": max_price}})
         where = None
         if len(filters) == 1:
             where = filters[0]
