@@ -153,3 +153,23 @@ def test_tool_schema_matches_execute(furniture_store):
     schema = tool.get_tool_definition()["function"]["parameters"]
     assert schema["required"] == ["query"]
     assert set(schema["properties"]) == set(inspect.signature(tool.execute).parameters)
+
+def test_sources_accumulate_across_calls_and_reset(indexed_store):
+    manager = ToolManager()
+    manager.register_tool(ProductSearchTool(indexed_store))
+
+    manager.execute_tool("search_products", query="sofá de lino beige")
+    first = list(manager.get_last_sources())
+    assert first
+
+    manager.execute_tool("search_products", query="mesa de comedor de madera")
+    second = manager.get_last_sources()
+
+    # the second call must not erase the sources of the first one
+    assert all(source in second for source in first)
+    assert len(second) >= len(first)
+    # no duplicates
+    assert len(second) == len(set(second))
+
+    manager.reset_sources()
+    assert manager.get_last_sources() == []
