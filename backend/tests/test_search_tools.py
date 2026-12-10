@@ -76,7 +76,7 @@ def test_price_filters(indexed_store):
         query="sofá", max_price=1
     )
 
-    @pytest.fixture
+@pytest.fixture
 def furniture_store(test_config, fake_embedding):
     """Store con productos hechos a mano, con medidas, material y color."""
     store = VectorStore(
