@@ -5,9 +5,9 @@ Name: get_tables.py
 
 Description: Extrae las tablas de interés a partir de seed.sql file.
 
-Date: 9 Dic 2026
+Date: 10 Dic 2026
 
-Version: 1.0.
+Version: 2.1.
 
 """
 # Importar librerias
@@ -19,14 +19,15 @@ import pandas as pd
 # Paths relativos
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SQL_PATH = PROJECT_ROOT / "seed.sql"
-DATA_PATH = PROJECT_ROOT
+DATA_PATH = PROJECT_ROOT / "datos_csv"
+DATA_PATH.mkdir(exist_ok=True)
 
 #Definir función de extracción tablas
 def get_table(path_sql_file, out_path, table_name, dialecto="postgres"):
     sql = Path(path_sql_file).read_text(encoding="utf-8")
     rows = []
     for stmt in sqlglot.parse(sql, read=dialecto):
-        sql_table = stmt.find(sqlglot.exp.Table) 
+        sql_table = stmt.find(sqlglot.exp.Table)
         if isinstance(stmt, sqlglot.exp.Insert) and sql_table and sql_table.name == table_name:
             cabecera = [c.name for c in stmt.this.expressions]
             for tupla in stmt.expression.expressions:
