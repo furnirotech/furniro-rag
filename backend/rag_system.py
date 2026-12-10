@@ -56,8 +56,19 @@ class RAGSystem:
         chunks = load_policy_chunks(
             self.config.POLICIES_PATH, self.config.POLICY_CHUNK_SIZE
         )
-        self.vector_store.add_products(products)
-        self.vector_store.add_policy_chunks(chunks)
+
+        ef = self.vector_store.embedding_function       # el objeto de embeddings que usa Chroma
+        tiene_espera = hasattr(ef, "espera_429")        # comprobacion de espera
+        if tiene_espera:
+            espera_antes = ef.espera_429               # Guardar el valor actual (4 s) para devolverlo después
+            ef.espera_429 = 65                         # solo para indexar ponemos 65 s
+        try:
+            self.vector_store.add_products(products)       # lo que estaba aqui antes
+            self.vector_store.add_policy_chunks(chunks)
+        finally:
+            if tiene_espera:
+                ef.espera_429 = espera_antes
+
         self._register_tools()
         return {"products": len(products), "policy_chunks": len(chunks)}
 

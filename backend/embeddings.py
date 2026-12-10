@@ -17,7 +17,8 @@ from chromadb.api.types import Documents, EmbeddingFunction, Embeddings
 from openai import OpenAI
 
 # Gemini's OpenAI-compatible endpoint accepts up to 100 texts per call
-BATCH_SIZE = 100
+BATCH_SIZE = 90  # asi que mandamos menos del limite
+LIMITE_POR_MINUTO = 90
 
 
 class OpenAICompatibleEmbeddingFunction(EmbeddingFunction):
@@ -29,6 +30,8 @@ class OpenAICompatibleEmbeddingFunction(EmbeddingFunction):
         self.client = OpenAI(
             api_key=api_key or "missing-key", base_url=base_url, timeout=timeout
         )
+        self.espera_429 = 4  # 4 s de espera en el chat
+        self._enviados = []  # guardamos estado de esperas
 
     def __call__(self, input: Documents) -> Embeddings:  # type: ignore[override]
         vectors: List[List[float]] = []
@@ -48,15 +51,32 @@ class OpenAICompatibleEmbeddingFunction(EmbeddingFunction):
             vectors.extend(item.embedding for item in data)
         return vectors  # type: ignore[return-value]
 
+    def _esperar_turno(self, n):  # funcion de espera para no cargar a gemini-embeddings
+        """Wait until n more texts fit in Gemini's per-minute limit.
+        Keeps (time, texts) of the last 60 s and sleeps until the oldest
+        send leaves the window. Records the send before it happens.
+        """
+        while True:
+            ahora = time.monotonic()
+            self._enviados = [(t, k) for t, k in self._enviados if ahora - t < 60]
+            if (
+                not self._enviados
+                or sum(k for _, k in self._enviados) + n <= LIMITE_POR_MINUTO
+            ):
+                self._enviados.append((ahora, n))
+                return
+            time.sleep(60 - (ahora - self._enviados[0][0]) + 1)
+
     def _create_with_retry(self, batch: List[str], attempts: int = 3) -> Any:
         """Retry briefly on rate limits: the free tier allows few calls per minute."""
         for attempt in range(attempts):
+            self._esperar_turno(len(batch))  # respeta LIMITE_POR_MINUTO
             try:
                 return self.client.embeddings.create(model=self.model, input=batch)
             except Exception as e:  # openai.RateLimitError, timeouts...
                 if attempt == attempts - 1 or "429" not in str(e):
                     raise
-                time.sleep(2 ** (attempt + 2))
+                time.sleep(self.espera_429)  # esto antes era (2 ** (attempt + 2))
 
     @staticmethod
     def name() -> str:
