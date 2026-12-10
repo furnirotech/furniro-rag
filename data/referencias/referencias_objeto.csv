@@ -1,0 +1,68 @@
+description,objeto,largo_cm,ancho_cm,alto_cm
+a single dining chair,silla_comedor,50,45,85
+a folding director chair with fabric seat,silla_plegable,55,50,85
+a tall counter bar stool with footrest,taburete_alto,45,40,75
+a low short wooden stool without backrest,taburete_bajo,35,35,45
+a classic high-back upholstered wingback armchair,sillon_orejero,95,80,100
+a single upholstered accent armchair,butaca,80,75,80
+a wooden rocking chair with curved runners,mecedora,95,70,95
+a round knitted pouf ottoman,puf,50,50,40
+a standard three-seater linear sofa with three seat cushions,sofa_3_plazas,215,95,85
+a compact two-seater loveseat sofa with two seat cushions,sofa_2_plazas,170,90,85
+a long four-seater linear sofa with four seat cushions,sofa_4_plazas,255,95,85
+a sofa with a chaise longue extension on one side,sofa_chaise_longue,235,150,85
+an L-shaped corner sectional sofa,sofa_rinconera,255,200,85
+a large five-seater L-shaped corner sectional sofa,sofa_rinconera_5,300,240,85
+a sofa bed that unfolds into a bed,sofa_cama,210,100,90
+an outdoor garden patio furniture set with a loveseat sofa armchairs and coffee table,conjunto_exterior,,,
+a pair of two outdoor wood and woven rope patio armchairs,pareja_sillones_exterior,,,
+a compact rectangular dining table for four people,mesa_comedor_4,120,75,75
+a medium rectangular wooden dining table for six people,mesa_comedor_6,160,90,75
+an extra long rectangular dining table for eight people,mesa_comedor_8,220,95,75
+an extendable wooden dining table with a center leaf,mesa_comedor_extensible,150,90,75
+a round dining table for four people,mesa_comedor_redonda_4,105,105,75
+a low round living room coffee table,mesa_centro_redonda,80,80,45
+a small round wooden side end table with three legs,mesa_auxiliar_redonda,45,45,50
+a folding wooden outdoor garden patio table,mesa_jardin_plegable,110,70,75
+a set of two round marble and metal nesting coffee tables,set_mesas_centro,,,
+a set of two small wooden nesting side tables,set_mesas_nido,,,
+a compact home office desk with a drawer,escritorio,120,50,75
+an extra long double desk for two people side by side,escritorio_doble,200,70,75
+an adjustable height standing desk with metal legs,escritorio_elevable,140,80,72
+a narrow wooden entryway console table against a wall,consola,110,35,80
+a wooden double bed frame with a headboard,cama_matrimonio,200,160,100
+a narrow single bed,cama_individual,200,100,90
+a half sun shaped rattan bed headboard,cabecero,160,5,80
+a wooden baby crib cot,cuna,125,65,80
+a low upholstered bench at the end of a bed,banco_dormitorio,110,40,45
+a small bedside table nightstand with one drawer,mesita_noche,45,40,55
+a wooden chest of drawers dresser,comoda,80,45,75
+a tall two-door wardrobe closet,armario_2_puertas,100,55,200
+a tall metal bookcase shelving unit with five shelves,estanteria,80,35,190
+a wall mounted coat rack with hooks,perchero_pared,60,10,15
+a hanging ceiling pendant lamp,lampara_techo,40,40,30
+a tall standing floor lamp,lampara_pie,35,35,160
+a small decorative table lamp with a shade,lampara_mesa,25,25,45
+an articulated swing arm desk lamp,flexo,40,18,50
+a wall mounted sconce light fixture,aplique_pared,15,12,25
+an outdoor string light garland with hanging bulbs,guirnalda_luces,1000,6,6
+a large woven area rug on the floor,alfombra,300,200,1
+a square throw pillow cushion,cojin,45,15,45
+a folded chunky knit wool blanket throw,manta,170,130,1
+a duvet cover bedding set on a bed,funda_nordica,240,220,1
+a neatly folded bed sheet set,juego_sabanas,270,240,1
+a rectangular wall mirror,espejo_rectangular,60,3,90
+a round wall mirror,espejo_redondo,60,3,60
+a framed art print poster on the wall,lamina,50,2,70
+a round analog wall clock,reloj_pared,35,5,35
+a ceramic decorative flower vase,jarron,20,20,30
+a ceramic indoor plant pot,maceta,25,25,25
+a woven wicker storage basket,cesta,40,40,35
+a ceramic coffee mug,taza,12,9,10
+a scented candle in a glass jar,vela,9,9,11
+a two-seater outdoor patio sofa,sofa_exterior_2_plazas,150,75,75
+a single outdoor patio armchair,sillon_exterior,80,75,80
+a low outdoor patio coffee table,mesa_centro_exterior,95,55,40
+a small low round coffee table,mesa_centro_pequena,60,60,38
+a small wooden side table,mesa_auxiliar_grande,50,50,55
+a very small wooden side table,mesa_auxiliar_pequena,40,40,48
