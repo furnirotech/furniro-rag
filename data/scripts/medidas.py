@@ -1,43 +1,37 @@
-"""Fase 2 (medidas): qué objeto es cada producto y cuánto mide.
+"""Fase 2 (medidas): qué subtipo es cada producto y cuánto mide.
 
-    uv run python data/scripts/medidas.py             # usa la IA cuando hace falta
-    uv run python data/scripts/medidas.py --sin-ia    # sin IA: elige por defecto
+    uv run python data/scripts/medidas.py
 
 Lee     data/procesado/fase1.csv                  (fase1_descripcion.py; no se modifica)
         data/datos_csv/products.csv                (descripción, para las pistas)
-        data/datos_csv/product_images.csv          (foto principal, para la IA)
-        data/referencias/referencias_subtipo.csv   (MEDIDAS de cada subtipo)
-        data/referencias/referencias_objeto.csv    (solo las descripciones para la IA)
+        data/referencias/referencias_subtipo.csv   (medidas de cada subtipo)
 Escribe data/procesado/medidas.csv: un archivo NUEVO con las columnas de fase1.csv
-        más el objeto (subtipo) y las medidas que faltaban.
+        más el subtipo y las medidas que faltaban.
 
 Cómo se decide el subtipo de cada producto:
-1. Fase 1 + REGLAS (abajo): se parte de los subtipos del mismo tipo (primera
-   palabra del nombre: "Sofá Niebla" -> sofa) y se filtra con lo que sabe la
-   fase 1: es_conjunto, pista (palabras del nombre o la descripción, p. ej.
-   "de pie" o "extensible"), plazas y forma_sofa. Si queda uno, ese es.
-2. Si quedan varios, la IA (enriquecimiento.py) mira la foto y elige entre
-   ESOS candidatos, con sus descripciones de referencias_objeto.csv.
-   Sin IA (--sin-ia o si falla), se elige el primero en el orden de REGLAS y
-   se marca para revisar.
-3. Si el tipo no está en REGLAS (producto nuevo), la IA elige entre todos.
-El nombre del objeto en referencias_objeto.csv debe ser el mismo que el del
-subtipo en referencias_subtipo.csv: así se relacionan.
+1. Se parte de los subtipos del mismo tipo en REGLAS (primera palabra del
+   nombre: "Sofá Niebla" -> sofa) y se filtra con lo que sabe la fase 1:
+   es_conjunto, pista (palabras del nombre o la descripción, p. ej. "de pie"
+   o "extensible"), forma_sofa y plazas. Si queda uno, ese es.
+2. Si quedan varios, se elige el primero en el orden de REGLAS y se marca en
+   la columna `revisar`.
+3. Si el tipo no está en REGLAS (producto nuevo), no hay subtipo ni medidas
+   y se marca en `revisar`: hay que añadir su regla y su fila de referencia.
 
 Medidas: solo se rellenan las celdas vacías (las de la fase 1 mandan) con las
 de referencias_subtipo.csv (largo = lado horizontal mayor, ancho = el otro,
 alto = altura, como en la fase 1). Los conjuntos se desglosan (CONJUNTOS): en
 `componentes` va un diccionario (JSON) con cada pieza, sus unidades y medidas.
 
-Columna `fuente`: se AÑADEN entradas (objeto, medidas, componentes) a las de la
-fase 1, sin borrar nada, como pide fase1_descripcion.py.
+Columna `fuente`: se AÑADEN entradas (subtipo, medidas, componentes) a las de
+la fase 1, sin borrar nada, como pide fase1_descripcion.py.
 """
 
 import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
 
 import pandas as pd
 
@@ -53,20 +47,14 @@ DATA_DIR = Path(__file__).resolve().parent.parent  # .../data
 FASE1_PATH = DATA_DIR / "procesado" / "fase1.csv"
 SALIDA_PATH = DATA_DIR / "procesado" / "medidas.csv"
 PRODUCTOS_PATH = DATA_DIR / "datos_csv" / "products.csv"
-IMAGENES_PATH = DATA_DIR / "datos_csv" / "product_images.csv"
 SUBTIPOS_PATH = DATA_DIR / "referencias" / "referencias_subtipo.csv"
-OBJETOS_PATH = DATA_DIR / "referencias" / "referencias_objeto.csv"
 
 MEDIDAS = ["largo_cm", "ancho_cm", "alto_cm"]
-NUEVAS = ["objeto", "descripcion_objeto", "probabilidad_objeto", "componentes"]
-UMBRAL_CONFIANZA = 0.5  # por debajo, la elección de la IA se marca para revisar
-
-# (objeto, descripción elegida, probabilidad) a partir de la URL y los candidatos
-Elector = Callable[[str, Dict[str, str]], Tuple[str, str, float]]
+NUEVAS = ["subtipo", "componentes"]
 
 # subtipo -> (tipo(s) separados por ";", pista, plazas, forma_sofa).
 # pista: palabras que deben aparecer en el nombre/descripción; "|" = o, "+" = y.
-# El orden importa: sin IA, entre varias opciones se elige la primera.
+# El orden importa: entre varias opciones se elige la primera.
 REGLAS = {
     "silla_comedor": ("silla", "", "", ""),
     "silla_plegable": ("silla", "plegable", "", ""),
@@ -187,20 +175,13 @@ def leer_subtipos(ruta: Path = SUBTIPOS_PATH) -> Dict[str, dict]:
     return subtipos
 
 
-def leer_descripciones_ia(ruta: Path = OBJETOS_PATH) -> Dict[str, str]:
-    """objeto -> descripción para la IA, desde referencias_objeto.csv."""
-    if not ruta.exists():
-        return {}
-    return {r["objeto"]: r["description"] for r in leer(ruta).to_dict("records")}
-
-
 def tabla_reglas() -> pd.DataFrame:
     filas = [
-        {"objeto": o, "tipo": t, "pista": p, "plazas": n, "forma_sofa": f}
+        {"subtipo": o, "tipo": t, "pista": p, "plazas": n, "forma_sofa": f}
         for o, (t, p, n, f) in REGLAS.items()
     ]
     tabla = pd.DataFrame(filas)
-    tabla["conjunto"] = tabla["objeto"].isin(CONJUNTOS)
+    tabla["conjunto"] = tabla["subtipo"].isin(CONJUNTOS)
     return tabla
 
 
@@ -220,12 +201,17 @@ def candidatos(fila: dict, texto: str, reglas: pd.DataFrame) -> Tuple[list, str]
     tipo = tipo_de_producto(fila["nombre"])
     c = reglas[reglas["tipo"].map(lambda t: tipo in t.split(";"))]
     if c.empty:
-        return list(reglas["objeto"]), f"tipo '{tipo}' no está en REGLAS"
+        return [], f"tipo '{tipo}' no está en REGLAS: falta su regla y su referencia"
 
     c = c[c["conjunto"] == (fila.get("es_conjunto") == "si")]
 
     con_pista = c[c["pista"].map(lambda p: bool(p) and cumple_pista(p, texto))]
     c = con_pista if not con_pista.empty else c[c["pista"] == ""]
+
+    if tiene_valor(fila.get("forma_sofa")) and not c.empty:
+        misma_forma = c[c["forma_sofa"] == fila["forma_sofa"]]
+        if not misma_forma.empty:
+            c = misma_forma
 
     aviso = ""
     if tiene_valor(fila.get("plazas")) and not c.empty:
@@ -239,11 +225,7 @@ def candidatos(fila: dict, texto: str, reglas: pd.DataFrame) -> Tuple[list, str]
             c = con_plazas[distancia == distancia.min()]
             aviso = f"no hay subtipo para {n} plazas: se usa el más cercano"
 
-    if tiene_valor(fila.get("forma_sofa")) and not c.empty:
-        misma_forma = c[c["forma_sofa"] == fila["forma_sofa"]]
-        if not misma_forma.empty:
-            c = misma_forma
-    return list(c["objeto"]), aviso
+    return list(c["subtipo"]), aviso
 
 
 # -------------------------------------------------------------- pipeline ---
@@ -252,14 +234,11 @@ def candidatos(fila: dict, texto: str, reglas: pd.DataFrame) -> Tuple[list, str]
 def procesar(
     fase1: pd.DataFrame,
     descripciones: Dict[str, str],
-    fotos: Dict[str, str],
     subtipos: Dict[str, dict],
-    descripciones_ia: Dict[str, str],
-    elegir: Optional[Elector] = None,
-) -> Tuple[pd.DataFrame, List[str]]:
-    """Devuelve una tabla NUEVA (fase1 no se modifica) y los avisos."""
+) -> pd.DataFrame:
+    """Devuelve una tabla NUEVA: fase1 no se modifica."""
     reglas = tabla_reglas()
-    filas, avisos = [], []
+    filas = []
 
     for original in fase1.to_dict("records"):
         fila = dict(original)
@@ -268,39 +247,23 @@ def procesar(
             f"{fila['nombre']} {descripciones.get(fila['id'], '')} "
             f"{fila.get('piezas', '')}"
         )
-        probabilidad: object = ""
 
         # Subtipo
         opciones, aviso = candidatos(fila, texto, reglas)
         if aviso:
             revisar.append(aviso)
+        subtipo, origenes = "", {}
         if len(opciones) == 1:
-            objeto, origen = opciones[0], "fase1"
-        else:
-            objeto, origen = opciones[0], "por_defecto"
-            cands = {descripciones_ia[o]: o for o in opciones if o in descripciones_ia}
-            if elegir is not None and fila["id"] in fotos and len(cands) > 1:
-                try:
-                    objeto, _, p = elegir(fotos[fila["id"]], cands)
-                    origen, probabilidad = "estimado_clip", round(p, 3)
-                    if p < UMBRAL_CONFIANZA:
-                        revisar.append(f"la IA duda ({p:.0%})")
-                except Exception as e:  # sin torch, sin red, foto rota...
-                    avisos.append(f"{fila['sku']}: la IA falló ({e})")
-            if origen == "por_defecto":
-                revisar.append(
-                    f"varias opciones ({', '.join(opciones)}): sin IA se usa {objeto}"
-                )
-
-        fila["objeto"] = objeto
-        fila["descripcion_objeto"] = descripciones_ia.get(objeto, "")
-        fila["probabilidad_objeto"] = probabilidad
+            subtipo, origenes["subtipo"] = opciones[0], "fase1"
+        elif opciones:
+            subtipo, origenes["subtipo"] = opciones[0], "por_defecto"
+            revisar.append(f"varias opciones ({', '.join(opciones)}): se usa {subtipo}")
+        fila["subtipo"] = subtipo
         fila["componentes"] = ""
-        origenes = {"objeto": origen}
 
         # Medidas: solo las celdas vacías; los conjuntos, por piezas
-        if objeto in CONJUNTOS:
-            piezas = CONJUNTOS[objeto]
+        if subtipo in CONJUNTOS:
+            piezas = CONJUNTOS[subtipo]
             fila["componentes"] = json.dumps(piezas, ensure_ascii=False)
             origenes["componentes"] = "conjunto_medidas_py"
             total = sum(p["unidades"] for p in piezas.values())
@@ -311,8 +274,8 @@ def procesar(
                 revisar.append(
                     f"la fase 1 cuenta {fila['num_piezas']} piezas y CONJUNTOS {total}"
                 )
-        elif objeto in subtipos:
-            ref = subtipos[objeto]
+        elif subtipo in subtipos:
+            ref = subtipos[subtipo]
             de_donde = (
                 "referencia_contrastada"
                 if ref["estado"] == "contrastado"
@@ -322,8 +285,8 @@ def procesar(
                 if not tiene_valor(fila.get(k)):
                     fila[k] = ref[k]
                     origenes[k] = de_donde
-        else:
-            revisar.append(f"'{objeto}' no está en referencias_subtipo.csv")
+        elif subtipo:
+            revisar.append(f"'{subtipo}' no está en referencias_subtipo.csv")
 
         fila["revisar"] = "; ".join(revisar)
         fila["fuente"] = anotar_fuente(fila.get("fuente", ""), fila, origenes)
@@ -331,7 +294,7 @@ def procesar(
 
     columnas = [c for c in fase1.columns if c != "fuente"]
     columnas += NUEVAS + ["revisar", "fuente"]
-    return pd.DataFrame(filas)[columnas], avisos
+    return pd.DataFrame(filas)[columnas]
 
 
 def comprobaciones(df: pd.DataFrame) -> List[str]:
@@ -346,15 +309,15 @@ def comprobaciones(df: pd.DataFrame) -> List[str]:
     sin = df[num.isna().any(axis=1) & (df["componentes"] == "")]
     check("todos tienen medidas (o piezas)", list(sin["sku"]))
     check("largo >= ancho", list(df[num["largo_cm"] < num["ancho_cm"]]["sku"]))
-    sofas = df[df["objeto"].str.fullmatch(r"sofa_\d+_plazas")].copy()
-    sofas["n"] = sofas["objeto"].str.extract(r"(\d+)")[0].astype(int)
+    sofas = df[df["subtipo"].str.fullmatch(r"sofa_\d+_plazas")].copy()
+    sofas["n"] = sofas["subtipo"].str.extract(r"(\d+)")[0].astype(int)
     sofas["largo"] = pd.to_numeric(sofas["largo_cm"])
     orden = sofas.groupby("n")["largo"].max().sort_index()
     check(
         "más plazas = sofá más largo",
         [] if orden.is_monotonic_increasing else list(orden.index),
     )
-    mesas = df[df["objeto"].str.startswith(("mesa_comedor", "escritorio"))]
+    mesas = df[df["subtipo"].str.startswith(("mesa_comedor", "escritorio"))]
     alto = pd.to_numeric(mesas["alto_cm"])
     check(
         "mesas de comedor y escritorios de 65 a 80 cm de alto",
@@ -367,7 +330,6 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Fase 2: subtipo y medidas")
     parser.add_argument("--entrada", type=Path, default=FASE1_PATH)
     parser.add_argument("--salida", type=Path, default=SALIDA_PATH)
-    parser.add_argument("--sin-ia", action="store_true", help="no usar la IA (CLIP)")
     args = parser.parse_args()
 
     if not args.entrada.exists():
@@ -376,33 +338,16 @@ def main() -> int:
     if args.salida.resolve() == args.entrada.resolve():
         print("La salida no puede ser el mismo archivo que la entrada (fase1.csv).")
         return 1
-    fase1 = leer(args.entrada)
     productos = leer(PRODUCTOS_PATH)
     descripciones = dict(zip(productos["id"], productos["description"]))
-    imagenes = leer(IMAGENES_PATH)
-    principal = imagenes[imagenes["sort_order"] == "0"]  # is_primary llega vacío
-    fotos = dict(zip(principal["product_id"], principal["url"]))
-    subtipos = leer_subtipos()
-    descripciones_ia = leer_descripciones_ia()
-
-    elegir = None
-    if not args.sin_ia:
-        from enriquecimiento import elegir_objeto
-
-        elegir = elegir_objeto
-
-    df, avisos = procesar(
-        fase1, descripciones, fotos, subtipos, descripciones_ia, elegir
-    )
+    df = procesar(leer(args.entrada), descripciones, leer_subtipos())
     args.salida.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(args.salida, index=False, encoding="utf-8-sig")
 
-    for a in avisos:
-        print("AVISO", a)
-    print(f"\n{len(df)} productos -> {args.salida}  ({args.entrada.name} no se toca)")
-    origen = df["fuente"].str.extract(r"objeto:(\w+)")[0].value_counts()
+    print(f"{len(df)} productos -> {args.salida}  ({args.entrada.name} no se toca)")
+    origen = df["fuente"].str.extract(r"subtipo:(\w+)")[0].value_counts()
     for k, v in origen.items():
-        print(f"  objeto {k}: {v}")
+        print(f"  subtipo {k}: {v}")
     a_revisar = df[df["revisar"] != ""]
     print(f"  a revisar: {len(a_revisar)}")
     for _, f in a_revisar.iterrows():

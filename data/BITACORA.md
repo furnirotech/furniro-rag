@@ -191,6 +191,26 @@ Sirve para que quien entre en Datos tras la rotación sepa dónde estamos.
   `referencias_objeto.csv`, espera columnas que ya no están en el CSV y todavía usa el archivo de
   correcciones, que se ha eliminado. Así no funciona.
 
+### 9. Corrección a mano de 3 sofás en `procesado/fase1.csv` (Persona A)
+- **Problema:** la descripción de cuatro sofás no dice cuántas plazas tienen (Otoño, Esmeralda,
+  Habana y Arena). Sin ese dato, `medidas.py` tiene varias opciones y usa la primera
+  (`sofa_3_plazas`), marcándolo para revisar. En el Sofá Otoño eso daba unos 215 cm de largo
+  en vez de unos 170.
+- **Cómo se decidió:** mirando la foto principal de cada sofá.
+  - Sofá Otoño (FUR-SOF-030): 2 plazas (2 cojines de asiento, proporción corta).
+  - Sofá Esmeralda (FUR-SOF-051) y Sofá Habana (FUR-SOF-052): 3 plazas (sofás largos, el ancho
+    es unas 3 veces el alto).
+  - Sofá Arena (FUR-SOF-054): la foto es un primer plano y no permite saberlo, así que no se toca
+    y sigue marcado para revisar.
+- **Qué se cambió:** en `procesado/fase1.csv`, `plazas` y `forma_sofa = lineal` de esos tres
+  sofás. En `fuente` se añadió `plazas:revisado_foto; forma_sofa:revisado_foto`, para que se
+  sepa que no sale de la descripción.
+- **Resultado:** `medidas.py` ya decide esos tres sofás con la fase 1. Quedan 3 productos para
+  revisar: Sofá Tortuga, Sofá Arena y Escritorio Fiord.
+- **Ojo:** si se vuelve a ejecutar `fase1_descripcion.py`, regenera `fase1.csv` y **estos
+  cambios se pierden**. Hay que volver a hacerlos a mano, o pasarlos a un sitio que el script
+  no sobrescriba.
+  
 ### Pendiente (Persona A)
 - Fase 2 (compañeros de deep learning): acordar el orden de medidas, leer los diccionarios con `fusionar_piezas()` y añadir Rojo y Cobre a sus colores.
 - `pipeline.py` que lance la fase 0, la 1 y la 2 seguidas.
