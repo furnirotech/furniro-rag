@@ -13,7 +13,7 @@ BASE = dict(
     status="ACTIVE",
 )
 
-
+#Tests para añadir campos de datos enriquecidos al model Product
 def test_producto_sin_datos_enriquecidos():
     """Un producto sin fila en el CSV sigue siendo válido."""
     p = Product(**BASE)
@@ -46,3 +46,34 @@ def test_los_datos_de_siempre_no_cambian():
     """Los campos nuevos no deben alterar el precio con IVA."""
     p = Product(**BASE, width_cm=45)
     assert p.price_with_vat == 121.0
+
+
+#Tests para incluir materiales, colores y medidas en el texto indexado
+def test_documento_sin_datos_enriquecidos_no_cambia():
+    """Sin datos nuevos, el texto es el de siempre."""
+    p = Product(**BASE)
+    assert p.to_document() == "Silla Nora. Categoría: Sillas. Silla de diseño."
+
+
+def test_documento_incluye_materiales_colores_y_medidas():
+    p = Product(
+        **BASE,
+        width_cm=45,
+        depth_cm=52,
+        height_cm=88,
+        materials=["madera", "tela"],
+        colors=["blanco"],
+    )
+    texto = p.to_document()
+    assert "Materiales: madera, tela." in texto
+    assert "Colores: blanco." in texto
+    assert "Medidas: 45 cm de ancho, 52 cm de fondo, 88 cm de alto." in texto
+
+
+def test_documento_con_medidas_parciales_y_peso():
+    p = Product(**BASE, width_cm=45, weight_kg=4.5)
+    texto = p.to_document()
+    assert "Medidas: 45 cm de ancho." in texto
+    assert "fondo" not in texto
+    assert "Peso: 4,5 kg." in texto
+    assert "None" not in texto
