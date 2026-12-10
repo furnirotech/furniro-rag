@@ -1,3 +1,4 @@
+import re  # para greeting con regex
 from typing import Dict, List, Optional, Tuple
 
 import embeddings
@@ -6,6 +7,14 @@ from catalog import load_policy_chunks, load_products_from_seed
 from search_tools import PolicySearchTool, ProductSearchTool, ToolManager
 from session_manager import SessionManager
 from vector_store import VectorStore
+
+GREETING = re.compile(
+    r"[¡¿\s]*"
+    r"(hola+|buenas|buenos d[ií]as|buenas tardes|buenas noches|hey|hi|hello|salut|oye|"
+    r"holis?|buen(os)? d[ií]as?|qu[eé] tal|bon d[ií]a|bona tarda|saludos|muy buenas)"
+    r"[!?.,\s]*$",
+    re.IGNORECASE,
+)
 
 
 class RAGSystem:
@@ -56,6 +65,14 @@ class RAGSystem:
         self, query: str, session_id: Optional[str] = None
     ) -> Tuple[str, List[str]]:
         """Answer a customer question. Returns (answer, sources)."""
+        # ahorramos tokens en greeting:
+        if GREETING.match(query):
+            answer = (
+                "¡Hola! Soy el asistente de Furniro. "
+                "Pregúntame por productos, precios, envíos o devoluciones."
+            )
+            return answer, []
+
         self.tool_manager.reset_sources()
         history = (
             self.session_manager.get_conversation_history(session_id)
