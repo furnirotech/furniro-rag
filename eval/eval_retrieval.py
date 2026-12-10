@@ -5,7 +5,7 @@
     uv run python eval/eval_retrieval.py --answers   # also generate and check answers
 
 For each question in eval/preguntas_eval.json it searches products or policies
-and checks whether the expected SKU / file shows up in the top-K results.
+and checks whether the expected SKU / policy section shows up in the top-K results.
 
 Metrics:
 - hit@K: share of questions with at least one expected result in the top K.
@@ -42,12 +42,16 @@ RESULTS_DIR = ROOT / "eval" / "resultados"
 
 
 def result_ids(store: VectorStore, question: dict, k: int) -> list:
-    """IDs of the top-k results: SKUs for products, file names for policies."""
+    """IDs of the top-k results: SKUs for products, file and section for policies."""
     if question["tipo"] == "producto":
         results = store.search_products(question["pregunta"], limit=k)
         return [m["sku"] for m in results.metadata]
     results = store.search_policies(question["pregunta"], limit=k)
-    return [m["source"] for m in results.metadata]
+    return [policy_id(m) for m in results.metadata]
+
+
+def policy_id(metadata: dict) -> str:
+    return f'{metadata["source"]}#{metadata["section"]}'
 
 
 def first_hit_rank(found: list, expected: list) -> int:
@@ -164,19 +168,31 @@ def evaluate(
 ) -> list:
     rows = []
     max_k = max(ks)
+    policy_sections = {
+        policy_id(m)
+        for m in store.policies.get(include=["metadatas"])["metadatas"]
+    } if any(q["tipo"] == "politica" for q in questions) else set()
     for q in questions:
-        found = result_ids(store, q, max_k)
-        rank = first_hit_rank(found, q["esperado"])
+        expected = q["esperado"]
+        if q["tipo"] == "politica":
+            expected = [
+                policy_id({"source": source, "section": q["seccion_esperada"]})
+                for source in expected
+            ]
+        covered = q["tipo"] != "politica" or bool(policy_sections.intersection(expected))
+        found = result_ids(store, q, max_k) if covered else []
+        rank = first_hit_rank(found, expected) if covered else None
         row = {
             "id": q["id"],
             "tipo": q["tipo"],
             "pregunta": q["pregunta"],
-            "esperado": "|".join(q["esperado"]),
+            "esperado": "|".join(expected),
+            "cobertura": "disponible" if covered else "sin_evidencia_indexada",
             "rank": rank,
             "top": "|".join(found[:max_k]),
         }
         for k in ks:
-            row[f"hit@{k}"] = int(0 < rank <= k)
+            row[f"hit@{k}"] = int(0 < rank <= k) if covered else None
 
         if rag_system is not None:
             answer, sources = rag_system.query(q["pregunta"])
@@ -206,11 +222,13 @@ def summarize(rows: list, ks: list) -> None:
     )
     print(f"{'id':<6}{'tipo':<10}{'rank':>5}  pregunta")
     for r in rows:
-        mark = "X" if r["rank"] == 0 else str(r["rank"])
+        mark = "N/A" if r["rank"] is None else str(r["rank"] or "X")
         print(f"{r['id']:<6}{r['tipo']:<10}{mark:>5}  {r['pregunta']}")
     print()
     for tipo in ("producto", "politica", None):
         subset = [r for r in rows if tipo is None or r["tipo"] == tipo]
+        print(f"Cobertura {tipo or 'TOTAL'}: {sum(r['rank'] is not None for r in subset)}/{len(subset)}")
+        subset = [r for r in subset if r["rank"] is not None]
         if not subset:
             continue
         label = tipo or "TOTAL"
@@ -252,6 +270,10 @@ def main(
     rag_system=None,
 ) -> list:
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))["preguntas"]
+    if not questions:
+        sys.exit("El dataset está vacío.")
+    if not ks or min(ks) < 1:
+        sys.exit("K debe ser positivo.")
     store = store or VectorStore(
         config.CHROMA_PATH,
         embeddings.make_embedding_function(config),
