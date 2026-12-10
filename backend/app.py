@@ -85,7 +85,7 @@ def query(request: QueryRequest):
     except Exception as e:
         logger.exception("query failed")
         raise HTTPException(
-            status_code=500, detail=f"Error al generar la respuesta: {e}"
+            status_code=500, detail=f"Error al generar la respuesta."
         )
     logger.info(
         "query session=%s duration_ms=%d sources=%d",
