@@ -44,3 +44,30 @@ def test_tool_manager_sources_and_unknown_tool(indexed_store):
     manager.reset_sources()
     assert manager.get_last_sources() == []
     assert "not found" in manager.execute_tool("nope")
+
+def test_price_filters(indexed_store):
+    metas = indexed_store.products.get(include=["metadatas"])["metadatas"]
+    prices = sorted(m["price_eur"] for m in metas)
+    low, high = prices[len(prices) // 4], prices[3 * len(prices) // 4]
+
+    # el almacén solo devuelve productos dentro del rango
+    results = indexed_store.search_products(
+        "mueble", min_price=low, max_price=high, limit=20
+    )
+    assert results.metadata
+    assert all(low <= m["price_eur"] <= high for m in results.metadata)
+
+    # la herramienta acepta los números como texto y no da error
+    tool = ProductSearchTool(indexed_store)
+    text = tool.execute(query="mueble", min_price=str(low), max_price=str(high))
+    assert "deben ser números" not in text
+    assert tool.last_sources
+
+    # validaciones y mensaje cuando los filtros no dejan ningún producto
+    assert "no puede ser mayor" in tool.execute(
+        query="sofá", min_price=500, max_price=100
+    )
+    assert "deben ser números" in tool.execute(query="sofá", max_price="barato")
+    assert "Ningún producto cumple esos filtros" in tool.execute(
+        query="sofá", max_price=1
+    )
