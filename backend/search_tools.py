@@ -32,23 +32,15 @@ class ProductSearchTool(Tool):
     def __init__(self, vector_store: VectorStore):
         self.store = vector_store
         self.last_sources: List[str] = []
-        self.categories = vector_store.get_categories()
 
     def get_tool_definition(self) -> Dict[str, Any]:
-        category_param: Dict[str, Any] = {
-            "type": "string",
-            "description": "Categoría para filtrar (opcional)",
-        }
-        if self.categories:
-            category_param["enum"] = self.categories
         return {
             "type": "function",
             "function": {
                 "name": "search_products",
                 "description": (
-                    "Busca productos del catálogo de Furniro por descripción, "
-                    "nombre, tipo de mueble, color o material. Devuelve nombre, "
-                    "SKU, categoría, precio con IVA, stock y si sigue a la venta."
+                    "Busca productos del catálogo de Furniro. Devuelve nombre, "
+                    "SKU, precio, stock y disponibilidad."
                 ),
                 "parameters": {
                     "type": "object",
@@ -57,7 +49,10 @@ class ProductSearchTool(Tool):
                             "type": "string",
                             "description": "Qué busca el cliente, en lenguaje natural",
                         },
-                        "category": category_param,
+                        "category": {
+                            "type": "string",
+                            "description": "Categoría (ej: sofás, sillas, mesas). Opcional.",
+                        },
                     },
                     "required": ["query"],
                 },
@@ -105,9 +100,8 @@ class PolicySearchTool(Tool):
             "function": {
                 "name": "search_policies",
                 "description": (
-                    "Busca en las políticas y preguntas frecuentes de la tienda: "
-                    "envíos, plazos, pedidos, devoluciones, garantía, montaje, "
-                    "pagos y cuidado de los muebles."
+                    "Busca en las políticas y FAQ de la tienda "
+                    "(envíos, devoluciones, etc.). Devuelve fragmentos relevantes."
                 ),
                 "parameters": {
                     "type": "object",
