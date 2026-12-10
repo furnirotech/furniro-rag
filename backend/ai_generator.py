@@ -8,7 +8,7 @@ import json
 import logging
 from typing import Any, Dict, List, Optional
 
-from openai import OpenAI
+from openai import BadRequestError, OpenAI
 
 logger = logging.getLogger(__name__)
 
@@ -96,7 +96,39 @@ Reglas:
 
         # Rounds used up: ask for a final answer without tools
         final_params: Dict[str, Any] = {**self.base_params, "messages": messages}
-        final = self.client.chat.completions.create(**final_params)
+        try:
+            final = self.client.chat.completions.create(**final_params)
+        except BadRequestError:
+            if not tools or not tool_manager:
+                raise
+
+            # Some OpenAI-compatible providers (notably Gemini) reject a
+            # no-tools follow-up after tool calls. Retry once with tools
+            # available, but execute at most one extra tool call.
+            compatibility_params = {
+                **final_params,
+                "tools": tools,
+                "tool_choice": "auto",
+            }
+            compatibility = self.client.chat.completions.create(
+                **compatibility_params
+            )
+            message = compatibility.choices[0].message
+            if not message.tool_calls:
+                return message.content or ""
+
+            messages.append(self._assistant_message(message))
+            for call in message.tool_calls:
+                messages.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": call.id,
+                        "content": self._run_tool(call, tool_manager),
+                    }
+                )
+            final = self.client.chat.completions.create(
+                **{**self.base_params, "messages": messages}
+            )
         return final.choices[0].message.content or ""
 
     @staticmethod
