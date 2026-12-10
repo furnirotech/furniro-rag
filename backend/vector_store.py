@@ -6,6 +6,8 @@ import chromadb
 from chromadb.config import Settings
 from models import PolicyChunk, Product
 
+from text_utils import normalize
+
 logger = logging.getLogger(__name__)
 
 
@@ -154,12 +156,23 @@ class VectorStore:
 
     # ------------------------------------------------------------- reading ---
 
-    def search_products(
+    def search_products( #la llamada pasa a ser keyword-only
         self,
         query: str,
+        *,
         category: Optional[str] = None,
+        material: Optional[str] = None,
+        color: Optional[str] = None,
         only_active: bool = False,
         limit: Optional[int] = None,
+        max_width_cm: Optional[float] = None,
+        min_width_cm: Optional[float] = None,
+        max_height_cm: Optional[float] = None,
+        min_height_cm: Optional[float] = None,
+        max_depth_cm: Optional[float] = None,
+        min_depth_cm: Optional[float] = None,
+        min_weight_kg: Optional[float] = None,
+        max_weight_kg: Optional[float] = None,
         min_price: Optional[float] = None,
         max_price: Optional[float] = None,
     ) -> SearchResults:
@@ -169,10 +182,25 @@ class VectorStore:
             filters.append({"category": category})
         if only_active:
             filters.append({"status": "ACTIVE"})
-        if min_price is not None:
-            filters.append({"price_eur": {"$gte": min_price}})
-        if max_price is not None:
-            filters.append({"price_eur": {"$lte": max_price}})
+        if material:
+            filters.append({"material": normalize(material)})
+        if color:
+            filters.append({"color": normalize(color)})
+
+        ranges = {
+            "price_eur": (min_price, max_price),
+            "width_cm": (min_width_cm, max_width_cm),
+            "height_cm": (min_height_cm, max_height_cm),
+            "depth_cm": (min_depth_cm, max_depth_cm),
+            "weight_kg": (min_weight_kg, max_weight_kg),
+        }
+
+        for key, (low, high) in ranges.items():
+            if low is not None:
+                filters.append({key: {"$gte": low}})
+            if high is not None:
+                filters.append({key: {"$lte": high}})
+
         where = None
         if len(filters) == 1:
             where = filters[0]
