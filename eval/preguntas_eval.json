@@ -240,9 +240,6 @@
       "id": "s02",
       "pregunta": "Quiero cancelar mi pedido, ¿cómo lo hago?",
       "tipo": "politica",
-<<<<<<< Updated upstream
-      "esperado": ["pedidos-y-envios.md"]
-=======
       "esperado": ["pedidos-y-envios.md"],
       "debe_contener": ["Pendiente", "atención al cliente"],
       "debe_evitar": ["puedes cancelarlo después de enviarlo"]
@@ -389,7 +386,6 @@
       "esperado": ["entrega-y-montajes.md"],
       "debe_contener": ["no ofrecemos servicio de montaje"],
       "debe_contener_alguno": ["atención al cliente", "instrucciones"]
->>>>>>> Stashed changes
     }
   ]
 }
