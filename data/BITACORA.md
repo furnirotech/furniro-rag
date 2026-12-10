@@ -75,6 +75,38 @@ Sirve para que quien entre en Datos tras la rotación sepa dónde estamos.
 | FUR-ARM-067 | ¿Cuánto mide de alto el armario blanco? | No dispone de esa información | Sin información |
 | FUR-COM-021 | ¿La cómoda Oslo es de madera maciza? | Madera clara, no indica si es maciza | Acierto parcial |
 
+### 8. Políticas de devoluciones y garantía
+- **Fichero:** `data/politicas/pedidos-y-envios.md`, secciones `## Devoluciones` y `## Garantía`.
+- **Qué es:** el texto que el bot consulta para responder sobre devoluciones, reembolsos,
+  cambios, garantía y productos que llegan dañados o equivocados.
+- **Cómo se hizo:** se añadió a la política que ya existía, con la misma estructura (`##` por tema)
+  y un subapartado en negrita por pregunta típica del cliente (cómo devolver, coste, reembolso,
+  qué cubre la garantía, cómo reclamar...).
+- **De dónde salen los datos:**
+  - De la ley estatal (RDL 1/2007, compras a distancia): 14 días naturales para desistir sin dar
+    motivo, reembolso en 14 días con el mismo método de pago y excepción de los productos
+    precintados por higiene (textiles de cama abiertos).
+  - De la garantía legal (RDL 1/2007 con la reforma del RDL 7/2021): 3 años desde la entrega;
+    reparación o sustitución gratis y, si no es posible, rebaja o reembolso.
+  - De la tienda: envío fijo de 8 € con IVA, estados del pedido y cancelación solo en Pendiente.
+    Las devoluciones solo se aceptan en pedidos Entregados.
+  - Decisiones del equipo: recogida a domicilio de 8 € (igual que el envío) y gratuita si el
+    producto llega dañado; 7 días para avisar de daños en el transporte (después sigue cubierto);
+    sin cambios directos (se devuelve y se hace un pedido nuevo); las vetas y diferencias de tono de
+    los materiales naturales (madera, ratán, mármol...) no son defectos.
+  - El asistente no tramita devoluciones ni reclamaciones: siempre deriva a atención al cliente.
+
+### 9. Preguntas de evaluación de devoluciones y garantía
+- **Fichero:** `eval/preguntas_eval.json`, preguntas s03 a s24 (22 preguntas).
+- **Qué miden:** si el buscador encuentra `pedidos-y-envios.md` para preguntas sobre devoluciones
+  (10) y garantía (12).
+- **Variedad:** 5 con faltas de ortografía ("me arrepenti de la compra puedo devolverla??"),
+  preguntas coloquiales ("Ya monté la cómoda y no me convence") y 6 en las que el bot debe derivar
+  a una persona (reclamar la garantía, un pedido concreto, un producto que llega roto...).
+  En `notas` está lo que debería responder el bot, para evaluar luego la respuesta.
+- **Resultado:** entran en la evaluación del día (43 preguntas, hit@1 = 0,95 en políticas).
+
+
 ## 10-12-2026 
 
 ### 1. Reorganización de carpetas de `data/`
@@ -98,9 +130,76 @@ Sirve para que quien entre en Datos tras la rotación sepa dónde estamos.
 - Al juntar cambios con un compañero en `get_tables.py` se perdió la ruta `datos_csv`: se corrigió y se avisó.
 - GitHub Desktop guardó cambios en "Stashed Changes" al hacer el merge: se recuperaron con Restore.
 
-### Pendiente
+### 5. Medidas del catálogo (Persona A)
+- **Objetivo:** que cada producto tenga largo, ancho y alto, para que el bot pueda responder a
+  "¿cuánto mide?" y "¿me cabe?" (la política de entrega pide comprobar que el mueble cabe por
+  puertas y pasillos).
+- **Cómo se hizo (de más a menos fiable):**
+  1. Medidas escritas en la descripción: solo 5 productos (cojín 45x45, alfombras 160x230 y 200x300,
+     lámina 50x70 y espejo de 60 cm). Las saca la fase 1 y no se tocan.
+  2. Tipo de objeto de cada producto (61 tipos): silla de comedor, sofá de 3 plazas, mesa de
+     comedor para 8, lámpara de pie...
+  3. Medida de referencia de cada tipo, **contrastada con productos reales** (sobre todo IKEA, más
+     Sklum y El Corte Inglés): valor central redondeado a 5 cm. Las URLs de cada referencia están en
+     `referencias_subtipo.csv`.
+- **Resultado:** 5 productos con medidas de la descripción, 40 con medida contrastada y 35 con medida
+  genérica sin contrastar (sobre todo decoración, lámparas y textiles).
+- **Decisiones:**
+  - Todos los productos del mismo tipo comparten medida (las sillas de comedor miden todas igual):
+    no sabemos más y así es honesto.
+  - Camas para colchón de 150x190 (el estándar en España).
+  - Perchero Árbol: es de pared (lo dice la descripción); la tabla anterior lo medía como perchero de pie de 175 cm.
+  - Cabecero Sol: medio sol de 160 cm de ancho, por eso 80 de alto.
+  - Mesita Alba: 40 cm de ancho. Con esto el bot ya podría encontrarla (era el falso negativo de la foto del "antes").
+
+### 6. Fase 2 de medidas: `scripts/medidas.py` → `procesado/medidas.csv` (Persona A)
+- **Qué hace:** lee `procesado/fase1.csv`, decide qué objeto es cada producto y rellena las medidas
+  que la fase 1 deja vacías. Lo de la fase 1 nunca se sobrescribe.
+- **Cómo decide el objeto:**
+  1. Con la fase 1 y unas reglas dentro del script (`REGLAS`): tipo (primera palabra del nombre),
+     pistas de la descripción ("de pie", "extensible"...), plazas y forma del sofá.
+  2. Si quedan varias opciones, la IA (`enriquecimiento.py`, CLIP sobre la foto) elige, pero solo
+     entre esas opciones.
+  3. Sin IA, se usa la primera opción y se marca para revisar.
+- **Conjuntos:** las medidas van por pieza en la columna `componentes` (JSON con unidades y medidas
+  de cada pieza). Las piezas están en `CONJUNTOS` dentro del script.
+- **Referencia:** `referencias/referencias_objeto.csv`, con el mismo formato que las de colores y
+  materiales (`description`, `objeto`, `largo_cm`, `ancho_cm`, `alto_cm`): 67 filas, 4 conjuntos
+  sin medidas y 6 piezas de conjunto con las suyas.
+- **Columna `fuente`:** añade `objeto:fase1`, `objeto:estimado_clip` o `objeto:por_defecto` y
+  `largo_cm:referencia_objeto` (o la medida que sea) sin borrar lo de la fase 1.
+- **Resultado sin IA (80 productos):** 74 se deciden con la fase 1 y 6 necesitan la IA (sofás Tortuga,
+  Otoño, Esmeralda, Habana y Arena, y Escritorio Fiord). Todas las comprobaciones salen OK (todos
+  tienen medidas o piezas, largo ≥ ancho, más plazas = sofá más largo, mesas y escritorios de 65 a
+  80 cm de alto).
+- **Tests:** `uv run pytest data/scripts` (13 tests, sin red ni IA).
+
+### 7. `scripts/enriquecimiento.py`, parte del objeto (Persona A)
+- Elige el objeto con CLIP a partir de las descripciones de `referencias_objeto.csv` y solo devuelve
+  el nombre (ni medidas ni piezas). Colores y materiales no se han tocado.
+- Se quitó el ajuste de las medidas por la proporción de la foto: depende del encuadre, no del mueble.
+- Para pruebas: `--limite 5`, `--skus ...` y `--comparar` (porcentaje de acierto de la IA frente a otro CSV).
+
+### 8. Problemas encontrados (Persona A)
+- Regla mal ordenada: la Lámpara Tierra ("de mesa con pie de cerámica") salía como lámpara de pie.
+  Se corrigió buscando frases ("de pie", "de mesa") en vez de palabras sueltas.
+- `get_tables.py` deja vacía la columna `is_primary` de las imágenes: la foto principal se elige
+  con `sort_order = 0`.
+- flake8 marca que a `fase1_descripcion.py` le falta un salto de línea al final.
+- CLIP no se ha podido probar todavía (hay que descargar el modelo).
+- **La versión de `medidas.py` subida no es la última:** busca `objeto.csv` en lugar de
+  `referencias_objeto.csv`, espera columnas que ya no están en el CSV y todavía usa el archivo de
+  correcciones, que se ha eliminado. Así no funciona.
+
+### Pendiente (Persona A)
 - Fase 2 (compañeros de deep learning): acordar el orden de medidas, leer los diccionarios con `fusionar_piezas()` y añadir Rojo y Cobre a sus colores.
 - `pipeline.py` que lance la fase 0, la 1 y la 2 seguidas.
 - Sección de daños duplicada (s23).
 - Dudas para FullStack: subida sin coste, kit antivuelco, envíos a Baleares y Canarias.
 - Repetir las 10 preguntas de producto del "antes" cuando el enriquecimiento esté en el bot.
+- Subir la última versión de `medidas.py`, `test_medidas.py` y `enriquecimiento.py`, con la ruta
+  `referencias_objeto.csv`.
+- Ejecutar `medidas.py` con IA y revisar los 6 productos dudosos.
+- Estimar el peso a partir del objeto, las medidas y el material.
+- Decidir si se borran `referencias_subtipo.csv` y `reglas_subtipo.csv` (ya no los usa ningún
+  script) y dónde se guardan las URLs de las referencias para el informe.
