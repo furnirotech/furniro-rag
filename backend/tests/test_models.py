@@ -17,34 +17,34 @@ BASE = dict(
 def test_producto_sin_datos_enriquecidos():
     """Un producto sin fila en el CSV sigue siendo válido."""
     p = Product(**BASE)
-    assert p.width_cm is None
-    assert p.depth_cm is None
-    assert p.height_cm is None
-    assert p.weight_kg is None
-    assert p.materials == []
-    assert p.colors == []
+    assert p.largo_cm is None
+    assert p.ancho_cm is None
+    assert p.alto_cm is None
+    assert p.peso_kg is None
+    assert p.materiales == []
+    assert p.colores == []
 
 
 def test_producto_con_datos_enriquecidos():
     p = Product(
         **BASE,
-        width_cm=45,
-        depth_cm=52,
-        height_cm=88,
-        materials=["madera", "tela"],
-        colors=["blanco"],
-        weight_kg=4.5,
+        largo_cm=45,
+        ancho_cm=52,
+        alto_cm=88,
+        materiales=["madera", "tela"],
+        colores=["blanco"],
+        peso_kg=4.5,
     )
-    assert p.width_cm == 45
-    assert p.height_cm == 88
-    assert p.materials[0] == "madera"  # el primero es el principal
-    assert p.colors == ["blanco"]
-    assert p.weight_kg == 4.5
+    assert p.largo_cm == 45
+    assert p.alto_cm == 88
+    assert p.materiales[0] == "madera"  # el primero es el principal
+    assert p.colores == ["blanco"]
+    assert p.peso_kg == 4.5
 
 
 def test_los_datos_de_siempre_no_cambian():
     """Los campos nuevos no deben alterar el precio con IVA."""
-    p = Product(**BASE, width_cm=45)
+    p = Product(**BASE, largo_cm=45)
     assert p.price_with_vat == 121.0
 
 
@@ -58,11 +58,11 @@ def test_documento_sin_datos_enriquecidos_no_cambia():
 def test_documento_incluye_materiales_colores_y_medidas():
     p = Product(
         **BASE,
-        width_cm=45,
-        depth_cm=52,
-        height_cm=88,
-        materials=["madera", "tela"],
-        colors=["blanco"],
+        largo_cm=45,
+        ancho_cm=52,
+        alto_cm=88,
+        materiales=["madera", "tela"],
+        colores=["blanco"],
     )
     texto = p.to_document()
     assert "Materiales: madera, tela." in texto
@@ -71,7 +71,7 @@ def test_documento_incluye_materiales_colores_y_medidas():
 
 
 def test_documento_con_medidas_parciales_y_peso():
-    p = Product(**BASE, width_cm=45, weight_kg=4.5)
+    p = Product(**BASE, largo_cm=45, peso_kg=4.5)
     texto = p.to_document()
     assert "Medidas: 45 cm de ancho." in texto
     assert "fondo" not in texto
