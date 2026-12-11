@@ -4,7 +4,7 @@
 
 Furniro es un proyecto educativo desarrollado por los alumnos de los bootcamps de The Bridge en València. No es una tienda real: no se venden productos ni se cobra dinero.
 
-## Declaración responsable
+## Declaración
 
 En Furniro respetamos tu privacidad y nos comprometemos a proteger tus datos personales de acuerdo con el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica de Protección de Datos y Garantía de los Derechos Digitales (LOPDGDD).
 
