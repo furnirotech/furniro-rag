@@ -16,7 +16,7 @@ En Furniro respetamos tu privacidad y nos comprometemos a proteger tus datos per
 - **Correo electrónico de contacto**: privacidad@furniro.example
 - **Teléfono**: +34 900 000 000
 
-## ¿Qué datos personales recopilamos?
+## Qué datos personales recopilamos
 
 Recopilamos únicamente los datos necesarios para gestionar tus pedidos y ofrecerte una experiencia de compra adecuada:
 - **Datos identificativos y de contacto**: Nombre, apellidos, DNI/NIF (para facturación), dirección de envío, correo electrónico y teléfono.
@@ -27,7 +27,7 @@ Recopilamos únicamente los datos necesarios para gestionar tus pedidos y ofrece
 
 Utilizamos tus datos personales para las siguientes finalidades:
 - **Gestión de pedidos**: Tramitar la compra, preparar el envío, gestionar la entrega a domicilio y emitir la factura correspondiente.
-- **Atención al cliente**: Resolver consultas, gestionar devoluciones, cambios o garantías de los productos.
+- **Atención al cliente**: Resolver consultas, gestionar devoluciones o garantías de los productos.
 - **Comunicaciones comerciales**: Enviarte novedades, ofertas o catálogos únicamente si has dado tu consentimiento expreso.
 
 ## Legitimación para el tratamiento
