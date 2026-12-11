@@ -6,11 +6,15 @@
 - Policies: markdown files in data/politicas/, split by `## ` sections.
 """
 
+from models import PolicyChunk, Product
+
+
+import csv
+import json
+import logging
 import re
 from pathlib import Path
-from typing import Any, Dict, List
-
-from models import PolicyChunk, Product
+from typing import Any, Dict, List, Optional
 
 # ---------------------------------------------------------------- seed.sql ---
 
@@ -124,6 +128,98 @@ def load_products_from_seed(seed_path: str) -> List[Product]:
                 status=str(row.get("status") or "ACTIVE"),
             )
         )
+    return products
+
+
+# ------------------------------------------------------- enriquecimiento ---
+
+logger = logging.getLogger(__name__)
+
+
+def _number(raw: Optional[str]) -> Optional[float]:
+    """'50' -> 50.0 · '' -> None · '4,5' -> 4.5"""
+    if raw is None or not raw.strip():
+        return None
+    try:
+        return float(raw.strip().replace(",", "."))
+    except ValueError:
+        return None
+
+
+def _yes_no(raw: Optional[str]) -> Optional[bool]:
+    """'si' -> True · 'no' -> False · cualquier otra cosa -> None"""
+    value = (raw or "").strip().lower()
+    if value in ("si", "sí"):
+        return True
+    if value == "no":
+        return False
+    return None
+
+
+def _parts(raw: Optional[str]) -> List[str]:
+    """'{"pata": "Madera", "cuerpo": "Plástico"}' -> ["Plástico", "Madera"].
+
+    La parte "cuerpo" va primero (es la principal). Valores como "Tela / Lino"
+    se separan en dos, y los repetidos se quitan.
+    """
+    if not raw or not raw.strip():
+        return []
+    try:
+        parts = json.loads(raw)
+    except json.JSONDecodeError:
+        return []
+    if not isinstance(parts, dict):
+        return []
+    result: List[str] = []
+    for key in sorted(parts, key=lambda k: k != "cuerpo"):
+        for item in str(parts[key]).split("/"):
+            item = item.strip()
+            if item and item not in result:
+                result.append(item)
+    return result
+
+
+def load_enrichment(csv_path: str) -> Dict[str, Dict[str, Any]]:
+    """Lee el CSV de Datos y devuelve {id_producto: {campo: valor}}."""
+    path = Path(csv_path)
+    if not path.exists():
+        logger.warning("No existe el CSV de enriquecimiento: %s", csv_path)
+        return {}
+    enrichment: Dict[str, Dict[str, Any]] = {}
+    # utf-8-sig: el CSV viene de Excel y empieza con un carácter invisible (BOM)
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            product_id = (row.get("id") or "").strip()
+            if not product_id:
+                continue
+            plazas = _number(row.get("plazas"))
+            enrichment[product_id] = {
+                "largo_cm": _number(row.get("largo_cm")),
+                "ancho_cm": _number(row.get("ancho_cm")),
+                "alto_cm": _number(row.get("alto_cm")),
+                "peso_kg": _number(row.get("peso_kg")),
+                "materiales": _parts(row.get("materiales")),
+                "colores": _parts(row.get("colores")),
+                "montaje": _yes_no(row.get("montaje")),
+                "plazas": int(plazas) if plazas is not None else None,
+            }
+    return enrichment
+
+
+def apply_enrichment(
+    products: List[Product], enrichment: Dict[str, Dict[str, Any]]
+) -> List[Product]:
+    """Copia los datos enriquecidos a cada producto, uniendo por product.id.
+
+    Los productos sin entrada se quedan igual, y un valor vacío no pisa nada.
+    """
+    for product in products:
+        for field, value in enrichment.get(product.id, {}).items():
+            if value is not None and value != []:
+                setattr(product, field, value)
+    unknown = set(enrichment) - {p.id for p in products}
+    if unknown:
+        logger.warning("Enriquecimiento con ids que no están en el catálogo: %s", unknown)
     return products
 
 

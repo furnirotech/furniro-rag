@@ -2,7 +2,12 @@ from typing import Dict, List, Optional, Tuple
 
 import embeddings
 from ai_generator import AIGenerator
-from catalog import load_policy_chunks, load_products_from_seed
+from catalog import (
+    apply_enrichment,
+    load_enrichment,
+    load_policy_chunks,
+    load_products_from_seed,
+)
 from search_tools import PolicySearchTool, ProductSearchTool, ToolManager
 from session_manager import SessionManager
 from vector_store import VectorStore
@@ -45,6 +50,9 @@ class RAGSystem:
         if clear_existing:
             self.vector_store.clear_all_data()
         products = load_products_from_seed(self.config.SEED_PATH)
+        products = apply_enrichment(
+            products, load_enrichment(self.config.ENRICHMENT_PATH)
+        )
         chunks = load_policy_chunks(
             self.config.POLICIES_PATH, self.config.POLICY_CHUNK_SIZE
         )
