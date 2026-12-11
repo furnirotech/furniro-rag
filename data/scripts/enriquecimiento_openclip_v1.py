@@ -27,7 +27,8 @@ PROCESSOR = CLIPProcessor.from_pretrained(MODEL_ID)
 # 2. Definir rutas
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 LINKS_PATH = PROJECT_ROOT / "datos_csv" / "product_images.csv"
-REFERENCIA_PATH = PROJECT_ROOT / "referencias" / "referencias_objeto.csv"
+REFERENCIA_PATH = PROJECT_ROOT / "referencias" / "referencias_colores.csv"
+RECORTES_PATH = PROJECT_ROOT / "procesado" / "recortes.csv"
 
 # Funciones
 def codificar_descripciones(lista_descripciones):
@@ -78,6 +79,11 @@ def main():
     csv_referencia = pd.read_csv(REFERENCIA_PATH)
     csv_links = pd.read_csv(LINKS_PATH)
 
+    recortes = pd.read_csv(RECORTES_PATH)
+    recorte_por_sku = dict(zip(recortes["sku"], recortes["ruta_recorte"]))
+    productos = pd.read_csv(PROJECT_ROOT / "datos_csv" / "products.csv")
+    sku_por_id = dict(zip(productos["id"], productos["sku"]))
+
     #Conseguir lista de descripciones
     descriptions_list = csv_referencia["description"].astype(str).tolist()
     #Codificamos a vectores
@@ -88,7 +94,15 @@ def main():
     resultados = []
     for col, fila in csv_links_main_image.iterrows():
         id_producto = fila["product_id"]
-        url_imagen = fila["url"]
+        sku = sku_por_id.get(id_producto)
+        ruta = recorte_por_sku.get(sku)
+        if ruta and (PROJECT_ROOT / ruta).exists():
+            url_imagen = str(PROJECT_ROOT / ruta)   # recorte local
+        else:
+            url_imagen = fila["url"]                # si no hay recorte, la foto original
+
+        print(sku, "->", "recorte" if url_imagen != fila["url"] else "URL")
+
         #Vectorizamos imagen
         try:
             vec_foto = codificar_imagen(url_imagen)
@@ -120,7 +134,7 @@ def main():
     right_on="description", 
     how="left")
 
-    df_final.to_csv("resultados_clasificacion_objetos.csv", index=False)
+    df_final.to_csv(PROJECT_ROOT / "procesado" / "resultados_colores_recorte.csv", index=False)
 
 if __name__ == "__main__":
     main()

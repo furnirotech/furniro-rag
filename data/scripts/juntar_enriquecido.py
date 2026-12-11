@@ -16,7 +16,7 @@ En la columna `fuente` se añade de dónde sale cada valor nuevo:
 Lee (de data/procesado/):
   fase1.csv, colores_probe.csv, materiales_probe.csv, correcciones_manuales.csv
 Escribe:
-  data/procesado/fase1_enriquecida.csv   (mismas columnas que fase1.csv)
+  data/procesado/fase1_fase2_enriquecida.csv   (mismas columnas que fase1.csv)
 
 Uso (desde la carpeta data/):
   uv run python scripts/juntar_enriquecido.py
@@ -64,7 +64,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--fase1", type=Path, default=PROCESADO / "fase1.csv")
     p.add_argument("--correcciones", type=Path, default=PROCESADO / "correcciones_manuales.csv")
-    p.add_argument("--salida", type=Path, default=PROCESADO / "fase1_enriquecida.csv")
+    p.add_argument("--salida", type=Path, default=PROCESADO / "fase1_fase2_enriquecida.csv")
     p.add_argument("--umbral", type=float, default=0.5, help="prob. mínima de CLIP para rellenar sin revisión")
     p.add_argument("--poner", nargs=3, action="append", metavar=("SKU", "VARIABLE", "VALOR"),
                    help="guarda una corrección manual antes de juntar (se puede repetir)")

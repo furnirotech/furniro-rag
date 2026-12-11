@@ -8,7 +8,7 @@ Description: Script para enriquecimiento basado en imágenes usando OpenClip.
 Author:
 Date: 10 dic 2026
 
-Version: 1.1.
+Version: 1.2.
 """
 #Cargamos librerias
 import io
@@ -25,6 +25,7 @@ MODEL_ID = "laion/CLIP-ViT-B-32-laion2B-s34B-b79K"
 MODEL = CLIPModel.from_pretrained(MODEL_ID).eval()
 PROCESSOR = CLIPProcessor.from_pretrained(MODEL_ID)
 
+
 # 2. Definir rutas
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 LINKS_PATH = PROJECT_ROOT / "datos_csv" / "product_images.csv"
@@ -34,6 +35,7 @@ REFERENCIA_COLORES_PATH = PROJECT_ROOT / "referencias" / "referencias_colores.cs
 REFERENCIA_MATERIALES_PATH = PROJECT_ROOT / "referencias" / "referencias_materiales.csv"
 OUT_PATH = PROJECT_ROOT / "procesado"
 OUT_PATH.mkdir(parents=True, exist_ok=True)
+RECORTES_PATH = PROJECT_ROOT / "procesado" / "recortes.csv"
 
 # Funciones
 def codificar_descripciones(lista_descripciones):
@@ -161,11 +163,23 @@ def main():
     #3. Filtramos para quedarnos con las imágenes principales
     csv_links_main_image = links_merged[links_merged["sort_order"] == 0]
 
-    #4. Clasificamos colores
-    clasificacion(csv_links_main_image, referencia_colores, "imputacion_colores_v2.csv", object_ends=True)
+    recortes = pd.read_csv(RECORTES_PATH)
+    sku_por_id = dict(zip(products["id"], products["sku"]))
+    recorte_por_sku = dict(zip(recortes["sku"], recortes["ruta_recorte"]))
+    def a_recorte(fila):
+        ruta = recorte_por_sku.get(sku_por_id.get(fila["product_id"]))
+        if ruta and (PROJECT_ROOT / ruta).exists():
+            return str(PROJECT_ROOT / ruta)
+        return fila["url"]
 
+    csv_links_main_image = csv_links_main_image.copy()
+    csv_links_main_image["url"] = csv_links_main_image.apply(a_recorte, axis=1)
+    print("Usando recorte:", (~csv_links_main_image["url"].str.startswith("http")).sum(), "de", len(csv_links_main_image))
+
+    #4. Clasificamos colores
+    clasificacion(csv_links_main_image, referencia_colores, "imputacion_colores_v3_recorte.csv", object_ends=True)
     #5. Clasificacion materiales
-    clasificacion(csv_links_main_image, referencia_materiales, "imputacion_materiales_v2.csv", object_ends=False)
+    clasificacion(csv_links_main_image, referencia_materiales, "imputacion_materiales_v3_recorte.csv", object_ends=False)
 
 if __name__ == "__main__":
     main()

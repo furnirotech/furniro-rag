@@ -33,3 +33,5 @@ eval/resultados/
 .DS_Store
 Thumbs.db
 /data/imagenes/revision
+*.npz
+data/imagenes/kmeans/

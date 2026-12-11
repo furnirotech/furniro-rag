@@ -1,5 +1,5 @@
 sku,nombre,tipo,color_real,color_pred,prob,color_pred_2,prob_2,prob_sin_reglas,color_zero_shot,material,material_fuente,modelo
-FUR-SIL-001,Silla Nora,hueco,,Blanco,0.368,Gris,0.221,0.634,Blanco,Madera,prediccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-001,Silla Nora,hueco,,Blanco,0.413,Gris,0.248,0.634,Blanco,Plástico,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
 FUR-SIL-002,Silla Leviosa,conocido,Gris,Beige / Crudo,0.428,Blanco,0.157,0.72,Beige / Crudo,Tela / Lino,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
 FUR-TAB-003,Taburete Lolito,conocido,Madera natural,Madera natural,0.757,Marrón,0.07,0.973,Madera natural,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
 FUR-SIL-004,Silla Respira,conocido,Blanco,Beige / Crudo,0.521,Blanco,0.095,0.834,Beige / Crudo,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
@@ -57,7 +57,7 @@ FUR-SOF-055,Sofá Atlas,conocido,Gris,Gris,0.584,Beige / Crudo,0.082,0.995,Gris,
 FUR-SOF-056,Sofá Mimo,conocido,Rosa,Rosa,0.532,Beige / Crudo,0.102,0.991,Rosa,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
 FUR-LAM-057,Lámpara Gota,conocido,Cobre,Negro,0.409,Gris,0.201,0.439,Negro,Metal,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
 FUR-LAM-058,Lámpara Grúa,conocido,Gris,Gris,0.639,Negro,0.132,0.982,Gris,Metal,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
-FUR-LAM-059,Lámpara Seta,conocido,Terracota / Mostaza,Terracota / Mostaza,0.624,Blanco,0.116,0.992,Terracota / Mostaza,Cristal / Espejo,prediccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-059,Lámpara Seta,conocido,Terracota / Mostaza,Terracota / Mostaza,0.587,Blanco,0.109,0.992,Terracota / Mostaza,Plástico,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
 FUR-APL-060,Aplique Halo,conocido,Negro,Gris,0.722,Blanco,0.118,0.983,Gris,Metal,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
 FUR-LAM-061,Lámpara Cesta,conocido,Madera natural,Madera natural,0.382,Marrón,0.379,0.087,Marrón,Mimbre / Ratán / Yute,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
 FUR-FLE-062,Flexo Cobre,conocido,Cobre,Cobre,0.471,Blanco,0.267,0.706,Cobre,Metal,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
