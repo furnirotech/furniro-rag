@@ -127,9 +127,9 @@ class ProductSearchTool(Tool):
             "limit": {
                 "type": "integer",
                 "description": (
-                    "Número de productos a devolver (por defecto 5, máximo 20). Déjalo "
-                    "vacío salvo que el cliente pida ver más de 5 o un número concreto de "
-                    "productos. No lo uses para devolver menos de 5 por tu cuenta (opcional)"
+                    "Número de productos a devolver (por defecto 10, máximo 20). "
+                    "Déjalo vacío salvo que el cliente pida ver más de 10 productos. "
+                    "No lo uses para devolver menos de 10 (opcional)."
                 ),
             },
         }
@@ -249,7 +249,6 @@ class ProductSearchTool(Tool):
                 f"{meta['price_eur']:.2f} € IVA incl. | {availability}\n  {doc}"
             )
             sources.append(f"{meta['name']} ({meta['sku']})")
-        # self.last_sources = sources
         self._remember_sources(sources)
         if results.has_more:
             lines.append(

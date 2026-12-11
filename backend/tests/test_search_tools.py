@@ -204,3 +204,20 @@ def test_tool_warns_when_there_are_more_results(furniture_store):
     text = tool.execute(query="sofá")
     assert "hay más" in text
     assert "Se muestran 2 productos" in text
+
+def test_has_more_when_limit_is_smaller_than_matches(furniture_store):
+    results = furniture_store.search_products("sofá", limit=2)
+    assert len(results.documents) == 2
+    assert results.has_more is True
+
+
+def test_no_has_more_when_everything_fits(furniture_store):
+    results = furniture_store.search_products("sofá", limit=10)
+    assert results.has_more is False
+
+
+def test_tool_warns_when_there_are_more_results(furniture_store):
+    furniture_store.max_product_results = 2
+    text = ProductSearchTool(furniture_store).execute(query="sofá")
+    assert "hay más" in text
+    assert "Se muestran 2 productos" in text
