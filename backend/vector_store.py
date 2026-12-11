@@ -19,6 +19,7 @@ class SearchResults:
     metadata: List[Dict[str, Any]]
     distances: List[float]
     error: Optional[str] = None
+    has_more: bool = False
 
     @classmethod
     def from_chroma(cls, chroma_results: Dict) -> "SearchResults":
@@ -53,6 +54,16 @@ class SearchResults:
             distances=[self.distances[i] for i in keep],
         )
 
+    def cut(self, n: int) -> "SearchResults":
+        """Keep the first n results; has_more says whether there were more."""
+        return SearchResults(
+            documents=self.documents[:n],
+            metadata=self.metadata[:n],
+            distances=self.distances[:n],
+            error=self.error,
+            has_more=len(self.documents) > n,
+        )
+
 
 class VectorStore:
     """ChromaDB storage with two collections.
@@ -72,6 +83,7 @@ class VectorStore:
         max_results: int = 5,
         embedding_signature: str = "",
         max_distance: float = 0,
+        max_product_results: int = 10,
     ):
         """`embedding_signature` (provider:model) is stored with each collection:
         if it changes, the old vectors are useless and the collection is rebuilt."""
@@ -85,6 +97,7 @@ class VectorStore:
         )
         self.products = self._create_collection(self.PRODUCTS)
         self.policies = self._create_collection(self.POLICIES)
+        self.max_product_results = max_product_results
 
     def _create_collection(self, name: str):
         """Create or get a ChromaDB collection (cosine distance).
@@ -236,10 +249,12 @@ class VectorStore:
             where = filters[0]
         elif filters:
             where = {"$and": filters}
-        results = self._query(self.products, query, where, limit)
+        wanted = limit or self.max_product_results
+        # ask for one more than we show, to know if there are more
+        results = self._query(self.products, query, where, wanted + 1)
         if self.max_distance > 0 and not results.error:
             results = results.keep_closer_than(self.max_distance)
-        return results
+        return results.cut(wanted)
 
     def search_policies(self, query: str, limit: Optional[int] = None) -> SearchResults:
         """Semantic search over the policy / FAQ chunks."""
