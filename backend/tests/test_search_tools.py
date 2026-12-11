@@ -56,24 +56,24 @@ def test_price_filters(indexed_store):
 
     # el almacén solo devuelve productos dentro del rango
     results = indexed_store.search_products(
-        "mueble", min_price=low, max_price=high, limit=20
+        "mueble", min_precio=low, max_precio=high, limit=20
     )
     assert results.metadata
     assert all(low <= m["price_eur"] <= high for m in results.metadata)
 
     # la herramienta acepta los números como texto y no da error
     tool = ProductSearchTool(indexed_store)
-    text = tool.execute(query="mueble", min_price=str(low), max_price=str(high))
+    text = tool.execute(query="mueble", min_precio=str(low), max_precio=str(high))
     assert "deben ser números" not in text
     assert tool.last_sources
 
     # validaciones y mensaje cuando los filtros no dejan ningún producto
     assert "no puede ser mayor" in tool.execute(
-        query="sofá", min_price=500, max_price=100
+        query="sofá", min_precio=500, max_precio=100
     )
-    assert "deben ser números" in tool.execute(query="sofá", max_price="barato")
+    assert "deben ser números" in tool.execute(query="sofá", max_precio="barato")
     assert "Ningún producto cumple esos filtros" in tool.execute(
-        query="sofá", max_price=1
+        query="sofá", max_precio=1
     )
 
 @pytest.fixture
@@ -88,12 +88,12 @@ def furniture_store(test_config, fake_embedding):
                 "price_eur": price, "stock": 5, "status": status, **extra}
 
     products = [
-        meta("T-A", "Sofá Nube", "Sofás", 400.0, width_cm=150.0, height_cm=85.0,
-             depth_cm=90.0, material="lino", color="beige"),
-        meta("T-B", "Sofá Roca", "Sofás", 900.0, width_cm=250.0, height_cm=80.0,
-             depth_cm=100.0, material="cuero", color="negro"),
-        meta("T-C", "Mesa Roble", "Mesas", 600.0, width_cm=180.0, height_cm=75.0,
-             depth_cm=95.0, material="madera", color="marron"),
+        meta("T-A", "Sofá Nube", "Sofás", 400.0, largo_cm=150.0, alto_cm=85.0,
+             ancho_cm=90.0, material="lino", color="beige"),
+        meta("T-B", "Sofá Roca", "Sofás", 900.0, largo_cm=250.0, alto_cm=80.0,
+             ancho_cm=100.0, material="cuero", color="negro"),
+        meta("T-C", "Mesa Roble", "Mesas", 600.0, largo_cm=180.0, alto_cm=75.0,
+             ancho_cm=95.0, material="madera", color="marron"),
         meta("T-D", "Sofá Sin Medidas", "Sofás", 300.0, material="lino", color="beige"),
         meta("T-E", "Sofá Antiguo", "Sofás", 200.0, status="INACTIVE",
              material="pino", color="blanco"),
@@ -114,20 +114,20 @@ def test_size_material_and_colour_filters(furniture_store):
     s = furniture_store.search_products
 
     # medidas: máximos, mínimos y rangos
-    assert _skus(s("sofá", max_width_cm=200, limit=20)) == {"T-A", "T-C"}
-    assert _skus(s("sofá", min_width_cm=200, limit=20)) == {"T-B"}
-    assert _skus(s("sofá", min_width_cm=140, max_width_cm=200, limit=20)) == {"T-A", "T-C"}
-    assert _skus(s("sofá", max_height_cm=80, limit=20)) == {"T-B", "T-C"}
-    assert _skus(s("sofá", max_width_cm=200, max_depth_cm=90, limit=20)) == {"T-A"}
+    assert _skus(s("sofá", max_largo_cm=200, limit=20)) == {"T-A", "T-C"}
+    assert _skus(s("sofá", min_largo_cm=200, limit=20)) == {"T-B"}
+    assert _skus(s("sofá", min_largo_cm=140, max_largo_cm=200, limit=20)) == {"T-A", "T-C"}
+    assert _skus(s("sofá", max_alto_cm=80, limit=20)) == {"T-B", "T-C"}
+    assert _skus(s("sofá", max_largo_cm=200, max_ancho_cm=90, limit=20)) == {"T-A"}
 
     # material y color se normalizan: mayúsculas y tildes no importan
     assert _skus(s("sofá", material="Lino", limit=20)) == {"T-A", "T-D"}
     assert _skus(s("sofá", color="Marrón", limit=20)) == {"T-C"}
-    assert _skus(s("sofá", material="lino", max_width_cm=200, limit=20)) == {"T-A"}
+    assert _skus(s("sofá", material="lino", max_largo_cm=200, limit=20)) == {"T-A"}
 
     # un producto sin medida queda fuera de cualquier filtro de medida (T-D).
     # Si se implementa la mejora 12, este assert deberá cambiar.
-    assert "T-D" not in _skus(s("sofá", max_width_cm=1000, limit=20))
+    assert "T-D" not in _skus(s("sofá", max_largo_cm=1000, limit=20))
 
     # only_active oculta los descatalogados
     assert "T-E" in _skus(s("sofá", limit=20))
@@ -140,11 +140,11 @@ def test_size_material_and_colour_filters(furniture_store):
 
 def test_tool_filters_by_size_and_material(furniture_store):
     tool = ProductSearchTool(furniture_store)
-    text = tool.execute(query="sofá", max_width_cm="200", material="lino")
+    text = tool.execute(query="sofá", max_largo_cm="200", material="lino")
     assert "Sofá Nube" in text
     assert "Sofá Roca" not in text and "Sofá Sin Medidas" not in text
     assert "Ningún producto cumple esos filtros" in tool.execute(
-        query="sofá", max_width_cm=100
+        query="sofá", max_largo_cm=100
     )
 
 
@@ -153,3 +153,23 @@ def test_tool_schema_matches_execute(furniture_store):
     schema = tool.get_tool_definition()["function"]["parameters"]
     assert schema["required"] == ["query"]
     assert set(schema["properties"]) == set(inspect.signature(tool.execute).parameters)
+
+def test_sources_accumulate_across_calls_and_reset(indexed_store):
+    manager = ToolManager()
+    manager.register_tool(ProductSearchTool(indexed_store))
+
+    manager.execute_tool("search_products", query="sofá de lino beige")
+    first = list(manager.get_last_sources())
+    assert first
+
+    manager.execute_tool("search_products", query="mesa de comedor de madera")
+    second = manager.get_last_sources()
+
+    # the second call must not erase the sources of the first one
+    assert all(source in second for source in first)
+    assert len(second) >= len(first)
+    # no duplicates
+    assert len(second) == len(set(second))
+
+    manager.reset_sources()
+    assert manager.get_last_sources() == []

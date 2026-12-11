@@ -6,6 +6,8 @@ def _num(value: float) -> str:
     """45.0 -> '45', 4.5 -> '4,5' (como se escribe en español)."""
     return f"{value:g}".replace(".", ",")
 
+STOCK_NOTES = ["Agotado.", "Agotada.", "Ya no se vende."]
+
 class Product(BaseModel):
     """A product of the Furniro catalog (same fields as FullStack's `products` table)."""
 
@@ -19,12 +21,12 @@ class Product(BaseModel):
     stock: int
     status: str  # ACTIVE | INACTIVE
     # --- Datos enriquecidos (vienen de data/enriquecimiento.csv) ---
-    width_cm: Optional[float] = None
-    depth_cm: Optional[float] = None
-    height_cm: Optional[float] = None
-    materials: List[str] = []  # el primero es el principal
-    colors: List[str] = []  # el primero es el predominante
-    weight_kg: Optional[float] = None
+    largo_cm: Optional[float] = None
+    ancho_cm: Optional[float] = None
+    alto_cm: Optional[float] = None
+    materiales: List[str] = []  # el primero es el principal
+    colores: List[str] = []  # el primero es el predominante
+    peso_kg: Optional[float] = None
 
     @property
     def price_with_vat(self) -> float:
@@ -41,24 +43,27 @@ class Product(BaseModel):
         Solo información descriptiva y estable. Precio y stock cambian y
         viajan en los metadatos. Los datos enriquecidos se añaden solo si existen.
         """
-        parts = [f"{self.name}. Categoría: {self.category}. {self.description}"]
-        if self.materials:
-            parts.append(f"Materiales: {', '.join(self.materials)}.")
-        if self.colors:
-            parts.append(f"Colores: {', '.join(self.colors)}.")
+        description = self.description
+        for note in STOCK_NOTES:
+            description = description.replace(note, "")
+        parts = [f"{self.name}. Categoría: {self.category}. {description.strip()}"]
+        if self.materiales:
+            parts.append(f"Materiales: {', '.join(self.materiales)}.")
+        if self.colores:
+            parts.append(f"Colores: {', '.join(self.colores)}.")
         medidas = [
             f"{_num(valor)} cm de {nombre}"
             for valor, nombre in (
-                (self.width_cm, "ancho"),
-                (self.depth_cm, "fondo"),
-                (self.height_cm, "alto"),
+                (self.largo_cm, "ancho"),
+                (self.ancho_cm, "fondo"),
+                (self.alto_cm, "alto"),
             )
             if valor is not None
         ]
         if medidas:
             parts.append(f"Medidas: {', '.join(medidas)}.")
-        if self.weight_kg is not None:
-            parts.append(f"Peso: {_num(self.weight_kg)} kg.")
+        if self.peso_kg is not None:
+            parts.append(f"Peso: {_num(self.peso_kg)} kg.")
         return " ".join(parts)
 
 

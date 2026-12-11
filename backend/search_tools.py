@@ -21,45 +21,60 @@ class Tool(ABC):
     def execute(self, *args: Any, **kwargs: Any) -> str:
         """Execute the tool with given parameters"""
 
+    def _remember_sources(self, sources: List[str]) -> None:
+        """Add this call's sources to the ones already collected in this query."""
+        for source in sources:
+            if source not in self.last_sources:
+                self.last_sources.append(source)
+
 NUMERIC_FILTERS = {
-    "min_price": (
+    "min_precio": (
         "Precio mínimo en euros, IVA incluido. Úsalo si el cliente dice "
         "'desde', 'a partir de', 'más de', 'por encima de', 'superior a' o 'mínimo'"
     ),
-    "max_price": (
+    "max_precio": (
         "Precio máximo en euros, IVA incluido. Úsalo si el cliente dice "
         "'hasta', 'menos de', 'por debajo de', 'inferior a' o 'máximo'"
     ),
-    "min_width_cm": (
-        "Ancho mínimo en cm. Úsalo si dice 'de ancho al menos' o 'más de X cm de ancho'"
+    "min_largo_cm": (
+        "Largo mínimo en cm: el lado horizontal MAYOR del producto. En sofás, mesas, "
+        "camas, escritorios o estanterías es la medida de frente, lo que el cliente "
+        "suele llamar 'ancho' o 'largo'. Úsalo si dice 'de ancho al menos', "
+        "'más de X cm de ancho' o 'más de X cm de largo'"
     ),
-    "max_width_cm": (
-        "Ancho máximo en cm. Úsalo si dice 'que quepa en', 'de ancho como mucho' "
-        "o 'menos de X cm de ancho'"
+    "max_largo_cm": (
+        "Largo máximo en cm: el lado horizontal MAYOR del producto. En sofás, mesas, "
+        "camas, escritorios o estanterías es la medida de frente, lo que el cliente "
+        "suele llamar 'ancho' o 'largo'. Úsalo si dice 'que quepa en X cm', "
+        "'de ancho como mucho' o 'menos de X cm de ancho/largo'"
     ),
-    "min_height_cm": (
+    "min_ancho_cm": (
+        "Ancho mínimo en cm: el lado horizontal MENOR del producto, es decir, el fondo "
+        "o la profundidad. Úsalo si dice 'de fondo al menos', 'de profundidad' o "
+        "'más de X cm de fondo'. No lo uses cuando el cliente dice 'ancho' a secas "
+        "hablando del frente del mueble (eso es largo)"
+    ),
+    "max_ancho_cm": (
+        "Ancho máximo en cm: el lado horizontal MENOR del producto, es decir, el fondo "
+        "o la profundidad. Úsalo si dice 'de fondo como mucho', 'poco profundo' o "
+        "'menos de X cm de fondo'. No lo uses cuando el cliente dice 'ancho' a secas "
+        "hablando del frente del mueble (eso es largo)"
+    ),
+    "min_alto_cm": (
         "Alto mínimo en cm. Úsalo si dice 'de alto al menos' o 'más de X cm de alto'"
     ),
-    "max_height_cm": (
+    "max_alto_cm": (
         "Alto máximo en cm. Úsalo si dice 'de alto como mucho' o 'menos de X cm de alto'"
     ),
-    "min_depth_cm": (
-        "Fondo (profundidad) mínimo en cm. Úsalo si dice 'de fondo al menos' "
-        "o 'más de X cm de fondo'"
-    ),
-    "max_depth_cm": (
-        "Fondo (profundidad) máximo en cm. Úsalo si dice 'de fondo como mucho' "
-        "o 'menos de X cm de fondo'"
-    ),
-    "min_weight_kg": "Peso mínimo en kg",
-    "max_weight_kg": "Peso máximo en kg",
+    "min_peso_kg": "Peso mínimo en kg",
+    "max_peso_kg": "Peso máximo en kg",
 }
 
 class ProductSearchTool(Tool):
     """Semantic search over the Furniro catalog.
 
     TODO (students): add filters the model can fill from the question, e.g.
-    max_price, max_width_cm, material, colour... (see VectorStore).
+    max_precio, max_largo_cm, material, colour... (see VectorStore).
     """
 
     def __init__(self, vector_store: VectorStore):
@@ -138,24 +153,24 @@ class ProductSearchTool(Tool):
     color: Optional[str] = None,
     only_active: bool = False,
     limit: Optional[int] = None,
-    max_width_cm: Optional[float] = None,
-    min_width_cm: Optional[float] = None,
-    max_height_cm: Optional[float] = None,
-    min_height_cm: Optional[float] = None,
-    max_depth_cm: Optional[float] = None,
-    min_depth_cm: Optional[float] = None,
-    min_weight_kg: Optional[float] = None,
-    max_weight_kg: Optional[float] = None,
-    min_price: Optional[float] = None,
-    max_price: Optional[float] = None,
+    max_largo_cm: Optional[float] = None,
+    min_largo_cm: Optional[float] = None,
+    max_alto_cm: Optional[float] = None,
+    min_alto_cm: Optional[float] = None,
+    max_ancho_cm: Optional[float] = None,
+    min_ancho_cm: Optional[float] = None,
+    min_peso_kg: Optional[float] = None,
+    max_peso_kg: Optional[float] = None,
+    min_precio: Optional[float] = None,
+    max_precio: Optional[float] = None,
 ) -> str:
         # 1. Agrupa los filtros numéricos que el modelo ha rellenado
         numeric = {k: v for k, v in {
-            "min_price": min_price, "max_price": max_price,
-            "min_width_cm": min_width_cm, "max_width_cm": max_width_cm,
-            "min_height_cm": min_height_cm, "max_height_cm": max_height_cm,
-            "min_depth_cm": min_depth_cm, "max_depth_cm": max_depth_cm,
-            "min_weight_kg": min_weight_kg, "max_weight_kg": max_weight_kg,
+            "min_precio": min_precio, "max_precio": max_precio,
+            "min_largo_cm": min_largo_cm, "max_largo_cm": max_largo_cm,
+            "min_alto_cm": min_alto_cm, "max_alto_cm": max_alto_cm,
+            "min_ancho_cm": min_ancho_cm, "max_ancho_cm": max_ancho_cm,
+            "min_peso_kg": min_peso_kg, "max_peso_kg": max_peso_kg,
         }.items() if v is not None}
 
         # 2. Convierte los tipos (el modelo a veces manda "200" como texto)
@@ -166,7 +181,7 @@ class ProductSearchTool(Tool):
             return "Los filtros numéricos y el límite deben ser números."
 
         # 3. Comprueba que ningún mínimo sea mayor que su máximo
-        for base in ("price", "width_cm", "height_cm", "depth_cm", "weight_kg"):
+        for base in ("precio", "largo_cm", "alto_cm", "ancho_cm", "peso_kg"):
             low, high = numeric.get(f"min_{base}"), numeric.get(f"max_{base}")
             if low is not None and high is not None and low > high:
                 return f"El mínimo de {base} no puede ser mayor que el máximo."
@@ -210,7 +225,8 @@ class ProductSearchTool(Tool):
                 f"{meta['price_eur']:.2f} € IVA incl. | {availability}\n  {doc}"
             )
             sources.append(f"{meta['name']} ({meta['sku']})")
-        self.last_sources = sources
+        # self.last_sources = sources
+        self._remember_sources(sources)
         return "\n".join(lines)
 
 
@@ -258,7 +274,8 @@ class PolicySearchTool(Tool):
             lines.append(f"[{label}]\n{doc}")
             if label not in sources:
                 sources.append(label)
-        self.last_sources = sources
+        # self.last_sources = sources
+        self._remember_sources(sources)
         return "\n\n".join(lines)
 
 
