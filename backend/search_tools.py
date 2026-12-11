@@ -21,6 +21,12 @@ class Tool(ABC):
     def execute(self, *args: Any, **kwargs: Any) -> str:
         """Execute the tool with given parameters"""
 
+    def _remember_sources(self, sources: List[str]) -> None:
+        """Add this call's sources to the ones already collected in this query."""
+        for source in sources:
+            if source not in self.last_sources:
+                self.last_sources.append(source)
+
 NUMERIC_FILTERS = {
     "min_price": (
         "Precio mínimo en euros, IVA incluido. Úsalo si el cliente dice "
@@ -210,7 +216,8 @@ class ProductSearchTool(Tool):
                 f"{meta['price_eur']:.2f} € IVA incl. | {availability}\n  {doc}"
             )
             sources.append(f"{meta['name']} ({meta['sku']})")
-        self.last_sources = sources
+        # self.last_sources = sources
+        self._remember_sources(sources)
         return "\n".join(lines)
 
 
@@ -258,7 +265,8 @@ class PolicySearchTool(Tool):
             lines.append(f"[{label}]\n{doc}")
             if label not in sources:
                 sources.append(label)
-        self.last_sources = sources
+        # self.last_sources = sources
+        self._remember_sources(sources)
         return "\n\n".join(lines)
 
 
