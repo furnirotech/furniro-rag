@@ -145,6 +145,8 @@ class ProductSearchTool(Tool):
                 "description": (
                     "Busca productos del catálogo de Furniro por descripción, "
                     "nombre, tipo de mueble, color o material, y permite filtrar "
+                    "por precio (en euros, IVA incluido) y medidas (en centímetros; "
+                    "si el cliente habla en metros, conviértelo: 2 m = 200). "
                     "Si el cliente da una cifra sin unidad con 'por' ('una mesa por 300', "
                     "'entre 300 y 600'), asúmela como precio en euros y dilo al responder "
                     "('He buscado mesas por unos 300 €. Si te referías a medidas, dímelo'). "
@@ -152,8 +154,6 @@ class ProductSearchTool(Tool):
                     "filtro numérico: pregunta si son euros o centímetros y, en ese caso, de "
                     "qué medida (largo, ancho o alto). Con unidad explícita (€, euros, cm, "
                     "metros) no hace falta preguntar. "
-                    "por precio (en euros, IVA incluido) y medidas (en centímetros; "
-                    "si el cliente habla en metros, conviértelo: 2 m = 200). "
                     "Devuelve nombre, SKU, categoría, precio con IVA, stock y si "
                     "sigue a la venta."
                 ),
