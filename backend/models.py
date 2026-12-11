@@ -27,6 +27,8 @@ class Product(BaseModel):
     materiales: List[str] = []  # el primero es el principal
     colores: List[str] = []  # el primero es el predominante
     peso_kg: Optional[float] = None
+    montaje: Optional[bool] = None  # True si hay que montarlo
+    plazas: Optional[int] = None  # nº de plazas (sofás, mesas)
 
     @property
     def price_with_vat(self) -> float:
