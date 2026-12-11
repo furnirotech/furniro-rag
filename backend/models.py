@@ -6,6 +6,8 @@ def _num(value: float) -> str:
     """45.0 -> '45', 4.5 -> '4,5' (como se escribe en español)."""
     return f"{value:g}".replace(".", ",")
 
+STOCK_NOTES = ["Agotado.", "Agotada.", "Ya no se vende."]
+
 class Product(BaseModel):
     """A product of the Furniro catalog (same fields as FullStack's `products` table)."""
 
@@ -41,7 +43,10 @@ class Product(BaseModel):
         Solo información descriptiva y estable. Precio y stock cambian y
         viajan en los metadatos. Los datos enriquecidos se añaden solo si existen.
         """
-        parts = [f"{self.name}. Categoría: {self.category}. {self.description}"]
+        description = self.description
+        for note in STOCK_NOTES:
+            description = description.replace(note, "")
+        parts = [f"{self.name}. Categoría: {self.category}. {description.strip()}"]
         if self.materials:
             parts.append(f"Materiales: {', '.join(self.materials)}.")
         if self.colors:
