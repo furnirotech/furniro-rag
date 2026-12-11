@@ -112,6 +112,14 @@ class ProductSearchTool(Tool):
                     "producto concreto por nombre (opcional)"
                 ),
             },
+            "in_stock_only": {
+                "type": "boolean",
+                "description": (
+                    "true para mostrar solo productos con unidades disponibles. "
+                    "Úsalo si el cliente dice 'en stock', 'disponible' o 'que haya' "
+                    "(opcional)"
+                ),
+            },
             "limit": {
                 "type": "integer",
                 "description": (
@@ -152,6 +160,7 @@ class ProductSearchTool(Tool):
     material: Optional[str] = None,
     color: Optional[str] = None,
     only_active: bool = False,
+    in_stock_only: bool = False,
     limit: Optional[int] = None,
     max_largo_cm: Optional[float] = None,
     min_largo_cm: Optional[float] = None,
@@ -193,6 +202,7 @@ class ProductSearchTool(Tool):
             material=material,
             color=color,
             only_active=only_active,
+            in_stock_only=in_stock_only,
             limit=limit,
             **numeric,
         )
@@ -201,7 +211,7 @@ class ProductSearchTool(Tool):
         if results.error:
             return results.error
         if results.is_empty():
-            if numeric or category or material or color or only_active:
+            if numeric or category or material or color or only_active or in_stock_only:
                 return (
                     "Ningún producto cumple esos filtros (los productos sin ese "
                     "dato no se incluyen). No afirmes que no existen."

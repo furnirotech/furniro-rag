@@ -179,6 +179,7 @@ class VectorStore:
         material: Optional[str] = None,
         color: Optional[str] = None,
         only_active: bool = False,
+        in_stock_only: bool = False,
         limit: Optional[int] = None,
         max_largo_cm: Optional[float] = None,
         min_largo_cm: Optional[float] = None,
@@ -201,6 +202,8 @@ class VectorStore:
             filters.append({"material": normalize(material)})
         if color:
             filters.append({"color": normalize(color)})
+        if in_stock_only:
+            filters.append({"stock": {"$gt": 0}})
 
         ranges = {
             "price_eur": (min_precio, max_precio),
