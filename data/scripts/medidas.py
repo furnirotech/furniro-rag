@@ -127,6 +127,11 @@ REGLAS = {
     "vela": ("vela", "", "", ""),
 }  # fmt: skip
 
+# Subtipos confirmados a mano (mirando la foto): mandan sobre REGLAS.
+SUBTIPO_MANUAL = {
+    "FUR-ESC-044": "escritorio",  # Escritorio Fiord: un solo puesto, no doble
+}
+
 
 def _pieza(unidades: int, largo: float, ancho: float, alto: float, peso: float) -> dict:
     return {
@@ -324,11 +329,17 @@ def procesar(
         )
 
         # Subtipo
-        opciones, aviso = candidatos(fila, texto, reglas)
+        manual = SUBTIPO_MANUAL.get(fila["sku"], "")
+        if manual:
+            opciones, aviso = [manual], ""
+        else:
+            opciones, aviso = candidatos(fila, texto, reglas)
         if aviso:
             revisar.append(aviso)
         subtipo, origenes = "", {}
-        if len(opciones) == 1:
+        if manual:
+            subtipo, origenes["subtipo"] = manual, "revision_manual"
+        elif len(opciones) == 1:
             subtipo, origenes["subtipo"] = opciones[0], "fase1"
         elif opciones:
             subtipo, origenes["subtipo"] = opciones[0], "por_defecto"

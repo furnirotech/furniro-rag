@@ -1,0 +1,10 @@
+sku,variable,valor,origen,motivo
+FUR-SOF-030,plazas,2,revisado_foto,"2 cojines de asiento, proporción corta"
+FUR-SOF-030,forma_sofa,lineal,revisado_foto,
+FUR-SOF-051,plazas,3,revisado_foto,"sofá largo: el ancho es unas 3 veces el alto"
+FUR-SOF-051,forma_sofa,lineal,revisado_foto,
+FUR-SOF-052,plazas,3,revisado_foto,"sofá largo: el ancho es unas 3 veces el alto"
+FUR-SOF-052,forma_sofa,lineal,revisado_foto,
+FUR-SOF-054,plazas,3,decision_grupo,"foto no concluyente: 3 plazas provisional"
+FUR-SOF-014,forma_sofa,lineal,revisado_foto,"la foto es un sofá lineal de 2 plazas, no rinconera"
+FUR-SOF-014,plazas,2,revisado_foto,"la foto es un sofá lineal de 2 plazas, no rinconera"
