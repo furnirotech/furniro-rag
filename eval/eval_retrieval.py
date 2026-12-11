@@ -10,7 +10,8 @@ and checks whether the expected SKU / policy section shows up in the top-K resul
 Metrics:
 - hit@K: share of questions with at least one expected result in the top K.
 - MRR: mean of 1/position of the first expected result (0 if missing).
-With --answers, answer correctness is checked against required and forbidden
+Answers are generated and evaluated by default. --retrieval-only disables this step.
+Answer correctness is checked against required and forbidden
 phrases declared in each question.
 For product questions, the answer mode also verifies whether the chatbot
 distinguishes available, out-of-stock and discontinued products.

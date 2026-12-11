@@ -1,37 +1,7 @@
-"""Answer evaluation with an LLM as judge.
+"""Review saved retrieval answers with an LLM and compare algorithm judgments.
 
-    uv run python eval/eval_judge.py              # all questions
-    uv run python eval/eval_judge.py --limit 10   # first 10 (cheap smoke test)
-    uv run python eval/eval_judge.py --ids p05 s02 e14
-
-Complements the deterministic `--answers` mode of eval_retrieval.py: that one
-checks exact required / forbidden phrases, this one grades the whole answer
-with a judge LLM (semantic correctness, faithfulness, hand-off behaviour).
-
-For each question in eval/preguntas_eval.json it runs the full RAG pipeline
-(RAGSystem.query) and then asks a judge LLM to grade the answer against the
-retrieved sources, the question criteria (debe_contener / debe_evitar) and
-the "notas" of the dataset.
-
-Checks per answer (the rules of the project):
-- responde:  does it answer what was actually asked?
-- correcta:  is the information right, according to sources and criteria?
-- fiel:      does it stick to the sources, without inventing data?
-- adecuada:  hand-off / refusal / discontinued-or-out-of-stock warnings?
-- puntuacion: 1..5 overall score (the judge only scores, the verdict is
-  derived in code).
-
-The judge uses the same OpenAI-compatible provider as the assistant; its model
-can be overridden from the .env with JUDGE_MODEL, JUDGE_BASE_URL and
-JUDGE_API_KEY (use a stronger model as judge than the one being evaluated,
-e.g. a Gemini Pro while evaluating Flash).
-
-Prints a summary and saves:
-- eval/resultados/judge_<date>.csv   one row per question, for the informe
-- eval/resultados/judge_<date>.json  full detail, to review the judge by hand
-
-Validate the judge itself on a small sample by hand before trusting it: check
-that your own verdict matches the judge's in the saved JSON.
+Reads the latest dated retrieval CSV in eval/revisiones by default.
+Use --input-csv for another file or --generate to query the assistant afresh.
 """
 
 import argparse
@@ -56,7 +26,7 @@ from rag_system import RAGSystem  # noqa: E402
 from vector_store import VectorStore  # noqa: E402
 
 QUESTIONS_PATH = ROOT / "eval" / "preguntas_eval.json"
-RESULTS_DIR = ROOT / "eval" / "resultados"
+RESULTS_DIR = ROOT / "eval" / "revisiones"
 
 CHECK_KEYS = ("responde", "correcta", "fiel", "adecuada")
 JUDGE_MAX_TOKENS = 400
@@ -276,41 +246,98 @@ def summarize(rows: list, judge_model: str) -> None:
         print(f"\nAtención: {errors} juicios fallidos (veredicto ERROR)")
 
 
-def save_results(rows: list) -> tuple:
+def save_results(rows: list) -> Path:
     RESULTS_DIR.mkdir(exist_ok=True)
-    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     csv_path = RESULTS_DIR / f"judge_{stamp}.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
-    json_path = RESULTS_DIR / f"judge_{stamp}.json"
-    json_payload = json.dumps(rows, ensure_ascii=False, indent=2)
-    json_path.write_text(json_payload, encoding="utf-8")
-    return csv_path, json_path
+    return csv_path
 
 
-def main(limit: int = 0, ids: Optional[Set[str]] = None) -> list:
+def latest_review() -> Path:
+    candidates = []
+    for path in RESULTS_DIR.glob("retrieval_*.csv"):
+        match = re.match(r"retrieval_(\d{8}_\d{6})(?:_|$)", path.stem)
+        if match:
+            candidates.append((match[1], path.name, path))
+    if not candidates:
+        sys.exit("Falta un retrieval_AAAAMMDD_HHMMSS*.csv en eval/revisiones. Usa --input-csv para elegir otro.")
+    return max(candidates)[2]
+
+
+def grade_csv(path: Path, questions: list, judge: LLMJudge, limit: int, ids: Set[str]):
+    criteria = {q["id"]: q for q in questions}
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        header = stream.readline()
+        stream.seek(0)
+        reader = csv.DictReader(stream, delimiter=";" if header.count(";") > header.count(",") else ",")
+        required = {"id", "pregunta", "respuesta_generada", "fuentes_generadas"}
+        missing = required.difference(reader.fieldnames or [])
+        if missing:
+            raise ValueError(f"Faltan columnas en {path.name}: {sorted(missing)}")
+        rows = [r for r in reader if not ids or r["id"] in ids]
+    if limit:
+        rows = rows[:limit]
+    for row in rows:
+        question = criteria.get(row["id"])
+        if question is None or question["pregunta"] != row["pregunta"]:
+            raise ValueError(f"Pregunta distinta o desconocida: {row['id']}. Revisa la versión del dataset.")
+    for position, row in enumerate(rows, start=1):
+        print(f"[{position}/{len(rows)}] {row['id']}", flush=True)
+        if row.get("error_respuesta") or not row["respuesta_generada"].strip():
+            score, label, reason = None, "SIN_RESPUESTA", "Consulta sin respuesta válida"
+        else:
+            result = judge.grade(
+                criteria[row["id"]], row["respuesta_generada"],
+                [source for source in row["fuentes_generadas"].split("|") if source],
+            )
+            label, reason = result["veredicto"], result["razon"]
+            score = result["puntuacion"] if label != "ERROR" else None
+        algorithm = (row.get("respuesta_correcta") or "").strip()
+        judge_binary = int(score >= 4) if score is not None else None
+        algorithm_review = ""
+        if algorithm in {"0", "1"} and judge_binary is not None:
+            algorithm_review = "correcto" if int(algorithm) == judge_binary else "incorrecto"
+        row.update(
+            juicio_respuesta_juez=algorithm_review,
+            puntuacion_juez=score,
+            veredicto_juez=label,
+            correcta_juez=judge_binary,
+            razon_juez=reason,
+        )
+    return rows
+
+
+def main(limit: int = 0, ids: Optional[Set[str]] = None, input_csv: Optional[Path] = None, generate: bool = False) -> list:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))["preguntas"]
+    if not generate:
+        input_csv = input_csv or latest_review()
+        if not input_csv.is_file():
+            sys.exit(f"CSV no encontrado: {input_csv}")
+        print(f"CSV seleccionado: {input_csv}", flush=True)
     judge_model = os.getenv("JUDGE_MODEL", config.LLM_MODEL)
-    print("Ejecutando el asistente y juzgando respuestas...\n")
-    print(f"{'id':<6}{'checks':<6}{'nota':>4}  {'veredicto':<8} razon")
-    rag = build_rag_system()
     judge = LLMJudge(
         api_key=os.getenv("JUDGE_API_KEY") or config.LLM_API_KEY,
         model=judge_model,
         base_url=os.getenv("JUDGE_BASE_URL") or config.LLM_BASE_URL,
     )
-    rows = evaluate(questions, rag, judge, limit, ids or set())
-    summarize(rows, judge_model)
+    if input_csv is not None:
+        rows = grade_csv(input_csv, questions, judge, limit, ids or set())
+        comparable = [r for r in rows if (r.get("juicio_respuesta") or "").strip().lower()
+                      in {"correcto", "incorrecto"} and r["juicio_respuesta_juez"]]
+        differences = [r["id"] for r in comparable
+                       if r["juicio_respuesta"].strip().lower() != r["juicio_respuesta_juez"]]
+        print(f"Coincidencias: {len(comparable) - len(differences)}/{len(comparable)} filas comparables.")
+        print("IDs discrepantes:", ", ".join(differences) or "ninguno")
+    else:
+        rows = evaluate(questions, build_rag_system(), judge, limit, ids or set())
+        summarize(rows, judge_model)
     if rows:
-        csv_path, json_path = save_results(rows)
-        print(
-            f"\nDetalle guardado en {csv_path.relative_to(ROOT)} "
-            f"y {json_path.relative_to(ROOT)}"
-        )
-        print("Revisa a mano una muestra del JSON para comprobar que el juez acierta.")
+        print("CSV guardado:", save_results(rows))
     return rows
 
 
@@ -322,5 +349,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--ids", nargs="+", default=[], help="solo estas ids, p. ej. p05 s02"
     )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--generate", action="store_true", help="Generar respuestas nuevas")
+    mode.add_argument("--input-csv", type=Path, help="Puntuar las respuestas guardadas del benchmark")
     args = parser.parse_args()
-    main(args.limit, set(args.ids))
+    main(args.limit, set(args.ids), args.input_csv, args.generate)
