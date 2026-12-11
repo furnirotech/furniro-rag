@@ -65,5 +65,8 @@ class Config:
         ]
     )
 
+    RATE_LIMIT_MAX: int = int(os.getenv("RATE_LIMIT_MAX", "10"))
+    RAT_LIMIT_WINDOW: int = int(os.getenv("RATE_LIMIT_WINDOW", 60))
+
 
 config = Config()
