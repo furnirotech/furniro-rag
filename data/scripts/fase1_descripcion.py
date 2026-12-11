@@ -70,39 +70,60 @@ PROCESADO = DATA_DIR / "procesado"  # salida
 # --------------------------------------------------------------------------
 
 COLORES = {
+    # "blanco roto" es un blanco sucio, casi crudo. Si dos patrones encuentran
+    # el mismo trozo de texto, gana el más largo ("blanco roto" y no "blanco").
+    r"blanc[oa]s? rot[oa]s?|marfil|hueso": "Beige / Crudo",
     r"blanc[oa]s?": "Blanco",
-    r"beige|crema|crudo|arena": "Beige / Crudo",
-    r"gris(es)?|platead[oa]": "Gris",
+    r"beige|crema|crudo|arena|camel": "Beige / Crudo",
+    r"gris(es)?|platead[oa]s?|antracita|grafito|plata|cromad[oa]s?": "Gris",
     r"negr[oa]s?": "Negro",
-    r"madera clara|natural|roble|pino|abedul": "Madera natural",
-    r"nogal|marron(es)?|chocolate": "Marrón",
-    r"azul(es)?|turquesa": "Azul",
-    r"verdes?|oliva|esmeralda": "Verde",
-    r"terracota|mostaza|naranjas?|amarill[oa]s?": "Terracota / Mostaza",
-    r"rosas?": "Rosa",
-    r"dorad[oa]s?|laton": "Dorado",
+    r"madera clara|natural|roble|pino|abedul|haya|fresno": "Madera natural",
+    r"nogal|marron(es)?|chocolate|wengue|tabaco": "Marrón",
+    r"azul(es)?|turquesa|celeste|marino|indigo": "Azul",
+    r"verdes?|oliva|esmeralda|salvia|menta|caqui|kaki": "Verde",
+    r"terracota|mostaza|naranjas?|amarill[oa]s?|ocre|ambar|teja": "Terracota / Mostaza",
+    r"rosas?|fucsia|malva|empolvad[oa]": "Rosa",
+    r"dorad[oa]s?|laton|oro": "Dorado",
     r"transparente": "Transparente",
-    r"estampad[oa]|flores|multicolor": "Multicolor",
+    r"estampad[oa]|flores|multicolor|rayas|cuadros": "Multicolor",
     # No están en la fase 2: proponed añadirlos a su lista de COLORES
-    r"roj[oa]s?|granate": "Rojo",
-    r"cobre": "Cobre",
+    r"roj[oa]s?|granate|burdeos": "Rojo",
+    r"cobre|cobriz[oa]s?": "Cobre",
 }
 
+# Ojo: aquí cada patrón se compara con UNA palabra suelta (no valen "a b").
 MATERIALES = {
-    r"madera|roble|nogal|pino|abedul|haya": "Madera",
-    r"lino|algodon|tela|tapizad[oa]": "Tela / Lino",
+    r"madera|maderas|roble|nogal|pino|abedul|haya|fresno|teca|acacia|mango"
+    r"|mdf|contrachapado|aglomerado|chapa": "Madera",
+    r"lino|algodon|tela|tejido|tapizad[oa]s?|tapizado|tapiceria|lona|chenilla"
+    r"|pana|poliester|loneta": "Tela / Lino",
     r"terciopelo|borreguito|boucle": "Terciopelo / Borreguito",
-    r"piel|cuero|polipiel": "Piel / Polipiel",
-    r"metal|metalic[oa]|hierro|acero": "Metal",
-    r"mimbre|ratan|bambu|yute": "Mimbre / Ratán / Yute",
-    r"cuerda": "Cuerda trenzada",
+    r"piel|cuero|polipiel|ecopiel|antelina": "Piel / Polipiel",
+    # "cobre" NO está aquí a propósito: en "de color cobre" es un color, y
+    # "Flexo Cobre" pasaría a ser de metal sin que el texto lo diga.
+    r"metal|metalic[oa]s?|hierro|acero|aluminio|forja|laton": "Metal",
+    r"mimbre|ratan|bambu|yute|sisal|enea|seagrass": "Mimbre / Ratán / Yute",
+    r"cuerda|cuerdas|macrame": "Cuerda trenzada",
     r"marmol|travertino": "Mármol",
-    r"ceramica|barro|gres": "Cerámica",
+    r"ceramica|barro|gres|porcelana|loza|terracota": "Cerámica",
     r"cristal|vidrio|espejo": "Cristal / Espejo",
-    r"lana|punto": "Lana",
-    r"papel|lienzo|lamina": "Papel / Lienzo",
+    r"lana|punto|ganchillo": "Lana",
+    r"papel|lienzo|lamina|carton": "Papel / Lienzo",
     r"cera|vela": "Cera",
+    # Añadido en grupo. Ojo: añadid "Plástico" también a MATERIALES de la fase 2.
+    # (Ahora mismo ninguna descripción dice plástico: Silla Nora y Lámpara Seta
+    # van por la revisión manual.)
+    r"plastico|polipropileno|resina|acrilico|metacrilato|pvc": "Plástico",
 }
+
+# Palabras que convierten un material en un color: "de color cobre",
+# "en tonos terracota", "acabado madera". Ahí no hay material, solo color.
+ANTES_DE_COLOR = {"color", "tono", "tonos", "acabado", "efecto", "imitacion"}
+
+# Color que se deduce del material cuando el texto no da ninguno: las fibras
+# naturales (ratán, mimbre, yute) tienen su color natural. En `fuente` queda
+# como "colores:regla_material" para que se vea que es una deducción.
+COLOR_POR_MATERIAL = {"Mimbre / Ratán / Yute": "Madera natural"}
 
 # Montaje según el tipo de producto (primera palabra del nombre): "si" o "no".
 # Sigue la política de la tienda: casi todo llega desmontado (también sofás,
@@ -290,8 +311,14 @@ def extraer_colores(descripcion: str, principal: str, tipo: str) -> dict:
     encontrados = []  # (posición, etiqueta)
     for patron, etiqueta in COLORES.items():
         for m in re.finditer(rf"\b({patron})\b", descripcion):
-            encontrados.append((m.start(), etiqueta))
-    for posicion, etiqueta in sorted(encontrados):
+            encontrados.append((m.start(), m.end(), etiqueta))
+    # Si dos patrones encuentran el mismo trozo ("blanco roto" y "blanco"),
+    # nos quedamos con el más largo
+    ocupado = -1
+    for posicion, fin, etiqueta in sorted(encontrados, key=lambda e: (e[0], -e[1])):
+        if posicion < ocupado:
+            continue
+        ocupado = fin
         i = next(k for k, t in enumerate(trozos) if t.start() >= posicion)
         pieza = a_quien_pertenece(tokens, i, principal, tipo)
         if pieza not in colores:
@@ -315,9 +342,9 @@ def extraer_materiales(texto: str, tipo: str) -> dict:
     materiales: dict = {}
     for k, palabra in enumerate(tokens):
         material = material_de_palabra(palabra)
-        if not material:
-            continue
         anterior = tokens[k - 1] if k >= 1 else ""
+        if not material or anterior in ANTES_DE_COLOR:  # "de color cobre"
+            continue
         if (
             es_pieza(tokens, k - 2)
             and anterior in ("de", "en")
@@ -405,7 +432,7 @@ def singular(palabra: str) -> str:
         return palabra[:-4] + "ón"
     if re.search(r"[lrn]es$", palabra):
         return palabra[:-2]
-    return palabra[:-1] if palabra.endswith("s") else palabra
+    return palabra.removesuffix("s")
 
 
 def describir_pieza(trozo: str) -> tuple:
@@ -523,6 +550,10 @@ def procesar_producto(fila: pd.Series) -> dict:
     principal = materiales.get("cuerpo", "")
     # El color solo de la descripción: en el nombre "Sofá Esmeralda" es un nombre
     colores = extraer_colores(descripcion, principal, tipo)
+    origen_colores = "descripcion"
+    if not colores and principal in COLOR_POR_MATERIAL:  # "Cesta de mimbre"
+        colores = {"cuerpo": COLOR_POR_MATERIAL[principal]}
+        origen_colores = "regla_material"
     peso = extraer_peso(descripcion)
     plazas = extraer_plazas(descripcion)
     forma_sofa, origen_forma = extraer_forma_sofa(tipo, descripcion, plazas)
@@ -552,6 +583,7 @@ def procesar_producto(fila: pd.Series) -> dict:
     origen = {v: "descripcion" for v in VARIABLES}
     origen["montaje"] = "regla_tipo"
     origen["forma_sofa"] = origen_forma
+    origen["colores"] = origen_colores
     if es_conjunto == "no":  # solo anotamos los conjuntos, no los 76 "no"
         del origen["es_conjunto"]
     fila_salida["fuente"] = anotar_fuente("", fila_salida, origen)
@@ -587,6 +619,11 @@ def resumen(df: pd.DataFrame) -> None:
     for col in ["largo_cm", "materiales", "colores", "peso_kg", "montaje"]:
         llenos = (df[col].fillna("").astype(str).str.strip() != "").sum()
         print(f"  {col:<20} {llenos:>3} con valor, {total - llenos:>3} para la fase 2")
+    # La fase 2 también rellena las celdas que tienen piezas pero no "cuerpo"
+    # (Silla Nora: sabemos la pata, no el asiento)
+    for col in ["materiales", "colores"]:
+        sin_cuerpo = df[col].fillna("").map(lambda c: "cuerpo" not in c).sum()
+        print(f"  {col + ' sin cuerpo':<20} {sin_cuerpo:>3} para la fase 2")
 
 
 if __name__ == "__main__":

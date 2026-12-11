@@ -1,0 +1,59 @@
+sku,variable,valor
+FUR-SIL-004,materiales.cuerpo,Tela / Lino
+FUR-MES-006,materiales.cuerpo,Metal
+FUR-SOF-012,materiales.cuerpo,Tela / Lino
+FUR-LAM-017,materiales.cuerpo,Cristal / Espejo
+FUR-CAM-019,materiales.cuerpo,Tela / Lino
+FUR-FUN-022,materiales.cuerpo,Tela / Lino
+FUR-SOF-029,materiales.cuerpo,Tela / Lino
+FUR-CON-031,materiales.cuerpo,Madera
+FUR-SIL-037,materiales.cuerpo,Piel / Polipiel
+FUR-ESC-044,materiales.cuerpo,Metal
+FUR-ESC-048,materiales.cuerpo,Madera
+FUR-SOF-049,materiales.cuerpo,Tela / Lino
+FUR-SOF-050,materiales.cuerpo,Tela / Lino
+FUR-SOF-053,materiales.cuerpo,Tela / Lino
+FUR-SOF-055,materiales.cuerpo,Tela / Lino
+FUR-SOF-056,materiales.cuerpo,Tela / Lino
+FUR-APL-060,materiales.cuerpo,Metal
+FUR-GUI-063,materiales.cuerpo,Cristal / Espejo
+FUR-LAM-064,materiales.cuerpo,Tela / Lino
+FUR-MES-066,materiales.cuerpo,Madera
+FUR-FLE-018,materiales.cuerpo,Metal
+FUR-ESC-010,materiales.cuerpo,Madera
+FUR-FLE-062,materiales.cuerpo,Metal
+FUR-MES-009,materiales.cuerpo,Madera
+FUR-ARM-067,materiales.cuerpo,Madera
+FUR-REL-074,materiales.cuerpo,Metal
+FUR-BAN-020,materiales.cuerpo,Madera
+FUR-SOF-014,materiales.cuerpo,Tela / Lino
+FUR-LAM-057,materiales.cuerpo,Metal
+FUR-VEL-075,colores.cuerpo,Terracota / Mostaza
+FUR-ESP-023,colores.cuerpo,Madera natural
+FUR-GUI-063,colores.cuerpo,Dorado
+FUR-ESP-078,colores.cuerpo,Transparente
+FUR-MAC-073,colores.cuerpo,Terracota / Mostaza
+FUR-SIL-032,colores.cuerpo,Madera natural
+FUR-SIL-001,colores.cuerpo,Blanco
+FUR-MES-006,colores.cuerpo,Marrón
+FUR-ALF-079,colores.cuerpo,Multicolor
+FUR-CAM-019,colores.cuerpo,Beige / Crudo
+FUR-CON-031,colores.cuerpo,Madera natural
+FUR-MES-043,colores.cuerpo,Marrón
+FUR-LAM-017,colores.cuerpo,Blanco
+FUR-TAZ-027,colores.cuerpo,Blanco
+FUR-LAM-064,colores.cuerpo,Beige / Crudo
+FUR-SIL-033,colores.cuerpo,Marrón
+FUR-COJ-025,colores.cuerpo,Beige / Crudo
+FUR-SAB-070,colores.cuerpo,Blanco
+FUR-PUF-040,colores.cuerpo,Marrón
+FUR-PER-071,colores.cuerpo,Marrón
+FUR-FLE-018,colores.cuerpo,Blanco
+FUR-MES-045,colores.cuerpo,Madera natural
+FUR-CON-046,colores.cuerpo,Madera natural
+FUR-MES-008,colores.cuerpo,Madera natural
+FUR-ESC-048,colores.cuerpo,Madera natural
+FUR-MES-047,colores.cuerpo,Madera natural
+FUR-TAB-035,colores.cuerpo,Madera natural
+FUR-SIL-001,materiales.cuerpo,Plástico
+FUR-LAM-059,materiales.cuerpo,Plástico

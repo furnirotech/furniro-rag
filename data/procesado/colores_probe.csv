@@ -1,0 +1,81 @@
+sku,nombre,tipo,color_real,color_pred,prob,color_pred_2,prob_2,prob_sin_reglas,color_zero_shot,material,material_fuente,modelo
+FUR-SIL-001,Silla Nora,hueco,,Blanco,0.368,Gris,0.221,0.634,Blanco,Madera,prediccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-002,Silla Leviosa,conocido,Gris,Beige / Crudo,0.428,Blanco,0.157,0.72,Beige / Crudo,Tela / Lino,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-TAB-003,Taburete Lolito,conocido,Madera natural,Madera natural,0.757,Marrón,0.07,0.973,Madera natural,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-004,Silla Respira,conocido,Blanco,Beige / Crudo,0.521,Blanco,0.095,0.834,Beige / Crudo,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-005,Sillón Grifo,conocido,Azul,Azul,0.659,Gris,0.064,0.998,Azul,Terciopelo / Borreguito,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-006,Mesa Asgaard,hueco,,Negro,0.368,Gris,0.36,0.412,Gris,Metal,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-007,Mesa Nube,conocido,Marrón,Marrón,0.576,Madera natural,0.253,0.872,Marrón,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-008,Mesa Pingky,hueco,,Madera natural,0.768,Marrón,0.074,0.954,Madera natural,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-009,Mesa Potty,conocido,Blanco,Blanco,0.341,Gris,0.276,0.48,Gris,Madera,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ESC-010,Escritorio Bolt,conocido,Blanco,Blanco,0.293,Beige / Crudo,0.246,0.384,Beige / Crudo,Madera,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-011,Sofá Asgaard,conocido,Beige / Crudo,Beige / Crudo,0.531,Marrón,0.103,0.9,Beige / Crudo,Tela / Lino,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-012,Sofá Kimbra,conocido,Blanco,Beige / Crudo,0.501,Blanco,0.134,0.813,Beige / Crudo,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-013,Sofá Bubble,conocido,Multicolor,Gris,0.305,Beige / Crudo,0.247,0.375,Gris,Tela / Lino,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-014,Sofá Tortuga,conocido,Gris,Gris,0.565,Blanco,0.081,0.97,Gris,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-015,Lámpara Syltherine,conocido,Madera natural,Madera natural,0.848,Blanco,0.038,0.975,Madera natural,Mimbre / Ratán / Yute,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-016,Lámpara Luna,conocido,Blanco,Blanco,0.427,Beige / Crudo,0.168,0.597,Blanco,Cerámica,prediccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-017,Lámpara Faro,hueco,,Blanco,0.536,Gris,0.115,0.819,Blanco,Cristal / Espejo,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-FLE-018,Flexo Duna,hueco,,Blanco,0.666,Negro,0.094,0.953,Blanco,Metal,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CAM-019,Cama Ottawa,hueco,,Beige / Crudo,0.444,Marrón,0.16,0.633,Beige / Crudo,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-BAN-020,Banco Kioto,conocido,Blanco,Gris,0.337,Madera natural,0.164,0.6,Gris,Madera,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-COM-021,Cómoda Oslo,conocido,Madera natural,Madera natural,0.771,Blanco,0.05,0.995,Madera natural,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-FUN-022,Funda nórdica Nilo,conocido,Rosa,Rosa,0.562,Blanco,0.106,0.995,Rosa,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ESP-023,Espejo Sol,hueco,,Blanco,0.282,Beige / Crudo,0.176,0.128,Madera natural,Cristal / Espejo,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-JAR-024,Jarrón Brisa,conocido,Blanco,Beige / Crudo,0.421,Blanco,0.311,0.736,Beige / Crudo,Cerámica,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-COJ-025,Cojín Coral,hueco,,Beige / Crudo,0.595,Terracota / Mostaza,0.072,0.976,Beige / Crudo,Tela / Lino,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ALF-026,Alfombra Sahara,conocido,Madera natural,Madera natural,0.598,Beige / Crudo,0.221,0.707,Madera natural,Mimbre / Ratán / Yute,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-TAZ-027,Taza Muggo,hueco,,Azul,0.537,Blanco,0.169,0.862,Azul,Cerámica,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-EST-028,Estantería Lira,conocido,Negro,Blanco,0.223,Cobre,0.218,0.008,Transparente,Metal,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-029,Sofá Chester,conocido,Beige / Crudo,Beige / Crudo,0.404,Rosa,0.125,0.701,Beige / Crudo,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-030,Sofá Otoño,conocido,Terracota / Mostaza,Marrón,0.441,Terracota / Mostaza,0.38,0.452,Terracota / Mostaza,Piel / Polipiel,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CON-031,Conjunto Bali,hueco,,Madera natural,0.527,Azul,0.157,0.538,Madera natural,Madera,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-032,Sillones Cuerda,hueco,,Madera natural,0.354,Beige / Crudo,0.181,0.261,Beige / Crudo,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-033,Silla Lena,hueco,,Madera natural,0.548,Marrón,0.23,0.503,Madera natural,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-034,Silla Alma,conocido,Gris,Gris,0.557,Rojo,0.075,0.822,Gris,Tela / Lino,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-TAB-035,Taburete Bruma,hueco,,Madera natural,0.835,Blanco,0.033,0.994,Madera natural,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MEC-036,Mecedora Abril,conocido,Madera natural,Madera natural,0.794,Marrón,0.04,0.984,Madera natural,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-037,Silla Tilo,conocido,Negro,Negro,0.717,Marrón,0.054,0.93,Negro,Piel / Polipiel,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-BUT-038,Butaca Rubí,conocido,Rojo,Rojo,0.518,Gris,0.11,0.999,Rojo,Terciopelo / Borreguito,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-039,Silla Cielo,conocido,Azul,Azul,0.611,Rojo,0.09,0.994,Azul,Tela / Lino,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-PUF-040,Puf Coco,hueco,,Marrón,0.613,Terracota / Mostaza,0.104,0.994,Marrón,Lana,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-041,Mesa Roble,conocido,Madera natural,Madera natural,0.746,Marrón,0.101,0.922,Madera natural,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-042,Mesa Carrara,conocido,Blanco,Blanco,0.529,Beige / Crudo,0.104,0.235,Dorado,Mármol,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-043,Mesas Duo,hueco,,Marrón,0.527,Madera natural,0.321,0.715,Marrón,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ESC-044,Escritorio Fiord,conocido,Blanco,Gris,0.549,Blanco,0.186,0.688,Gris,Metal,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-045,Mesa Olivo,hueco,,Madera natural,0.752,Marrón,0.088,0.962,Madera natural,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CON-046,Consola Vera,hueco,,Madera natural,0.756,Marrón,0.069,0.932,Madera natural,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-047,Mesa Lago,hueco,,Madera natural,0.817,Marrón,0.056,0.996,Madera natural,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ESC-048,Escritorio Cumbre,hueco,,Madera natural,0.801,Marrón,0.045,0.985,Madera natural,Madera,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-049,Sofá Niebla,conocido,Gris,Gris,0.603,Beige / Crudo,0.081,0.987,Gris,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-050,Sofá cama Duo,conocido,Gris,Gris,0.576,Negro,0.123,0.826,Gris,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-051,Sofá Esmeralda,conocido,Verde,Verde,0.509,Beige / Crudo,0.115,0.998,Verde,Terciopelo / Borreguito,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-052,Sofá Habana,conocido,Marrón,Marrón,0.662,Terracota / Mostaza,0.114,0.972,Marrón,Piel / Polipiel,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-053,Sofá Noche,conocido,Negro,Negro,0.469,Gris,0.15,0.807,Negro,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-054,Sofá Arena,conocido,Beige / Crudo,Beige / Crudo,0.531,Gris,0.135,0.91,Beige / Crudo,Tela / Lino,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-055,Sofá Atlas,conocido,Gris,Gris,0.584,Beige / Crudo,0.082,0.995,Gris,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-056,Sofá Mimo,conocido,Rosa,Rosa,0.532,Beige / Crudo,0.102,0.991,Rosa,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-057,Lámpara Gota,conocido,Cobre,Negro,0.409,Gris,0.201,0.439,Negro,Metal,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-058,Lámpara Grúa,conocido,Gris,Gris,0.639,Negro,0.132,0.982,Gris,Metal,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-059,Lámpara Seta,conocido,Terracota / Mostaza,Terracota / Mostaza,0.624,Blanco,0.116,0.992,Terracota / Mostaza,Cristal / Espejo,prediccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-APL-060,Aplique Halo,conocido,Negro,Gris,0.722,Blanco,0.118,0.983,Gris,Metal,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-061,Lámpara Cesta,conocido,Madera natural,Madera natural,0.382,Marrón,0.379,0.087,Marrón,Mimbre / Ratán / Yute,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-FLE-062,Flexo Cobre,conocido,Cobre,Cobre,0.471,Blanco,0.267,0.706,Cobre,Metal,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-GUI-063,Guirnalda Verbena,hueco,,Transparente,0.293,Dorado,0.207,0.268,Dorado,Cristal / Espejo,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-064,Lámpara Tierra,hueco,,Beige / Crudo,0.537,Blanco,0.14,0.93,Beige / Crudo,Tela / Lino,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CAM-065,Cama Pino,conocido,Madera natural,Gris,0.367,Madera natural,0.146,0.715,Gris,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-066,Mesita Alba,conocido,Azul,Azul,0.455,Madera natural,0.208,0.974,Azul,Madera,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ARM-067,Armario Nieve,conocido,Blanco,Blanco,0.43,Madera natural,0.197,0.76,Blanco,Madera,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CAB-068,Cabecero Sol,conocido,Madera natural,Beige / Crudo,0.619,Madera natural,0.228,0.892,Beige / Crudo,Mimbre / Ratán / Yute,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CUN-069,Cuna Luna,conocido,Blanco,Rosa,0.456,Madera natural,0.177,0.835,Rosa,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SAB-070,Sábanas Lino,hueco,,Beige / Crudo,0.61,Blanco,0.091,0.988,Beige / Crudo,Tela / Lino,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-PER-071,Perchero Árbol,hueco,,Madera natural,0.619,Marrón,0.224,0.761,Madera natural,Madera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MAN-072,Manta Miel,conocido,Terracota / Mostaza,Terracota / Mostaza,0.336,Beige / Crudo,0.311,0.439,Beige / Crudo,Lana,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MAC-073,Maceta Selva,hueco,,Verde,0.329,Terracota / Mostaza,0.226,0.589,Verde,Cerámica,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-REL-074,Reloj Tiempo,conocido,Blanco,Blanco,0.445,Negro,0.215,0.562,Blanco,Metal,correccion,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-VEL-075,Vela Ámbar,hueco,,Beige / Crudo,0.274,Terracota / Mostaza,0.205,0.516,Beige / Crudo,Cera,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAN-076,Lámina Tarde,conocido,Terracota / Mostaza,Terracota / Mostaza,0.371,Multicolor,0.255,0.502,Terracota / Mostaza,Papel / Lienzo,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CES-077,Cesta Nido,conocido,Madera natural,Madera natural,0.423,Marrón,0.349,0.073,Marrón,Mimbre / Ratán / Yute,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ESP-078,Espejo Aro,hueco,,Transparente,0.302,Blanco,0.229,0.282,Blanco,Cristal / Espejo,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ALF-079,Alfombra Bereber,hueco,,Multicolor,0.443,Terracota / Mostaza,0.141,0.779,Multicolor,Lana,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-JAR-080,Jarrón Terracota,conocido,Terracota / Mostaza,Terracota / Mostaza,0.696,Blanco,0.103,0.993,Terracota / Mostaza,Cerámica,fase1,laion/CLIP-ViT-L-14-laion2B-s32B-b82K

@@ -1,0 +1,13 @@
+﻿sku;nombre;material_pred;material_pred_2;prob_sin_reglas;ruta_recorte;ruta_original;valor
+FUR-FLE-018;Flexo Duna;Metal;Madera;0.002;imagenes\recortes\flexo-duna-1.png;C:\Users\HP\Desktop\Bootcamp\Proyectos\furniro-rag\data\imagenes\originales\flexo-duna-1.jpg;1
+FUR-LAM-016;Lámpara Luna;Cerámica;Cristal / Espejo;0.013;imagenes\recortes\lampara-luna-1.png;C:\Users\HP\Desktop\Bootcamp\Proyectos\furniro-rag\data\imagenes\originales\lampara-luna-1.jpg;
+FUR-ESC-010;Escritorio Bolt;Cristal / Espejo;Madera;0.069;imagenes\recortes\escritorio-bolt-1.png;C:\Users\HP\Desktop\Bootcamp\Proyectos\furniro-rag\data\imagenes\originales\escritorio-bolt-1.jpg;2
+FUR-FLE-062;Flexo Cobre;Madera;Metal;0.156;imagenes\recortes\flexo-cobre-1.png;C:\Users\HP\Desktop\Bootcamp\Proyectos\furniro-rag\data\imagenes\originales\flexo-cobre-1.jpg;2
+FUR-MES-009;Mesa Potty;Mármol;Cristal / Espejo;0.157;imagenes\recortes\mesa-potty-1.png;C:\Users\HP\Desktop\Bootcamp\Proyectos\furniro-rag\data\imagenes\originales\mesa-potty-1.jpg;Madera
+FUR-LAM-059;Lámpara Seta;Cristal / Espejo;Cerámica;0.224;imagenes\recortes\lampara-seta-1.png;C:\Users\HP\Desktop\Bootcamp\Proyectos\furniro-rag\data\imagenes\originales\lampara-seta-1.jpg;
+FUR-ARM-067;Armario Nieve;Madera;Metal;0.235;imagenes\recortes\armario-nieve-1.png;C:\Users\HP\Desktop\Bootcamp\Proyectos\furniro-rag\data\imagenes\originales\armario-nieve-1.jpg;1
+FUR-REL-074;Reloj Tiempo;Metal;Cristal / Espejo;0.274;imagenes\recortes\reloj-tiempo-1.png;C:\Users\HP\Desktop\Bootcamp\Proyectos\furniro-rag\data\imagenes\originales\reloj-tiempo-1.jpg;1
+FUR-BAN-020;Banco Kioto;Metal;Piel / Polipiel;0.289;imagenes\recortes\banco-kioto-1.png;C:\Users\HP\Desktop\Bootcamp\Proyectos\furniro-rag\data\imagenes\originales\banco-kioto-1.jpg;Madera
+FUR-SOF-014;Sofá Tortuga;Terciopelo / Borreguito;Tela / Lino;0.303;imagenes\recortes\sofa-tortuga-1.png;C:\Users\HP\Desktop\Bootcamp\Proyectos\furniro-rag\data\imagenes\originales\sofa-tortuga-1.jpg;2
+FUR-LAM-057;Lámpara Gota;Cristal / Espejo;Metal;0.348;imagenes\recortes\lampara-gota-1.png;C:\Users\HP\Desktop\Bootcamp\Proyectos\furniro-rag\data\imagenes\originales\lampara-gota-1.jpg;2
+FUR-SIL-001;Silla Nora;Madera;Tela / Lino;0.361;imagenes\recortes\silla-nora-1.png;C:\Users\HP\Desktop\Bootcamp\Proyectos\furniro-rag\data\imagenes\originales\silla-nora-1.jpg;
