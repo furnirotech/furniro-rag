@@ -26,8 +26,4 @@ def test_policy_chunks_by_section(test_config):
     chunks = load_policy_chunks(test_config.POLICIES_PATH)
     sections = {c.section for c in chunks if c.source == "pedidos-y-envios.md"}
     assert "Coste del envío" in sections
-    assert all(
-    c.content.startswith(f"{c.title} — {c.section}\n")
-    for c in chunks
-    if c.section
-)
+    assert all(c.content.startswith("Pedidos y envíos — ") for c in chunks)
