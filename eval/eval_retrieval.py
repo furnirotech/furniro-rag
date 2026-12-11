@@ -2,7 +2,7 @@
 
     uv run python eval/eval_retrieval.py            # K = 1, 3, 5
     uv run python eval/eval_retrieval.py --k 1 3 10
-    uv run python eval/eval_retrieval.py --answers   # also generate and check answers
+    uv run python eval/eval_retrieval.py --retrieval-only   # skip answer generation
 
 For each question in eval/preguntas_eval.json it searches products or policies
 and checks whether the expected SKU / policy section shows up in the top-K results.
@@ -24,17 +24,22 @@ enrichment...). Adapted from the AI Engineering bootcamp (Sprint 9).
 import argparse
 import csv
 import json
+import math
 import sys
+import time
 import unicodedata
 from datetime import datetime
 from pathlib import Path
+from statistics import median
 from typing import Optional
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 
+from catalog import load_policy_chunks, load_products_from_seed
 import embeddings  # noqa: E402
 from config import config  # noqa: E402
+from openai import OpenAIError  # noqa: E402
 from vector_store import VectorStore  # noqa: E402
 
 QUESTIONS_PATH = ROOT / "eval" / "preguntas_eval.json"
@@ -172,7 +177,7 @@ def evaluate(
         policy_id(m)
         for m in store.policies.get(include=["metadatas"])["metadatas"]
     } if any(q["tipo"] == "politica" for q in questions) else set()
-    for q in questions:
+    for position, q in enumerate(questions, start=1):
         expected = q["esperado"]
         if q["tipo"] == "politica":
             expected = [
@@ -195,20 +200,33 @@ def evaluate(
             row[f"hit@{k}"] = int(0 < rank <= k) if covered else None
 
         if rag_system is not None:
-            answer, sources = rag_system.query(q["pregunta"])
+            progress = f"[{position}/{len(questions)}] {q['id']}"
+            print(f"{progress} · generando respuesta…", flush=True)
+            error_type = ""
+            started = time.perf_counter()
+            try:
+                answer, sources = rag_system.query(q["pregunta"])
+            except OpenAIError as error:
+                error_type = type(error).__name__
+                answer, sources = "", []
+            elapsed_ms = (time.perf_counter() - started) * 1000
+            row["latencia_respuesta_ms"] = round(elapsed_ms, 2)
+            row["error_respuesta"] = error_type
+            status = f"error ({error_type})" if error_type else "completada"
+            print(f"{progress} · {status} en {elapsed_ms / 1000:.2f} s", flush=True)
             row["respuesta_generada"] = answer
             row["fuentes_generadas"] = "|".join(sources)
-            row["respuesta_correcta"] = answer_matches(q, answer)
+            row["respuesta_correcta"] = None if error_type else answer_matches(q, answer)
             catalog_state = catalog_availability(store, q)
             row["estado_catalogo"] = catalog_state
             row["estado_respuesta"] = (
                 answer_availability(answer)
-                if catalog_state not in ("sin_aplicar", "desconocido")
+                if not error_type and catalog_state not in ("sin_aplicar", "desconocido")
                 else "sin_aplicar"
             )
             row["disponibilidad_correcta"] = (
                 availability_matches(catalog_state, answer)
-                if catalog_state not in ("sin_aplicar", "desconocido")
+                if not error_type and catalog_state not in ("sin_aplicar", "desconocido")
                 else -1
             )
         rows.append(row)
@@ -239,8 +257,14 @@ def summarize(rows: list, ks: list) -> None:
         mrr = sum(1 / r["rank"] for r in subset if r["rank"]) / len(subset)
         print(f"{label:<9} n={len(subset):<3} {hits}  MRR={mrr:.2f}")
     if rows and "respuesta_correcta" in rows[0]:
-        answered = sum(r["respuesta_correcta"] for r in rows)
-        print(f"\nRespuestas correctas: {answered}/{n} ({answered / n:.2f})")
+        successful = [r for r in rows if not r["error_respuesta"]]
+        print(f"\nErrores de respuesta: {n - len(successful)}/{n}")
+        if successful:
+            answered = sum(r["respuesta_correcta"] for r in successful)
+            print(f"Respuestas correctas: {answered}/{len(successful)} ({answered / len(successful):.2f})")
+            latencies = sorted(r["latencia_respuesta_ms"] for r in successful)
+            p95 = latencies[math.ceil(0.95 * len(latencies)) - 1]
+            print(f"Latencia de respuestas exitosas: p50={median(latencies):.2f} ms  p95={p95:.2f} ms")
         applicable = [
             r for r in rows if r["disponibilidad_correcta"] >= 0
         ]
@@ -262,6 +286,45 @@ def save_csv(rows: list) -> Path:
         writer.writeheader()
         writer.writerows(rows)
     return path
+
+
+def sync_collection(collection, expected, add):
+    current = collection.get(include=["documents", "metadatas"])
+    stored = dict(zip(current["ids"], zip(current["documents"], current["metadatas"])))
+    changed = [
+        item for key, (item, document, metadata) in expected.items()
+        if stored.get(key) != (document, metadata)
+    ]
+    if changed:
+        add(changed)
+    obsolete = sorted(stored.keys() - expected.keys())
+    if obsolete:
+        collection.delete(ids=obsolete)
+    print(f"{collection.name}: {len(changed)} actualizados, {len(obsolete)} retirados.", flush=True)
+
+
+def sync_index(store):
+    products = load_products_from_seed(config.SEED_PATH)
+    if not products or not Path(config.POLICIES_PATH).is_dir():
+        raise ValueError("Revisa las rutas del catálogo y las políticas antes de sincronizar.")
+    chunks = load_policy_chunks(config.POLICIES_PATH, config.POLICY_CHUNK_SIZE)
+    if not chunks:
+        raise ValueError("La carpeta de políticas no contiene fragmentos para evaluar.")
+    product_records = {
+        p.sku: (p, p.to_document(), {
+            "sku": p.sku, "product_id": p.id, "name": p.name, "category": p.category,
+            "price_eur": p.price_with_vat, "stock": p.stock, "status": p.status,
+        }) for p in products
+    }
+    policy_records = {
+        f"{c.source}#{c.chunk_index}": (c, c.content, {
+            "source": c.source, "title": c.title, "section": c.section or "",
+            "chunk_index": c.chunk_index,
+        }) for c in chunks
+    }
+    print(f"Sincronizando índice: {config.CHROMA_PATH}", flush=True)
+    sync_collection(store.products, product_records, store.add_products)
+    sync_collection(store.policies, policy_records, store.add_policy_chunks)
 
 
 def main(
@@ -290,22 +353,22 @@ def main(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--k", type=int, nargs="+", default=[1, 3, 5])
-    parser.add_argument(
-        "--answers",
-        action="store_true",
-        help="Genera respuestas con el RAG y las compara con los criterios esperados.",
-    )
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--answers", dest="answers", action="store_true", help="Generar respuestas (por defecto).")
+    modes.add_argument("--retrieval-only", dest="answers", action="store_false", help="Evaluar solo la búsqueda.")
+    parser.set_defaults(answers=True)
     args = parser.parse_args()
 
+    if args.answers and not config.LLM_API_KEY:
+        sys.exit("Configura LLM_API_KEY o usa --retrieval-only.")
     evaluation_store = VectorStore(
         config.CHROMA_PATH,
         embeddings.make_embedding_function(config),
         embedding_signature=embeddings.embedding_signature(config),
     )
+    sync_index(evaluation_store)
     answer_system = None
     if args.answers:
-        if not config.LLM_API_KEY:
-            sys.exit("LLM_API_KEY no está configurada: no se pueden generar respuestas")
         from rag_system import RAGSystem
 
         answer_system = RAGSystem(
