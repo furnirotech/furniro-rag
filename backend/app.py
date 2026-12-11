@@ -118,8 +118,8 @@ class DevStaticFiles(StaticFiles):
         return response
 
 limiter = RateLimiter(
-    max_requests=config.RATE_LIMIT_MAX,          # HAY QUE DECIDIRLO
-    window_seconds=config.RATE_LIMIT_WINDOW,    # HAY QUE DECIDIRLO
+    max_requests=config.RATE_LIMIT_MAX,          
+    window_seconds=config.RATE_LIMIT_WINDOW,    
 )
 
 @app.middleware("http")
