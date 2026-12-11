@@ -50,4 +50,4 @@ No vendemos ni cedemos tus datos a terceros con fines comerciales. Solo comparti
 
 ## Tus derechos
 
-Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad de tus datos enviando un correo electrónico a privacidad@furniro.example, indicando en el asunto "Protección de Datos". Asimismo, tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD).
+Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad de tus datos enviando un correo electrónico a **privacidad@furniro.example**, indicando en el asunto "Protección de Datos". Asimismo, tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD).
