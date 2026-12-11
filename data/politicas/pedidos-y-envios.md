@@ -6,14 +6,17 @@ la tienda de FullStack (seed.sql, schema.sql y la variable SHIPPING_COST).
 El resto de políticas (devoluciones, garantía, montaje, plazos, cuidado de
 materiales, pagos...) las tenéis que escribir vosotros, coherentes con esto.
 -->
+## Disclaimer
+
+Furniro es un proyecto educativo desarrollado por los alumnos de los bootcamps de The Bridge en València. No es una tienda real: no se venden productos ni se cobra dinero.
 
 ## Coste del envío
 
-Todos los pedidos tienen un coste de envío fijo de 8 €, con el IVA incluido. El coste se muestra en el carrito antes de pagar y no depende del número de productos ni de su tamaño.
+Envío gratis en pedidos de más de 150 €. Para pedidos inferiores tienen un coste de envío fijo de 8 €, con el IVA incluido. El coste se muestra en el carrito antes de pagar y no depende del número de productos ni de su tamaño. 
 
-## Precios e IVA
+## Precios, impuestos y facturación
 
-Los precios que se muestran en la tienda incluyen el IVA (21 %).
+Todos los precios que se muestran en la tienda están expresados en euros (€) e incluyen el IVA vigente (21 % en España). Los gastos de envío se desglosarán claramente antes de finalizar la compra. Una vez completado el pago, se recibirá la confirmación de tu pedido por correo electrónico junto con la factura oficial en formato PDF.
 
 ## Estados de un pedido
 
