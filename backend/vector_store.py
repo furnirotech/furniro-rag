@@ -44,6 +44,15 @@ class SearchResults:
         """Check if results are empty"""
         return len(self.documents) == 0
 
+    def keep_closer_than(self, max_distance: float) -> "SearchResults":
+        """Drop the results whose cosine distance is greater than `max_distance`."""
+        keep = [i for i, d in enumerate(self.distances) if d <= max_distance]
+        return SearchResults(
+            documents=[self.documents[i] for i in keep],
+            metadata=[self.metadata[i] for i in keep],
+            distances=[self.distances[i] for i in keep],
+        )
+
 
 class VectorStore:
     """ChromaDB storage with two collections.
@@ -62,10 +71,13 @@ class VectorStore:
         embedding_function,
         max_results: int = 5,
         embedding_signature: str = "",
+        max_distance: float = 0,
     ):
         """`embedding_signature` (provider:model) is stored with each collection:
         if it changes, the old vectors are useless and the collection is rebuilt."""
         self.max_results = max_results
+        # Products farther than this (cosine distance) are not returned. 0 = off.
+        self.max_distance = max_distance
         self.embedding_function = embedding_function
         self.embedding_signature = embedding_signature
         self.client = chromadb.PersistentClient(
@@ -224,7 +236,10 @@ class VectorStore:
             where = filters[0]
         elif filters:
             where = {"$and": filters}
-        return self._query(self.products, query, where, limit)
+        results = self._query(self.products, query, where, limit)
+        if self.max_distance > 0 and not results.error:
+            results = results.keep_closer_than(self.max_distance)
+        return results
 
     def search_policies(self, query: str, limit: Optional[int] = None) -> SearchResults:
         """Semantic search over the policy / FAQ chunks."""
