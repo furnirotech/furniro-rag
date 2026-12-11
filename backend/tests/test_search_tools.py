@@ -188,3 +188,19 @@ def test_tool_in_stock_only(furniture_store):
     text = tool.execute(query="sofá", in_stock_only=True, limit=20)
     assert "Sofá Nube" in text
     assert "Sofá Sin Medidas" not in text
+
+def test_has_more_when_limit_is_smaller_than_matches(furniture_store):
+    search = furniture_store.search_products
+    few = search("sofá", limit=2)
+    assert len(few.documents) == 2
+    assert few.has_more is True
+    everything = search("sofá", limit=20)
+    assert everything.has_more is False
+
+
+def test_tool_warns_when_there_are_more_results(furniture_store):
+    furniture_store.max_product_results = 2   # force the cut
+    tool = ProductSearchTool(furniture_store)
+    text = tool.execute(query="sofá")
+    assert "hay más" in text
+    assert "Se muestran 2 productos" in text

@@ -200,6 +200,8 @@ class ProductSearchTool(Tool):
             limit = min(int(limit), 20) if limit is not None else None
         except (TypeError, ValueError):
             return "Los filtros numéricos y el límite deben ser números."
+        if limit is not None:
+            limit = max(limit, self.store.max_product_results) 
 
         # 3. Comprueba que ningún mínimo sea mayor que su máximo
         for base in ("precio", "largo_cm", "alto_cm", "ancho_cm", "peso_kg"):
@@ -249,6 +251,13 @@ class ProductSearchTool(Tool):
             sources.append(f"{meta['name']} ({meta['sku']})")
         # self.last_sources = sources
         self._remember_sources(sources)
+        if results.has_more:
+            lines.append(
+                f"\n(Se muestran {len(results.documents)} productos, pero hay más que "
+                "cumplen la búsqueda. Dile al cliente que es solo una muestra, "
+                "indica qué filtros has aplicado y propón afinar (precio, medidas, "
+                "material, color) o pedir ver más.)"
+            )
         return "\n".join(lines)
 
 
