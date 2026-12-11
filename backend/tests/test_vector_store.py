@@ -26,14 +26,14 @@ def test_measures_are_stored_in_metadata(tmp_path, fake_embedding):
         str(tmp_path / "chroma"), fake_embedding, 5, embedding_signature="fake"
     )
     store.add_products(
-        [make_product(width_cm=180, materials=["madera", "metal"], colors=["blanco"])]
+        [make_product(largo_cm=180, materiales=["madera", "metal"], colores=["blanco"])]
     )
     meta = get_metadata(store, "FUR-TEST-001")
-    assert meta["width_cm"] == 180
+    assert meta["largo_cm"] == 180
     assert meta["material"] == "madera"  # the first one is the main material
     assert meta["color"] == "blanco"
     # the measure can be used to filter
-    found = store.products.get(where={"width_cm": {"$lte": 200}})
+    found = store.products.get(where={"largo_cm": {"$lte": 200}})
     assert found["ids"] == ["FUR-TEST-001"]
 
 
@@ -43,7 +43,7 @@ def test_missing_measures_are_left_out(tmp_path, fake_embedding):
     )
     store.add_products([make_product()])  # no enrichment: must not fail
     meta = get_metadata(store, "FUR-TEST-001")
-    assert "width_cm" not in meta
+    assert "largo_cm" not in meta
     assert "material" not in meta
     assert meta["price_eur"] == 121.0
 

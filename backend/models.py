@@ -21,12 +21,12 @@ class Product(BaseModel):
     stock: int
     status: str  # ACTIVE | INACTIVE
     # --- Datos enriquecidos (vienen de data/enriquecimiento.csv) ---
-    width_cm: Optional[float] = None
-    depth_cm: Optional[float] = None
-    height_cm: Optional[float] = None
-    materials: List[str] = []  # el primero es el principal
-    colors: List[str] = []  # el primero es el predominante
-    weight_kg: Optional[float] = None
+    largo_cm: Optional[float] = None
+    ancho_cm: Optional[float] = None
+    alto_cm: Optional[float] = None
+    materiales: List[str] = []  # el primero es el principal
+    colores: List[str] = []  # el primero es el predominante
+    peso_kg: Optional[float] = None
 
     @property
     def price_with_vat(self) -> float:
@@ -47,23 +47,23 @@ class Product(BaseModel):
         for note in STOCK_NOTES:
             description = description.replace(note, "")
         parts = [f"{self.name}. Categoría: {self.category}. {description.strip()}"]
-        if self.materials:
-            parts.append(f"Materiales: {', '.join(self.materials)}.")
-        if self.colors:
-            parts.append(f"Colores: {', '.join(self.colors)}.")
+        if self.materiales:
+            parts.append(f"Materiales: {', '.join(self.materiales)}.")
+        if self.colores:
+            parts.append(f"Colores: {', '.join(self.colores)}.")
         medidas = [
             f"{_num(valor)} cm de {nombre}"
             for valor, nombre in (
-                (self.width_cm, "ancho"),
-                (self.depth_cm, "fondo"),
-                (self.height_cm, "alto"),
+                (self.largo_cm, "ancho"),
+                (self.ancho_cm, "fondo"),
+                (self.alto_cm, "alto"),
             )
             if valor is not None
         ]
         if medidas:
             parts.append(f"Medidas: {', '.join(medidas)}.")
-        if self.weight_kg is not None:
-            parts.append(f"Peso: {_num(self.weight_kg)} kg.")
+        if self.peso_kg is not None:
+            parts.append(f"Peso: {_num(self.peso_kg)} kg.")
         return " ".join(parts)
 
 

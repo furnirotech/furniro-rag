@@ -60,9 +60,6 @@ class VectorStore:
     - `products`: one document per product (Product.to_document()), with
       sku, name, category, price, stock and status as metadata.
     - `policies`: chunks of the policy / FAQ markdown files.
-
-    TODO (students): add filterable metadata (width_cm, material, colour...)
-    and use Chroma's operators ($lte, $gte, $and) in `search_products`.
     """
 
     PRODUCTS = "products"
@@ -144,12 +141,12 @@ class VectorStore:
             "status": p.status,
         }
         optional = {
-            "width_cm": p.width_cm,
-            "depth_cm": p.depth_cm,
-            "height_cm": p.height_cm,
-            "weight_kg": p.weight_kg,
-            "material": p.materials[0] if p.materials else None,
-            "color": p.colors[0] if p.colors else None,
+            "largo_cm": p.largo_cm,
+            "ancho_cm": p.ancho_cm,
+            "alto_cm": p.alto_cm,
+            "peso_kg": p.peso_kg,
+            "material": p.materiales[0] if p.materiales else None,
+            "color": p.colores[0] if p.colores else None,
         }
         for key, value in optional.items():
             if value is not None:
@@ -195,16 +192,16 @@ class VectorStore:
         color: Optional[str] = None,
         only_active: bool = False,
         limit: Optional[int] = None,
-        max_width_cm: Optional[float] = None,
-        min_width_cm: Optional[float] = None,
-        max_height_cm: Optional[float] = None,
-        min_height_cm: Optional[float] = None,
-        max_depth_cm: Optional[float] = None,
-        min_depth_cm: Optional[float] = None,
-        min_weight_kg: Optional[float] = None,
-        max_weight_kg: Optional[float] = None,
-        min_price: Optional[float] = None,
-        max_price: Optional[float] = None,
+        max_largo_cm: Optional[float] = None,
+        min_largo_cm: Optional[float] = None,
+        max_alto_cm: Optional[float] = None,
+        min_alto_cm: Optional[float] = None,
+        max_ancho_cm: Optional[float] = None,
+        min_ancho_cm: Optional[float] = None,
+        min_peso_kg: Optional[float] = None,
+        max_peso_kg: Optional[float] = None,
+        min_precio: Optional[float] = None,
+        max_precio: Optional[float] = None,
     ) -> SearchResults:
         """Semantic search over products, with optional metadata filters."""
         filters: List[Dict[str, Any]] = []
@@ -218,11 +215,11 @@ class VectorStore:
             filters.append({"color": normalize(color)})
 
         ranges = {
-            "price_eur": (min_price, max_price),
-            "width_cm": (min_width_cm, max_width_cm),
-            "height_cm": (min_height_cm, max_height_cm),
-            "depth_cm": (min_depth_cm, max_depth_cm),
-            "weight_kg": (min_weight_kg, max_weight_kg),
+            "price_eur": (min_precio, max_precio),
+            "largo_cm": (min_largo_cm, max_largo_cm),
+            "alto_cm": (min_alto_cm, max_alto_cm),
+            "ancho_cm": (min_ancho_cm, max_ancho_cm),
+            "peso_kg": (min_peso_kg, max_peso_kg),
         }
 
         for key, (low, high) in ranges.items():
