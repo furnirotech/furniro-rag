@@ -83,3 +83,14 @@ def test_texto_indexado_no_incluye_frases_de_stock():
     assert agotado.to_document() == "Silla Nora. Categoría: Sillas. Taburete bajo de madera."
     descatalogado = Product(**{**BASE, "description": "Sofá gris. Ya no se vende."})
     assert "no se vende" not in descatalogado.to_document()
+
+def test_producto_con_montaje_y_plazas():
+    p = Product(**BASE, montaje=True, plazas=3)
+    assert p.montaje is True
+    assert p.plazas == 3
+
+
+def test_producto_sin_montaje_ni_plazas():
+    p = Product(**BASE)
+    assert p.montaje is None
+    assert p.plazas is None
