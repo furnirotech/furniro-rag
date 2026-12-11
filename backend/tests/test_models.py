@@ -77,3 +77,9 @@ def test_documento_con_medidas_parciales_y_peso():
     assert "fondo" not in texto
     assert "Peso: 4,5 kg." in texto
     assert "None" not in texto
+
+def test_texto_indexado_no_incluye_frases_de_stock():
+    agotado = Product(**{**BASE, "description": "Taburete bajo de madera. Agotado."})
+    assert agotado.to_document() == "Silla Nora. Categoría: Sillas. Taburete bajo de madera."
+    descatalogado = Product(**{**BASE, "description": "Sofá gris. Ya no se vende."})
+    assert "no se vende" not in descatalogado.to_document()
