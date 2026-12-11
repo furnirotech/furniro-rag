@@ -1,12 +1,12 @@
-"""Fase 2 (medidas): qué subtipo es cada producto y cuánto mide.
+"""Fase 2 (medidas y peso): qué subtipo es cada producto, cuánto mide y cuánto pesa.
 
     uv run python data/scripts/medidas.py
 
 Lee     data/procesado/fase1.csv                  (fase1_descripcion.py; no se modifica)
         data/datos_csv/products.csv                (descripción, para las pistas)
-        data/referencias/referencias_subtipo.csv   (medidas de cada subtipo)
+        data/referencias/referencias_subtipo.csv   (medidas y peso de cada subtipo)
 Escribe data/procesado/medidas.csv: un archivo NUEVO con las columnas de fase1.csv
-        más el subtipo y las medidas que faltaban.
+        más el subtipo, las medidas y el peso que faltaban.
 
 Cómo se decide el subtipo de cada producto:
 1. Se parte de los subtipos del mismo tipo en REGLAS (primera palabra del
@@ -23,8 +23,16 @@ de referencias_subtipo.csv (largo = lado horizontal mayor, ancho = el otro,
 alto = altura, como en la fase 1). Los conjuntos se desglosan (CONJUNTOS): en
 `componentes` va un diccionario (JSON) con cada pieza, sus unidades y medidas.
 
-Columna `fuente`: se AÑADEN entradas (subtipo, medidas, componentes) a las de
-la fase 1, sin borrar nada, como pide fase1_descripcion.py.
+Peso (solo si la fase 1 lo deja vacío): peso de referencia del subtipo
+(referencias_subtipo.csv, columna peso_kg), con dos ajustes:
+- Tamaño: si la fase 1 trae medidas propias (p. ej. una alfombra de 160x230),
+  el peso se escala con esas medidas frente a las de referencia.
+- Material del cuerpo (columna materiales de la fase 1): FACTOR_MATERIAL.
+Los conjuntos pesan la suma de sus piezas (CONJUNTOS) por sus unidades.
+Es un peso APROXIMADO: el bot debe decirlo así ("unos 45 kg").
+
+Columna `fuente`: se AÑADEN entradas (subtipo, medidas, componentes, peso) a
+las de la fase 1, sin borrar nada, como pide fase1_descripcion.py.
 """
 
 import argparse
@@ -120,29 +128,43 @@ REGLAS = {
 }  # fmt: skip
 
 
-def _pieza(unidades: int, largo: float, ancho: float, alto: float) -> dict:
-    return {"unidades": unidades, "largo_cm": largo, "ancho_cm": ancho, "alto_cm": alto}
+def _pieza(unidades: int, largo: float, ancho: float, alto: float, peso: float) -> dict:
+    return {
+        "unidades": unidades,
+        "largo_cm": largo,
+        "ancho_cm": ancho,
+        "alto_cm": alto,
+        "peso_kg": peso,
+    }
 
 
-# Conjuntos: piezas que los forman, con sus unidades y medidas (cm).
-# Origen: sofá de exterior contrastado con IKEA SEGERÖN (152x76x76); el resto,
-# medidas genéricas de cada tipo de pieza.
+# Conjuntos: piezas que los forman, con sus unidades, medidas (cm) y peso (kg).
+# Origen: medidas del sofá de exterior contrastadas con IKEA SEGERÖN (152x76x76);
+# el resto de medidas y todos los pesos, genéricos de cada tipo de pieza.
 CONJUNTOS = {
     "conjunto_exterior": {
-        "sofá 2 plazas": _pieza(1, 150, 75, 75),
-        "sillón": _pieza(2, 80, 75, 80),
-        "mesa de centro": _pieza(1, 95, 55, 40),
+        "sofá 2 plazas": _pieza(1, 150, 75, 75, 25),
+        "sillón": _pieza(2, 80, 75, 80, 12),
+        "mesa de centro": _pieza(1, 95, 55, 40, 10),
     },
-    "pareja_sillones_exterior": {"sillón": _pieza(2, 80, 75, 80)},
+    "pareja_sillones_exterior": {"sillón": _pieza(2, 80, 75, 80, 12)},
     "set_mesas_centro": {
-        "mesa de centro grande": _pieza(1, 80, 80, 45),
-        "mesa de centro pequeña": _pieza(1, 60, 60, 38),
+        "mesa de centro grande": _pieza(1, 80, 80, 45, 15),
+        "mesa de centro pequeña": _pieza(1, 60, 60, 38, 9),
     },
     "set_mesas_nido": {
-        "mesa auxiliar grande": _pieza(1, 50, 50, 55),
-        "mesa auxiliar pequeña": _pieza(1, 40, 40, 48),
+        "mesa auxiliar grande": _pieza(1, 50, 50, 55, 6),
+        "mesa auxiliar pequeña": _pieza(1, 40, 40, 48, 4),
     },
 }
+
+
+# Material del cuerpo -> factor sobre el peso de referencia. El peso de
+# referencia ya es el del material habitual de cada subtipo: solo se ajusta
+# cuando el material se sale claramente de lo normal.
+FACTOR_MATERIAL = {"Mármol": 1.3, "Mimbre / Ratán / Yute": 0.7}
+# Subtipos cuyo peso de referencia ya es el de esos materiales
+SIN_AJUSTE_MATERIAL = {"cesta", "alfombra"}
 
 
 # ------------------------------------------------------------ referencias ---
@@ -171,6 +193,8 @@ def leer_subtipos(ruta: Path = SUBTIPOS_PATH) -> Dict[str, dict]:
             "ancho_cm": f"{numero(min(frente, fondo))}",
             "alto_cm": f"{numero(float(r['height_cm']))}",
             "estado": r.get("estado", ""),
+            "peso_kg": r.get("peso_kg", ""),
+            "estado_peso": r.get("estado_peso", ""),
         }
     return subtipos
 
@@ -226,6 +250,57 @@ def candidatos(fila: dict, texto: str, reglas: pd.DataFrame) -> Tuple[list, str]
             aviso = f"no hay subtipo para {n} plazas: se usa el más cercano"
 
     return list(c["subtipo"]), aviso
+
+
+# ------------------------------------------------------------------ peso ---
+
+
+def redondear_peso(kg: float) -> str:
+    """Menos de 10 kg con un decimal; el resto, en kilos enteros."""
+    return f"{round(kg, 1):g}" if kg < 10 else f"{round(kg):g}"
+
+
+def factor_material(subtipo: str, materiales: str) -> float:
+    """Factor por el material del cuerpo ("materiales" de la fase 1, en JSON)."""
+    if subtipo in SIN_AJUSTE_MATERIAL or not materiales:
+        return 1.0
+    cuerpo = json.loads(materiales).get("cuerpo", "")
+    principal = cuerpo.split("; ")[0]
+    return FACTOR_MATERIAL.get(principal, 1.0)
+
+
+def factor_tamano(original: dict, ref: dict) -> float:
+    """Medidas propias de la fase 1 frente a las de referencia (1 si no hay)."""
+    factor = 1.0
+    for k in MEDIDAS:
+        if tiene_valor(original.get(k)) and float(ref[k]) > 0:
+            factor *= float(original[k]) / float(ref[k])
+    return factor
+
+
+def estimar_peso(
+    original: dict, subtipo: str, subtipos: Dict[str, dict]
+) -> Tuple[str, str]:
+    """(peso en kg, origen) o ("", "") si no hay referencia."""
+    material = factor_material(subtipo, original.get("materiales", ""))
+    if subtipo in CONJUNTOS:
+        piezas = CONJUNTOS[subtipo].values()
+        base = sum(p["peso_kg"] * p["unidades"] for p in piezas)
+        origen, ajuste = "suma_de_piezas", material
+    else:
+        ref = subtipos.get(subtipo, {})
+        if not tiene_valor(ref.get("peso_kg")):
+            return "", ""
+        base = float(ref["peso_kg"])
+        origen = (
+            "referencia_contrastada"
+            if ref["estado_peso"] == "contrastado"
+            else "referencia_generica"
+        )
+        ajuste = material * factor_tamano(original, ref)
+    if abs(ajuste - 1) > 0.01:
+        origen += "_ajustada"
+    return redondear_peso(base * ajuste), origen
 
 
 # -------------------------------------------------------------- pipeline ---
@@ -288,6 +363,14 @@ def procesar(
         elif subtipo:
             revisar.append(f"'{subtipo}' no está en referencias_subtipo.csv")
 
+        # Peso: solo si la fase 1 no lo trae
+        if subtipo and not tiene_valor(fila.get("peso_kg")):
+            peso, de_donde_peso = estimar_peso(original, subtipo, subtipos)
+            if peso:
+                fila["peso_kg"], origenes["peso_kg"] = peso, de_donde_peso
+            else:
+                revisar.append(f"'{subtipo}' sin peso de referencia")
+
         fila["revisar"] = "; ".join(revisar)
         fila["fuente"] = anotar_fuente(fila.get("fuente", ""), fila, origenes)
         filas.append(fila)
@@ -316,6 +399,14 @@ def comprobaciones(df: pd.DataFrame) -> List[str]:
     check(
         "más plazas = sofá más largo",
         [] if orden.is_monotonic_increasing else list(orden.index),
+    )
+    peso = pd.to_numeric(df["peso_kg"], errors="coerce")
+    check("todos tienen peso", list(df[peso.isna() | (peso <= 0)]["sku"]))
+    sofas["peso"] = pd.to_numeric(sofas["peso_kg"])
+    orden_peso = sofas.groupby("n")["peso"].max().sort_index()
+    check(
+        "más plazas = sofá más pesado",
+        [] if orden_peso.is_monotonic_increasing else list(orden_peso.index),
     )
     mesas = df[df["subtipo"].str.startswith(("mesa_comedor", "escritorio"))]
     alto = pd.to_numeric(mesas["alto_cm"])

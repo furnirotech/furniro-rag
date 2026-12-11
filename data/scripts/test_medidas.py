@@ -123,3 +123,52 @@ def test_catalogo_actual():
     )
     assert len(df) == 80 and (df["subtipo"] != "").all()
     assert all(linea.startswith("OK") for linea in md.comprobaciones(df))
+
+
+# ------------------------------------------------------------------ peso ---
+
+
+def test_peso_sale_de_referencias_subtipo():
+    df = correr([producto("Sofá Niebla", plazas="3", forma_sofa="lineal")])
+    ref = md.leer_subtipos()["sofa_3_plazas"]
+    assert df.loc[0, "peso_kg"] == md.redondear_peso(float(ref["peso_kg"]))
+    assert "peso_kg:referencia_contrastada" in df.loc[0, "fuente"]
+
+
+def test_peso_se_ajusta_por_material():
+    marmol = json.dumps({"cuerpo": "Mármol"})
+    (normal,) = correr(
+        [producto("Mesa Nube")], {"FUR-NEW-001": "Mesa de centro redonda"}
+    )["peso_kg"]
+    df = correr(
+        [producto("Mesa Nube", materiales=marmol)],
+        {"FUR-NEW-001": "Mesa de centro redonda"},
+    )
+    assert float(df.loc[0, "peso_kg"]) > float(normal)
+    assert "peso_kg:referencia_generica_ajustada" in df.loc[0, "fuente"]
+
+
+def test_peso_se_escala_con_las_medidas_de_la_fase1():
+    grande = correr([producto("Alfombra Bereber", largo_cm="300", ancho_cm="200")])
+    pequena = correr([producto("Alfombra Sahara", largo_cm="230", ancho_cm="160")])
+    assert float(pequena.loc[0, "peso_kg"]) < float(grande.loc[0, "peso_kg"])
+
+
+def test_peso_de_un_conjunto_es_la_suma_de_sus_piezas():
+    df = correr([producto("Conjunto Bali", es_conjunto="si", num_piezas="4")])
+    piezas = md.CONJUNTOS["conjunto_exterior"].values()
+    esperado = sum(p["peso_kg"] * p["unidades"] for p in piezas)
+    assert float(df.loc[0, "peso_kg"]) == esperado
+    assert json.loads(df.loc[0, "componentes"])["sillón"]["peso_kg"] == 12
+    assert "peso_kg:suma_de_piezas" in df.loc[0, "fuente"]
+
+
+def test_peso_de_la_fase1_no_se_toca():
+    df = correr([producto("Sofá Niebla", plazas="3", peso_kg="33")])
+    assert df.loc[0, "peso_kg"] == "33"
+    assert "peso_kg:referencia" not in df.loc[0, "fuente"]
+
+
+def test_todos_los_subtipos_tienen_peso():
+    for nombre, ref in md.leer_subtipos().items():
+        assert nombre in md.CONJUNTOS or float(ref["peso_kg"]) > 0, nombre

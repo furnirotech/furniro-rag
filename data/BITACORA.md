@@ -130,7 +130,7 @@ Sirve para que quien entre en Datos tras la rotación sepa dónde estamos.
 - Al juntar cambios con un compañero en `get_tables.py` se perdió la ruta `datos_csv`: se corrigió y se avisó.
 - GitHub Desktop guardó cambios en "Stashed Changes" al hacer el merge: se recuperaron con Restore.
 
-### 5. Medidas del catálogo (Persona A)
+### 5. Medidas del catálogo
 - **Objetivo:** que cada producto tenga largo, ancho y alto, para que el bot pueda responder a
   "¿cuánto mide?" y "¿me cabe?" (la política de entrega pide comprobar que el mueble cabe por
   puertas y pasillos).
@@ -152,7 +152,7 @@ Sirve para que quien entre en Datos tras la rotación sepa dónde estamos.
   - Cabecero Sol: medio sol de 160 cm de ancho, por eso 80 de alto.
   - Mesita Alba: 40 cm de ancho. Con esto el bot ya podría encontrarla (era el falso negativo de la foto del "antes").
 
-### 6. Fase 2 de medidas: `scripts/medidas.py` → `procesado/medidas.csv` (Persona A)
+### 6. Fase 2 de medidas: `scripts/medidas.py` → `procesado/medidas.csv` 
 - **Qué hace:** lee `procesado/fase1.csv`, decide qué objeto es cada producto y rellena las medidas
   que la fase 1 deja vacías. Lo de la fase 1 nunca se sobrescribe.
 - **Cómo decide el objeto:**
@@ -174,13 +174,13 @@ Sirve para que quien entre en Datos tras la rotación sepa dónde estamos.
   80 cm de alto).
 - **Tests:** `uv run pytest data/scripts` (13 tests, sin red ni IA).
 
-### 7. `scripts/enriquecimiento.py`, parte del objeto (Persona A)
+### 7. `scripts/enriquecimiento.py`, parte del objeto
 - Elige el objeto con CLIP a partir de las descripciones de `referencias_objeto.csv` y solo devuelve
   el nombre (ni medidas ni piezas). Colores y materiales no se han tocado.
 - Se quitó el ajuste de las medidas por la proporción de la foto: depende del encuadre, no del mueble.
 - Para pruebas: `--limite 5`, `--skus ...` y `--comparar` (porcentaje de acierto de la IA frente a otro CSV).
 
-### 8. Problemas encontrados (Persona A)
+### 8. Problemas encontrados
 - Regla mal ordenada: la Lámpara Tierra ("de mesa con pie de cerámica") salía como lámpara de pie.
   Se corrigió buscando frases ("de pie", "de mesa") en vez de palabras sueltas.
 - `get_tables.py` deja vacía la columna `is_primary` de las imágenes: la foto principal se elige
@@ -191,7 +191,7 @@ Sirve para que quien entre en Datos tras la rotación sepa dónde estamos.
   `referencias_objeto.csv`, espera columnas que ya no están en el CSV y todavía usa el archivo de
   correcciones, que se ha eliminado. Así no funciona.
 
-### 9. Corrección a mano de 3 sofás en `procesado/fase1.csv` (Persona A)
+### 9. Corrección a mano de 3 sofás en `procesado/fase1.csv`
 - **Problema:** la descripción de cuatro sofás no dice cuántas plazas tienen (Otoño, Esmeralda,
   Habana y Arena). Sin ese dato, `medidas.py` tiene varias opciones y usa la primera
   (`sofa_3_plazas`), marcándolo para revisar. En el Sofá Otoño eso daba unos 215 cm de largo
@@ -211,7 +211,7 @@ Sirve para que quien entre en Datos tras la rotación sepa dónde estamos.
   cambios se pierden**. Hay que volver a hacerlos a mano, o pasarlos a un sitio que el script
   no sobrescriba.
   
-### Pendiente (Persona A)
+### Pendiente
 - Fase 2 (compañeros de deep learning): acordar el orden de medidas, leer los diccionarios con `fusionar_piezas()` y añadir Rojo y Cobre a sus colores.
 - `pipeline.py` que lance la fase 0, la 1 y la 2 seguidas.
 - Sección de daños duplicada (s23).
@@ -223,3 +223,41 @@ Sirve para que quien entre en Datos tras la rotación sepa dónde estamos.
 - Estimar el peso a partir del objeto, las medidas y el material.
 - Decidir si se borran `referencias_subtipo.csv` y `reglas_subtipo.csv` (ya no los usa ningún
   script) y dónde se guardan las URLs de las referencias para el informe.
+
+## 11-12-2026 
+
+### 1. Peso de los productos
+- **Objetivo:** que cada producto tenga un peso aproximado, para que el bot pueda responder
+  "¿cuánto pesa?", "¿lo puedo subir solo por la escalera?" o "¿cuántas personas hacen falta
+  para moverlo?". La fase 1 no saca el peso de ningún producto, porque ninguna descripción lo dice.
+- **Dónde está:** dentro de `scripts/medidas.py`, en la misma pasada que las medidas. El resultado
+  va en la columna `peso_kg` de `procesado/medidas.csv`. Solo se rellena si la fase 1 lo deja vacío.
+- **Referencias:** tres columnas nuevas en `referencias/referencias_subtipo.csv`:
+  `peso_kg`, `estado_peso` y `referencias_peso` (con las URLs de los productos reales).
+  - 14 subtipos con **peso neto contrastado** (el del mueble, sin embalaje): sofás, sillas,
+    sillón orejero, camas, cómodas, escritorios y mesas de comedor. Fuentes: Kave Home, Sklum,
+    IKEA (peso neto), El Corte Inglés, Leroy Merlin y Carrefour.
+  - Las mesas de comedor salen de una mesa real de 180x90 cm (47,7 kg) escalada según la
+    superficie de cada una.
+  - 43 subtipos con peso **genérico sin contrastar** (decoración, lámparas, textiles, armario,
+    mecedora...).
+  - 4 conjuntos: su peso es la suma de sus piezas (`CONJUNTOS` en `medidas.py`).
+- **Cómo se calcula:**
+  1. Peso de referencia del subtipo.
+  2. Ajuste por el material del cuerpo (columna `materiales` de la fase 1): mármol ×1,3;
+     mimbre, ratán o yute ×0,7. El resto, sin ajuste, porque el peso de referencia ya es el del
+     material habitual.
+  3. Ajuste por tamaño si la fase 1 trae medidas propias: por ejemplo, la Alfombra Sahara
+     (160x230) sale con 7,4 kg y la Bereber (200x300) con 12 kg.
+  4. Los conjuntos suman sus piezas por sus unidades. Cada pieza lleva su peso dentro de
+     `componentes`.
+- **Columna `fuente`:** `peso_kg:referencia_contrastada`, `referencia_generica` o
+  `suma_de_piezas`, con el añadido `_ajustada` cuando se aplica el material o el tamaño.
+- **Decisión:** es un peso **aproximado**. El bot debe decirlo así ("unos 45 kg").
+- **Problema encontrado:** IKEA suele dar el peso de los paquetes (con embalaje), no el del mueble.
+  Se usaron solo pesos netos (IKEA Islas los publica) o el "peso del producto" de otras tiendas.
+
+### 2. Resultado
+- Los 80 productos tienen peso: 41 contrastados, 35 genéricos y 4 conjuntos por suma de piezas.
+- Comprobaciones OK: todos tienen peso y, a más plazas, el sofá pesa más.
+- Tests: `uv run pytest data/scripts` (18 tests, 6 de ellos del peso).
