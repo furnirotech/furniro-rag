@@ -6,6 +6,9 @@ la tienda de FullStack (seed.sql, schema.sql y la variable SHIPPING_COST).
 El resto de políticas (devoluciones, garantía, montaje, plazos, cuidado de
 materiales, pagos...) las tenéis que escribir vosotros, coherentes con esto.
 -->
+## Disclaimer
+
+Furniro es un proyecto educativo desarrollado por los alumnos de los bootcamps de The Bridge en València. No es una tienda real: no se venden productos ni se cobra dinero.
 
 ## Coste del envío
 

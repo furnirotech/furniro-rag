@@ -1,5 +1,9 @@
 # Plazos de entrega y montaje
 
+## Disclaimer
+
+Furniro es un proyecto educativo desarrollado por los alumnos de los bootcamps de The Bridge en València. No es una tienda real: no se venden productos ni se cobra dinero.
+
 ## Cuánto tarda en llegar un producto pequeño, como una lámpara o un cojín
 
 Los productos pequeños, como lámparas, cojines, decoración o sillas, llegan en un plazo de 3 a 5 días laborables desde que haces la compra. Mientras preparamos el pedido está en estado Pendiente; cuando sale del almacén pasa a Enviado y, al llegar, a Entregado. Puedes seguirlo en "Mis pedidos". El envío cuesta siempre 8 €, con el IVA incluido.
