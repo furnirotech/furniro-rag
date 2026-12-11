@@ -1,4 +1,4 @@
-# Formas de Pago
+# Métodos de pago
 
 ## Disclaimer
 
