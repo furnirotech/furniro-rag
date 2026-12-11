@@ -61,7 +61,7 @@ def test_material_and_colour_are_normalized_in_metadata(tmp_path, fake_embedding
     # a normalized search value must find the product
     found = store.products.get(where={"material": "plastico"})
     assert found["ids"] == ["FUR-TEST-001"]
-    
+
 
 def test_max_distance_discards_unrelated_products(tmp_path, fake_embedding):
     products = [
