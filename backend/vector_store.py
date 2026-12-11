@@ -133,8 +133,8 @@ class VectorStore:
             "ancho_cm": p.ancho_cm,
             "alto_cm": p.alto_cm,
             "peso_kg": p.peso_kg,
-            "material": p.materiales[0] if p.materiales else None,
-            "color": p.colores[0] if p.colores else None,
+            "material": normalize(p.materiales[0]) if p.materiales else None,
+            "color": normalize(p.colores[0]) if p.colores else None,
         }
         for key, value in optional.items():
             if value is not None:
