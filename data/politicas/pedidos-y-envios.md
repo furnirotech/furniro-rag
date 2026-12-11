@@ -12,7 +12,7 @@ Furniro es un proyecto educativo desarrollado por los alumnos de los bootcamps d
 
 ## Coste del envío
 
-Todos los pedidos tienen un coste de envío fijo de 8 €, con el IVA incluido. El coste se muestra en el carrito antes de pagar y no depende del número de productos ni de su tamaño.
+Envío gratis en pedidos de más de 150 €. Para pedidos inferiores tienen un coste de envío fijo de 8 €, con el IVA incluido. El coste se muestra en el carrito antes de pagar y no depende del número de productos ni de su tamaño. 
 
 ## Precios, impuestos y facturación
 
