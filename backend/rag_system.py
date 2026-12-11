@@ -18,6 +18,7 @@ class RAGSystem:
             embedding_function or embeddings.make_embedding_function(config),
             config.MAX_RESULTS,
             embedding_signature=embeddings.embedding_signature(config),
+            max_distance=config.MAX_DISTANCE,
         )
         self.ai_generator = AIGenerator(
             api_key=config.LLM_API_KEY,

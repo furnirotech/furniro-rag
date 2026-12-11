@@ -43,6 +43,8 @@ class Config:
 
     # --- Retrieval and conversation ---
     MAX_RESULTS: int = int(os.getenv("MAX_RESULTS", "5"))
+    # Cosine distance above which a product is discarded as "not related" (0 = off)
+    MAX_DISTANCE: float = float(os.getenv("MAX_DISTANCE", "0"))
     MAX_HISTORY: int = int(os.getenv("MAX_HISTORY", "2"))  # question/answer pairs
 
     # --- Policies (markdown) chunking ---

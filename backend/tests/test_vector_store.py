@@ -46,3 +46,26 @@ def test_missing_measures_are_left_out(tmp_path, fake_embedding):
     assert "width_cm" not in meta
     assert "material" not in meta
     assert meta["price_eur"] == 121.0
+
+
+def test_max_distance_discards_unrelated_products(tmp_path, fake_embedding):
+    products = [
+        make_product(sku="FUR-A", name="Mesa roble", description="Mesa de comedor"),
+        make_product(sku="FUR-B", name="Sofa gris", description="Sofa de tres plazas"),
+    ]
+    sin_umbral = VectorStore(
+        str(tmp_path / "a"), fake_embedding, 5, embedding_signature="fake"
+    )
+    sin_umbral.add_products(products)
+    # sin umbral devuelve los 2, aunque uno no tenga que ver
+    assert len(sin_umbral.search_products("mesa").documents) == 2
+
+    con_umbral = VectorStore(
+        str(tmp_path / "b"), fake_embedding, 5, embedding_signature="fake",
+        max_distance=0.5,
+    )
+    con_umbral.add_products(products)
+    found = con_umbral.search_products("mesa")
+    assert [m["sku"] for m in found.metadata] == ["FUR-A"]
+    # una pregunta sin relacion no devuelve nada
+    assert con_umbral.search_products("coche deportivo").is_empty()
