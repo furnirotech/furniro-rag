@@ -93,7 +93,11 @@ class ProductSearchTool(Tool):
         properties: Dict[str, Any] = {
             "query": {
                 "type": "string",
-                "description": "Qué busca el cliente, en lenguaje natural",
+                "description": (
+                    "Texto de búsqueda. Siempre obligatorio. Si el cliente solo da filtros "
+                    "(precio, medidas), usa el tipo de producto de la conversación, por "
+                    "ejemplo 'mesas' o 'sofá'"
+                ),
             },
             "category": category_param,
             "material": {
@@ -112,11 +116,20 @@ class ProductSearchTool(Tool):
                     "producto concreto por nombre (opcional)"
                 ),
             },
+            "in_stock_only": {
+                "type": "boolean",
+                "description": (
+                    "true para mostrar solo productos con unidades disponibles. "
+                    "Úsalo si el cliente dice 'en stock', 'disponible' o 'que haya' "
+                    "(opcional)"
+                ),
+            },
             "limit": {
                 "type": "integer",
                 "description": (
-                    "Máximo de productos a devolver, hasta 20. Úsalo solo si el "
-                    "cliente pide ver más (opcional)"
+                    "Número de productos a devolver (por defecto 5, máximo 20). Déjalo "
+                    "vacío salvo que el cliente pida ver más de 5 o un número concreto de "
+                    "productos. No lo uses para devolver menos de 5 por tu cuenta (opcional)"
                 ),
             },
         }
@@ -134,6 +147,13 @@ class ProductSearchTool(Tool):
                     "nombre, tipo de mueble, color o material, y permite filtrar "
                     "por precio (en euros, IVA incluido) y medidas (en centímetros; "
                     "si el cliente habla en metros, conviértelo: 2 m = 200). "
+                    "Si el cliente da una cifra sin unidad con 'por' ('una mesa por 300', "
+                    "'entre 300 y 600'), asúmela como precio en euros y dilo al responder "
+                    "('He buscado mesas por unos 300 €. Si te referías a medidas, dímelo'). "
+                    "Si la cifra va con 'de' ('una mesa de 300') o suelta, no rellenes ningún "
+                    "filtro numérico: pregunta si son euros o centímetros y, en ese caso, de "
+                    "qué medida (largo, ancho o alto). Con unidad explícita (€, euros, cm, "
+                    "metros) no hace falta preguntar. "
                     "Devuelve nombre, SKU, categoría, precio con IVA, stock y si "
                     "sigue a la venta."
                 ),
@@ -152,6 +172,7 @@ class ProductSearchTool(Tool):
     material: Optional[str] = None,
     color: Optional[str] = None,
     only_active: bool = False,
+    in_stock_only: bool = False,
     limit: Optional[int] = None,
     max_largo_cm: Optional[float] = None,
     min_largo_cm: Optional[float] = None,
@@ -193,6 +214,7 @@ class ProductSearchTool(Tool):
             material=material,
             color=color,
             only_active=only_active,
+            in_stock_only=in_stock_only,
             limit=limit,
             **numeric,
         )
@@ -201,7 +223,7 @@ class ProductSearchTool(Tool):
         if results.error:
             return results.error
         if results.is_empty():
-            if numeric or category or material or color or only_active:
+            if numeric or category or material or color or only_active or in_stock_only:
                 return (
                     "Ningún producto cumple esos filtros (los productos sin ese "
                     "dato no se incluyen). No afirmes que no existen."

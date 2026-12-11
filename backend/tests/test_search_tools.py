@@ -83,9 +83,9 @@ def furniture_store(test_config, fake_embedding):
         test_config.CHROMA_PATH, fake_embedding, 5, embedding_signature="fake"
     )
 
-    def meta(sku, name, category, price, status="ACTIVE", **extra):
+    def meta(sku, name, category, price, status="ACTIVE", stock=5, **extra):
         return {"sku": sku, "name": name, "category": category,
-                "price_eur": price, "stock": 5, "status": status, **extra}
+                "price_eur": price, "stock": stock, "status": status, **extra}
 
     products = [
         meta("T-A", "Sofá Nube", "Sofás", 400.0, largo_cm=150.0, alto_cm=85.0,
@@ -94,7 +94,8 @@ def furniture_store(test_config, fake_embedding):
              ancho_cm=100.0, material="cuero", color="negro"),
         meta("T-C", "Mesa Roble", "Mesas", 600.0, largo_cm=180.0, alto_cm=75.0,
              ancho_cm=95.0, material="madera", color="marron"),
-        meta("T-D", "Sofá Sin Medidas", "Sofás", 300.0, material="lino", color="beige"),
+        meta("T-D", "Sofá Sin Medidas", "Sofás", 300.0, stock=0,
+             material="lino", color="beige"),
         meta("T-E", "Sofá Antiguo", "Sofás", 200.0, status="INACTIVE",
              material="pino", color="blanco"),
     ]
@@ -173,3 +174,17 @@ def test_sources_accumulate_across_calls_and_reset(indexed_store):
 
     manager.reset_sources()
     assert manager.get_last_sources() == []
+
+def test_in_stock_only_filter(furniture_store):
+    search = furniture_store.search_products
+    assert "T-D" in _skus(search("sofá", limit=20))  # without the filter it appears
+    in_stock = _skus(search("sofá", in_stock_only=True, limit=20))
+    assert "T-D" not in in_stock
+    assert {"T-A", "T-B"} <= in_stock
+
+
+def test_tool_in_stock_only(furniture_store):
+    tool = ProductSearchTool(furniture_store)
+    text = tool.execute(query="sofá", in_stock_only=True, limit=20)
+    assert "Sofá Nube" in text
+    assert "Sofá Sin Medidas" not in text
