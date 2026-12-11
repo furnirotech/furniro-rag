@@ -2,10 +2,10 @@
 
     uv run python data/scripts/medidas.py
 
-Lee     data/procesado/fase1.csv                  (fase1_descripcion.py; no se modifica)
+Lee     data/procesado/fase1_fase2_enriquecida.csv          (fase1_descripcion.py; no se modifica)
         data/datos_csv/products.csv                (descripción, para las pistas)
         data/referencias/referencias_subtipo.csv   (medidas y peso de cada subtipo)
-Escribe data/procesado/medidas.csv: un archivo NUEVO con las columnas de fase1.csv
+Escribe data/procesado/data_final.csv: un archivo NUEVO con las columnas de fase1_fase2_enriquecida.csv
         más el subtipo, las medidas y el peso que faltaban.
 
 Cómo se decide el subtipo de cada producto:
@@ -52,8 +52,8 @@ from fase1_descripcion import (  # noqa: E402
 )
 
 DATA_DIR = Path(__file__).resolve().parent.parent  # .../data
-FASE1_PATH = DATA_DIR / "procesado" / "fase1.csv"
-SALIDA_PATH = DATA_DIR / "procesado" / "medidas.csv"
+FASE1_PATH = DATA_DIR / "procesado" / "fase1_fase2_enriquecida.csv"
+SALIDA_PATH = DATA_DIR / "procesado" / "data_final.csv"
 PRODUCTOS_PATH = DATA_DIR / "datos_csv" / "products.csv"
 SUBTIPOS_PATH = DATA_DIR / "referencias" / "referencias_subtipo.csv"
 
