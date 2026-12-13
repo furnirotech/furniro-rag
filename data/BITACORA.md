@@ -261,3 +261,25 @@ Sirve para que quien entre en Datos tras la rotación sepa dónde estamos.
 - Los 80 productos tienen peso: 41 contrastados, 35 genéricos y 4 conjuntos por suma de piezas.
 - Comprobaciones OK: todos tienen peso y, a más plazas, el sofá pesa más.
 - Tests: `uv run pytest data/scripts` (18 tests, 6 de ellos del peso).
+
+
+### 9. Corrección a mano de 3 sofás (plazas y forma)
+- **Problema:** la descripción de cuatro sofás no dice cuántas plazas tienen (Otoño, Esmeralda,
+  Habana y Arena). Sin ese dato, `medidas.py` tiene varias opciones y usa la primera
+  (`sofa_3_plazas`), marcándolo para revisar. En el Sofá Otoño eso daba unos 215 cm de largo
+  en vez de unos 170.
+- **Cómo se decidió:** mirando la foto principal de cada sofá.
+  - Sofá Otoño (FUR-SOF-030): 2 plazas (2 cojines de asiento, proporción corta).
+  - Sofá Esmeralda (FUR-SOF-051) y Sofá Habana (FUR-SOF-052): 3 plazas (sofás largos, el ancho
+    es unas 3 veces el alto).
+  - Sofá Arena (FUR-SOF-054): la foto es un primer plano y no permite saberlo, así que no se toca
+    y sigue marcado para revisar.
+- **Dónde se guarda:** en `procesado/correcciones_fase1.csv` (sku, variable, valor, origen, motivo),
+  con `plazas` y `forma_sofa = lineal` de esos tres sofás. No se edita `fase1.csv` a mano porque
+  `fase1_descripcion.py` lo regenera y los cambios se perdían (pasó al lanzar el pipeline por
+  primera vez).
+- **Cómo se aplica:** `pipeline.py` vuelve a poner estas correcciones en `fase1.csv` justo después
+  de la fase 1, cada vez que se ejecuta. En `fuente` se añade
+  `plazas:revisado_foto; forma_sofa:revisado_foto`, para que se sepa que no sale de la descripción.
+- **Resultado:** `medidas.py` ya decide esos tres sofás con la fase 1. Quedan 3 productos para
+  revisar: Sofá Tortuga, Sofá Arena y Escritorio Fiord.
