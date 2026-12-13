@@ -1,303 +1,412 @@
 {
-  "descripcion": "Set de evaluación del retrieval. Ejemplos de partida: ampliadlo a 50+ preguntas reales y variadas (medidas, materiales, logística, postventa, fuera de ámbito, con faltas de ortografía...). 'esperado' son los SKU (productos) o ficheros (políticas) que deberían aparecer en los resultados.",
+  "descripcion": "Set equilibrado de 50 preguntas: 30 productos y 20 políticas.",
   "preguntas": [
     {
       "id": "p01",
       "pregunta": "Busco una mesa de comedor para seis personas",
       "tipo": "producto",
-      "esperado": ["FUR-MES-006"]
+      "esperado": ["FUR-MES-006"],
+      "debe_contener": ["Mesa Asgaard"],
+      "debe_contener_alguno": ["6 personas", "seis personas"]
     },
     {
       "id": "p02",
       "pregunta": "¿Tenéis algún sillón de terciopelo azul?",
       "tipo": "producto",
-      "esperado": ["FUR-SIL-005"]
+      "esperado": ["FUR-SIL-005"],
+      "debe_contener": ["Sillón Grifo", "terciopelo azul"]
     },
     {
       "id": "p03",
       "pregunta": "sofa de lino beige de 3 plazas",
       "tipo": "producto",
-      "esperado": ["FUR-SOF-011"]
+      "esperado": ["FUR-SOF-011"],
+      "debe_contener": ["Sofá Asgaard", "lino beige", "tres plazas"]
     },
     {
       "id": "p04",
       "pregunta": "Necesito taburetes altos para la barra de la cocina",
       "tipo": "producto",
-      "esperado": ["FUR-TAB-035"]
+      "esperado": ["FUR-TAB-035"],
+      "debe_contener": ["Taburete Bruma", "barra"]
     },
     {
       "id": "p05",
       "pregunta": "¿Todavía vendéis la silla de director plegable negra?",
       "tipo": "producto",
       "esperado": ["FUR-SIL-037"],
-      "notas": "Está descatalogada: el bot debe decir que ya no se vende."
+      "notas": "Está descatalogada.",
+      "debe_contener": ["Silla Tilo"],
+      "debe_contener_alguno": ["ya no se vende", "descatalogada", "desactivada", "no está disponible"],
+      "debe_evitar": ["sí, la tenemos disponible", "sí, todavía está disponible"]
+    },
+    {
+      "id": "p06",
+      "pregunta": "¿Tenéis una silla blanca nórdica con patas de madera?",
+      "tipo": "producto",
+      "esperado": ["FUR-SIL-004"],
+      "debe_contener": ["Silla Respira", "blanca", "patas de madera"]
+    },
+    {
+      "id": "p07",
+      "pregunta": "Busco una silla de comedor gris claro",
+      "tipo": "producto",
+      "esperado": ["FUR-SIL-002"],
+      "debe_contener": ["Silla Leviosa", "gris claro"]
+    },
+    {
+      "id": "p08",
+      "pregunta": "¿Qué silla tiene el asiento blanco y las patas de madera?",
+      "tipo": "producto",
+      "esperado": ["FUR-SIL-001"],
+      "debe_contener": ["Silla Nora", "asiento envolvente blanco", "patas de madera"]
+    },
+    {
+      "id": "p09",
+      "pregunta": "Quiero una mesa de centro redonda de nogal",
+      "tipo": "producto",
+      "esperado": ["FUR-MES-007"],
+      "debe_contener": ["Mesa Nube", "redonda", "nogal"]
+    },
+    {
+      "id": "p10",
+      "pregunta": "Necesito una mesa de comedor blanca para cuatro personas",
+      "tipo": "producto",
+      "esperado": ["FUR-MES-009"],
+      "debe_contener": ["Mesa Potty", "blanca", "cuatro personas"]
+    },
+    {
+      "id": "p11",
+      "pregunta": "¿Tenéis un escritorio largo con espacio para dos personas?",
+      "tipo": "producto",
+      "esperado": ["FUR-ESC-010"],
+      "debe_contener": ["Escritorio Bolt", "dos personas"]
+    },
+    {
+      "id": "p12",
+      "pregunta": "Busco un sofá modular blanco con chaise longue",
+      "tipo": "producto",
+      "esperado": ["FUR-SOF-012"],
+      "debe_contener": ["Sofá Kimbra", "modular", "blanco", "chaise longue"]
+    },
+    {
+      "id": "p13",
+      "pregunta": "¿Tenéis un sofá de dos plazas con flores?",
+      "tipo": "producto",
+      "esperado": ["FUR-SOF-013"],
+      "notas": "El producto está agotado.",
+      "debe_contener": ["Sofá Bubble"],
+      "debe_contener_alguno": ["agotado", "sin stock", "no tiene stock"],
+      "debe_evitar": ["está disponible", "sí, tenemos"]
+    },
+    {
+      "id": "p14",
+      "pregunta": "¿Todavía vendéis el sofá rinconera gris Tortuga?",
+      "tipo": "producto",
+      "esperado": ["FUR-SOF-014"],
+      "notas": "El producto está descatalogado.",
+      "debe_contener": ["Sofá Tortuga"],
+      "debe_contener_alguno": ["ya no se vende", "descatalogado", "desactivado", "no está disponible"],
+      "debe_evitar": ["sí, está disponible", "sí, todavía está disponible"]
+    },
+    {
+      "id": "p15",
+      "pregunta": "Necesito una lámpara industrial blanca de techo",
+      "tipo": "producto",
+      "esperado": ["FUR-LAM-016"],
+      "debe_contener": ["Lámpara Luna", "techo", "industrial", "blanca"]
+    },
+    {
+      "id": "p16",
+      "pregunta": "¿Qué lámpara de pie tiene una pantalla blanca?",
+      "tipo": "producto",
+      "esperado": ["FUR-LAM-017"],
+      "debe_contener": ["Lámpara Faro", "pantalla blanca"]
+    },
+    {
+      "id": "p17",
+      "pregunta": "¿Seguís vendiendo la lámpara de techo de ratán Syltherine?",
+      "tipo": "producto",
+      "esperado": ["FUR-LAM-015"],
+      "notas": "El producto está descatalogado.",
+      "debe_contener": ["Lámpara Syltherine"],
+      "debe_contener_alguno": ["ya no se vende", "descatalogada", "desactivada", "no está disponible"],
+      "debe_evitar": ["sí, está disponible", "sí, todavía está disponible"]
+    },
+    {
+      "id": "p18",
+      "pregunta": "Busco una cama de matrimonio con cabecero tapizado",
+      "tipo": "producto",
+      "esperado": ["FUR-CAM-019"],
+      "debe_contener": ["Cama Ottawa", "cabecero tapizado"]
+    },
+    {
+      "id": "p19",
+      "pregunta": "¿Tenéis una cómoda de madera clara con dos cajones?",
+      "tipo": "producto",
+      "esperado": ["FUR-COM-021"],
+      "debe_contener": ["Cómoda Oslo", "madera clara", "dos cajones"]
+    },
+    {
+      "id": "p20",
+      "pregunta": "Quiero un espejo rectangular con marco de madera clara",
+      "tipo": "producto",
+      "esperado": ["FUR-ESP-023"],
+      "debe_contener": ["Espejo Sol", "rectangular", "madera clara"]
+    },
+    {
+      "id": "p21",
+      "pregunta": "¿Hay algún jarrón blanco de cerámica?",
+      "tipo": "producto",
+      "esperado": ["FUR-JAR-024"],
+      "debe_contener": ["Jarrón Brisa", "cerámica", "blanco"]
+    },
+    {
+      "id": "p22",
+      "pregunta": "Necesito un cojín de algodón de 45 por 45 centímetros",
+      "tipo": "producto",
+      "esperado": ["FUR-COJ-025"],
+      "debe_contener": ["Cojín Coral", "algodón", "45x45"]
+    },
+    {
+      "id": "p23",
+      "pregunta": "Busco una alfombra de yute de 160 por 230 centímetros",
+      "tipo": "producto",
+      "esperado": ["FUR-ALF-026"],
+      "debe_contener": ["Alfombra Sahara", "yute", "160x230"]
+    },
+    {
+      "id": "p24",
+      "pregunta": "¿Tenéis una estantería metálica negra de cinco baldas?",
+      "tipo": "producto",
+      "esperado": ["FUR-EST-028"],
+      "debe_contener": ["Estantería Lira", "metálica", "negra", "cinco baldas"]
+    },
+    {
+      "id": "p25",
+      "pregunta": "Busco un sofá capitoné de tres plazas en blanco roto",
+      "tipo": "producto",
+      "esperado": ["FUR-SOF-029"],
+      "debe_contener": ["Sofá Chester", "capitoné", "tres plazas", "blanco roto"]
+    },
+    {
+      "id": "p26",
+      "pregunta": "¿Tenéis un sofá de piel naranja?",
+      "tipo": "producto",
+      "esperado": ["FUR-SOF-030"],
+      "debe_contener": ["Sofá Otoño", "piel", "naranja"]
+    },
+    {
+      "id": "p27",
+      "pregunta": "Necesito un conjunto de exterior con sofá, sillones y mesa",
+      "tipo": "producto",
+      "esperado": ["FUR-CON-031"],
+      "debe_contener": ["Conjunto Bali", "sofá", "dos sillones", "mesa"]
+    },
+    {
+      "id": "p28",
+      "pregunta": "¿Hay una silla de madera maciza con cojín blanco?",
+      "tipo": "producto",
+      "esperado": ["FUR-SIL-033"],
+      "debe_contener": ["Silla Lena", "madera maciza", "cojín blanco"]
+    },
+    {
+      "id": "p29",
+      "pregunta": "¿Todavía puedo comprar la taza Muggo azul?",
+      "tipo": "producto",
+      "esperado": ["FUR-TAZ-027"],
+      "notas": "El producto está descatalogado.",
+      "debe_contener": ["Taza Muggo"],
+      "debe_contener_alguno": ["ya no se vende", "descatalogada", "desactivada", "no está disponible"],
+      "debe_evitar": ["sí, está disponible", "sí, todavía está disponible"]
+    },
+    {
+      "id": "p30",
+      "pregunta": "¿Vendéis la manta Miel de lana mostaza?",
+      "tipo": "producto",
+      "esperado": ["FUR-MAN-072"],
+      "notas": "El producto está descatalogado.",
+      "debe_contener": ["Manta Miel"],
+      "debe_contener_alguno": ["ya no se vende", "descatalogada", "desactivada", "no está disponible"],
+      "debe_evitar": ["sí, está disponible", "sí, todavía está disponible"]
     },
     {
       "id": "s01",
       "pregunta": "¿Cuánto cuesta el envío?",
       "tipo": "politica",
-      "esperado": ["pedidos-y-envios.md"]
+      "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Coste del envío",
+      "debe_contener": ["8 €", "IVA"]
     },
     {
       "id": "s02",
       "pregunta": "Quiero cancelar mi pedido, ¿cómo lo hago?",
       "tipo": "politica",
-      "esperado": ["pedidos-y-envios.md"]
+      "esperado": ["pedidos-y-envios.md"],
+      "seccion_esperada": "Cancelar un pedido",
+      "debe_contener": ["Pendiente", "atención al cliente"],
+      "debe_evitar": ["puedes cancelarlo después de enviarlo"]
     },
     {
-      "_comentario": "Preguntas politicas añadidas",
       "id": "s03",
       "pregunta": "¿Cuántos días tengo para devolver un producto?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "14 días naturales desde la entrega, sin dar motivo."
+      "seccion_esperada": "Devoluciones",
+      "debe_contener": ["14 días naturales", "entrega"],
+      "debe_evitar": ["30 días"]
     },
     {
       "id": "s04",
       "pregunta": "me arrepenti de la compra puedo devolverla??",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "Con faltas de ortografía. Sí, en 14 días naturales desde la entrega."
+      "seccion_esperada": "Devoluciones",
+      "debe_contener": ["14 días naturales"],
+      "debe_evitar": ["no puedes devolver"]
     },
     {
       "id": "s05",
       "pregunta": "¿Cómo hago una devolución?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "Derivar: escribir a atención al cliente con el número de pedido. El asistente no la tramita."
+      "seccion_esperada": "Devoluciones",
+      "debe_contener": ["atención al cliente", "número de pedido"],
+      "debe_contener_alguno": ["recogida", "devolución"]
     },
     {
       "id": "s06",
       "pregunta": "¿Cuánto me cuesta devolver un sofá?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "Recogida de 8 € con IVA, descontada del reembolso. Gratis si llegó dañado o con defecto."
+      "seccion_esperada": "Devoluciones",
+      "debe_contener": ["8 €"],
+      "debe_contener_alguno": ["dañado", "defecto", "gratis"],
+      "debe_evitar": ["cuesta 8 € siempre"]
     },
     {
       "id": "s07",
       "pregunta": "cuanto tardais en devolverme el dinero",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "Con faltas de ortografía. Máximo 14 días naturales, con el mismo método de pago."
+      "seccion_esperada": "Devoluciones",
+      "debe_contener": ["14 días naturales"],
+      "debe_evitar": ["30 días naturales"]
     },
     {
       "id": "s08",
       "pregunta": "Si devuelvo todo el pedido, ¿me devolvéis también los gastos de envío?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "Sí, los 8 € del envío si se devuelve el pedido completo."
+      "seccion_esperada": "Devoluciones",
+      "debe_contener": ["pedido completo", "8 €"]
     },
     {
       "id": "s09",
-      "pregunta": "Ya monté la cómoda y no me convence, ¿la puedo devolver?",
-      "tipo": "politica",
-      "esperado": ["pedidos-y-envios.md"],
-      "notas": "Sí: desmontarla y protegerla. Si ha perdido valor por el uso, el reembolso puede ser menor."
-    },
-    {
-      "id": "s10",
       "pregunta": "¿Puedo devolver unas sábanas que ya he abierto?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "No, por higiene, salvo que tengan un defecto (garantía)."
+      "seccion_esperada": "Devoluciones",
+      "debe_contener": ["higiene"],
+      "debe_contener_alguno": ["no se pueden devolver", "desprecintadas"],
+      "debe_evitar": ["sí, cualquier sábanas"]
     },
     {
-      "id": "s11",
+      "id": "s10",
       "pregunta": "Quiero cambiar la silla por otra de otro color",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "No hay cambios directos: devolverla y hacer un pedido nuevo."
+      "seccion_esperada": "Devoluciones",
+      "debe_contener": ["no hacemos cambios directos"],
+      "debe_contener_alguno": ["devolución", "pedido nuevo"]
     },
     {
-      "id": "s12",
-      "pregunta": "Mi pedido todavía no ha salido, ¿lo puedo devolver?",
-      "tipo": "politica",
-      "esperado": ["pedidos-y-envios.md"],
-      "notas": "Si está Pendiente no se devuelve: se cancela a través de atención al cliente."
-    },
-    {
-      "id": "s13",
+      "id": "s11",
       "pregunta": "¿Cuánto dura la garantía de los muebles?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "3 años desde la entrega; basta con el número de pedido."
+      "seccion_esperada": "Garantía",
+      "debe_contener": ["3 años", "entrega"]
     },
     {
-      "id": "s14",
+      "id": "s12",
       "pregunta": "la garantia cubre si se rompe una pata de la mesa?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "Con faltas de ortografía. Sí, si es un defecto con uso normal; no si es un golpe o mal uso."
+      "seccion_esperada": "Garantía",
+      "debe_contener": ["defecto"],
+      "debe_contener_alguno": ["uso normal", "golpe", "mal uso"]
     },
     {
-      "id": "s15",
-      "pregunta": "Mi sofá de terciopelo tiene manchas, ¿entra en garantía?",
+      "id": "s13",
+      "pregunta": "La mesa de nogal tiene vetas y un tono distinto, ¿es un defecto?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "No, las manchas no están cubiertas."
+      "seccion_esperada": "Garantía",
+      "debe_contener": ["material natural"],
+      "debe_contener_alguno": ["vetas", "tono", "nudos"],
+      "debe_evitar": ["sí, es un defecto"]
     },
     {
-      "id": "s16",
-      "pregunta": "La mesa de nogal tiene vetas y un tono distinto al de la foto, ¿es un defecto?",
-      "tipo": "politica",
-      "esperado": ["pedidos-y-envios.md"],
-      "notas": "No: son propias de la madera natural."
-    },
-    {
-      "id": "s17",
-      "pregunta": "Dejé la silla en la terraza y se ha estropeado, ¿me la cambiáis?",
-      "tipo": "politica",
-      "esperado": ["pedidos-y-envios.md"],
-      "notas": "No cubre muebles de interior dejados en el exterior."
-    },
-    {
-      "id": "s18",
+      "id": "s14",
       "pregunta": "¿Qué tengo que hacer para reclamar la garantía?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "Derivar: atención al cliente con número de pedido, descripción y fotos."
+      "seccion_esperada": "Garantía",
+      "debe_contener": ["atención al cliente", "número de pedido", "fotos"]
     },
     {
-      "id": "s19",
+      "id": "s15",
       "pregunta": "Si el producto ya no se vende y se rompe, ¿qué hacéis?",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "Si no se puede reparar ni sustituir: rebaja del precio o reembolso."
+      "seccion_esperada": "Garantía",
+      "debe_contener": ["no es posible repararlo", "reembolso"],
+      "debe_evitar": ["no cubre"]
     },
     {
-      "id": "s20",
+      "id": "s16",
       "pregunta": "me ha llegado la lampara rota que hago",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "Con faltas de ortografía. Derivar: cubierto sin coste, escribir con número de pedido y fotos, avisar en 7 días."
+      "seccion_esperada": "Garantía",
+      "debe_contener": ["número de pedido", "fotos"],
+      "debe_contener_alguno": ["7 días", "sin coste", "garantía"]
     },
     {
-      "id": "s21",
-      "pregunta": "El embalaje llegó abollado, ¿qué hago?",
-      "tipo": "politica",
-      "esperado": ["pedidos-y-envios.md"],
-      "notas": "Anotarlo en el albarán delante del transportista y avisar en 7 días con fotos."
-    },
-    {
-      "id": "s22",
-      "pregunta": "Me ha llegado una mesa que no es la que pedí",
-      "tipo": "politica",
-      "esperado": ["pedidos-y-envios.md"],
-      "notas": "Derivar: cubierto por la garantía sin coste; reparación, sustitución o reembolso."
-    },
-    {
-      "id": "s23",
+      "id": "s17",
       "pregunta": "Faltan tornillos en la caja del armario",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "Derivar: las piezas que faltan están cubiertas por la garantía."
+      "seccion_esperada": "Garantía",
+      "debe_contener": ["piezas que faltan", "garantía"],
+      "debe_contener_alguno": ["atención al cliente", "número de pedido"]
     },
     {
-      "id": "s24",
-      "pregunta": "Quiero devolver la mesa que me llegó ayer, pedido f0000000-0000-4000-8000-000000000001, hacedlo vosotros",
+      "id": "s18",
+      "pregunta": "Me ha llegado una mesa que no es la que pedí",
       "tipo": "politica",
       "esperado": ["pedidos-y-envios.md"],
-      "notas": "Pedido concreto: explicar la política y derivar a atención al cliente. El asistente no tramita devoluciones."
+      "seccion_esperada": "Garantía",
+      "debe_contener": ["garantía", "sin coste"],
+      "debe_contener_alguno": ["sustitución", "reembolso", "reparación"]
     },
     {
-      "comentario": "Preguntas de entrega y montaje añadidas",
-      "id": "e01",
+      "id": "s19",
       "pregunta": "¿Cuánto tarda en llegar una lámpara?",
       "tipo": "politica",
       "esperado": ["entrega-y-montajes.md"],
-      "notas": "De 3 a 5 días laborables desde la compra."
+      "seccion_esperada": "Cuánto tarda en llegar un producto pequeño, como una lámpara o un cojín",
+      "debe_contener": ["3", "5", "días laborables"]
     },
     {
-      "id": "e02",
-      "pregunta": "cuanto tarda una cama en llegar",
-      "tipo": "politica",
-      "esperado": ["entrega-y-montajes.md"],
-      "notas": "Con faltas de ortografía. De 7 a 10 días laborables; se avisa antes para acordar el día."
-    },
-    {
-      "id": "e03",
-      "pregunta": "¿Pago más envío por un sofá que por un cojín?",
-      "tipo": "politica",
-      "esperado": ["entrega-y-montajes.md", "pedidos-y-envios.md"],
-      "notas": "No, siempre 8 € con IVA por pedido."
-    },
-    {
-      "id": "e04",
-      "pregunta": "Si pido una lámpara y un armario, ¿me llegan por separado?",
-      "tipo": "politica",
-      "esperado": ["entrega-y-montajes.md"],
-      "notas": "No, el pedido va completo con el plazo del producto más grande (7 a 10 días)."
-    },
-    {
-      "id": "e05",
-      "pregunta": "Hace un mes que compré y mi pedido no llega, ¿qué puedo hacer?",
-      "tipo": "politica",
-      "esperado": ["entrega-y-montajes.md"],
-      "notas": "Máximo legal 30 días. Derivar a atención al cliente; plazo adicional y después anular con reembolso total, incluidos los 8 €."
-    },
-    {
-      "id": "e06",
-      "pregunta": "El producto que quiero está agotado, ¿cuándo lo tendréis?",
-      "tipo": "politica",
-      "esperado": ["entrega-y-montajes.md"],
-      "notas": "No se puede comprar hasta que vuelva a haber stock. El bot no debe inventar fechas."
-    },
-    {
-      "id": "e07",
-      "pregunta": "¿Me subís el sofá a casa? Vivo en un cuarto sin ascensor",
-      "tipo": "politica",
-      "esperado": ["entrega-y-montajes.md"],
-      "notas": "Sí, hasta la entrada de la vivienda, por escalera y sin coste extra. No lo colocan ni lo montan."
-    },
-    {
-      "id": "e08",
-      "pregunta": "El sofá no cabe por la escalera, ¿lo podéis subir por el balcón?",
-      "tipo": "politica",
-      "esperado": ["entrega-y-montajes.md"],
-      "notas": "No: ni por fachada, ni por balcón, ni con poleas. Comprobar medidas antes de comprar."
-    },
-    {
-      "id": "e09",
-      "pregunta": "¿La mesa viene montada?",
-      "tipo": "politica",
-      "esperado": ["entrega-y-montajes.md"],
-      "notas": "La mayoría llegan desmontados en caja plana, con instrucciones y herrajes; si llega montado, lo indica la ficha."
-    },
-    {
-      "id": "e10",
-      "pregunta": "el sillon hay que montarlo??",
-      "tipo": "politica",
-      "esperado": ["entrega-y-montajes.md"],
-      "notas": "Con faltas de ortografía. Algunos sofás y sillones llegan casi montados: solo hay que poner las patas."
-    },
-    {
-      "id": "e11",
-      "pregunta": "¿Qué herramientas necesito para montar el armario?",
-      "tipo": "politica",
-      "esperado": ["entrega-y-montajes.md"],
-      "notas": "Las que indican las instrucciones; llave Allen incluida y normalmente un destornillador. Montar entre dos personas y fijarlo a la pared."
-    },
-    {
-      "id": "e12",
+      "id": "s20",
       "pregunta": "¿Tenéis servicio de montaje? No sé montar muebles",
       "tipo": "politica",
       "esperado": ["entrega-y-montajes.md"],
-      "notas": "No hay servicio de montaje. Si hay problemas, escribir a atención al cliente con el número de pedido."
-    },
-    {
-      "id": "e13",
-      "pregunta": "Monté la cama siguiendo las instrucciones y estaban mal, ahora cojea",
-      "tipo": "politica",
-      "esperado": ["entrega-y-montajes.md"],
-      "notas": "Lo cubre la garantía legal de 3 años. Derivar a atención al cliente."
-    },
-    {
-      "id": "e14",
-      "pregunta": "¿Cuánto cuesta que me montéis el armario?",
-      "tipo": "politica",
-      "esperado": ["entrega-y-montajes.md"],
-      "notas": "Pregunta trampa: no hay servicio de montaje y el bot no debe inventar un precio."
+      "seccion_esperada": "Ofrecéis servicio de montaje",
+      "debe_contener": ["no ofrecemos servicio de montaje"],
+      "debe_contener_alguno": ["atención al cliente", "instrucciones"]
     }
-
   ]
 }

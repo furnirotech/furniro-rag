@@ -1,3 +1,4 @@
+import re  # para greeting con regex
 from typing import Dict, List, Optional, Tuple
 
 import embeddings
@@ -6,6 +7,14 @@ from catalog import load_policy_chunks, load_products_from_seed
 from search_tools import PolicySearchTool, ProductSearchTool, ToolManager
 from session_manager import SessionManager
 from vector_store import VectorStore
+
+GREETING = re.compile(
+    r"[¡¿\s]*"
+    r"(hola+|buenas|buenos d[ií]as|buenas tardes|buenas noches|hey|hi|hello|salut|oye|"
+    r"holis?|buen(os)? d[ií]as?|qu[eé] tal|bon d[ií]a|bona tarda|saludos|muy buenas)"
+    r"[!?.,\s]*$",
+    re.IGNORECASE,
+)
 
 
 class RAGSystem:
@@ -47,8 +56,19 @@ class RAGSystem:
         chunks = load_policy_chunks(
             self.config.POLICIES_PATH, self.config.POLICY_CHUNK_SIZE
         )
-        self.vector_store.add_products(products)
-        self.vector_store.add_policy_chunks(chunks)
+
+        ef = self.vector_store.embedding_function       # el objeto de embeddings que usa Chroma
+        tiene_espera = hasattr(ef, "espera_429")        # comprobacion de espera
+        if tiene_espera:
+            espera_antes = ef.espera_429               # Guardar el valor actual (4 s) para devolverlo después
+            ef.espera_429 = 65                         # solo para indexar ponemos 65 s
+        try:
+            self.vector_store.add_products(products)       # lo que estaba aqui antes
+            self.vector_store.add_policy_chunks(chunks)
+        finally:
+            if tiene_espera:
+                ef.espera_429 = espera_antes
+
         self._register_tools()
         return {"products": len(products), "policy_chunks": len(chunks)}
 
@@ -56,6 +76,14 @@ class RAGSystem:
         self, query: str, session_id: Optional[str] = None
     ) -> Tuple[str, List[str]]:
         """Answer a customer question. Returns (answer, sources)."""
+        # ahorramos tokens en greeting:
+        if GREETING.match(query):
+            answer = (
+                "¡Hola! Soy el asistente de Furniro. "
+                "Pregúntame por productos, precios, envíos o devoluciones."
+            )
+            return answer, []
+
         self.tool_manager.reset_sources()
         history = (
             self.session_manager.get_conversation_history(session_id)
