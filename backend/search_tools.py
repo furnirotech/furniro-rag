@@ -252,10 +252,16 @@ class ProductSearchTool(Tool):
         self._remember_sources(sources)
         if results.has_more:
             lines.append(
-                f"\n(Se muestran {len(results.documents)} productos, pero hay más que "
-                "cumplen la búsqueda. Dile al cliente que es solo una muestra, "
+                f"\n(Se muestran {len(results.documents)} productos y hay más que "
+                "cumplen la búsqueda, pero NO se sabe cuántos en total: no des "
+                "cifras de total. Dile al cliente que es solo una muestra, "
                 "indica qué filtros has aplicado y propón afinar (precio, medidas, "
                 "material, color) o pedir ver más.)"
+            )
+        else:
+            lines.append(
+                f"\n(Son {len(results.documents)} productos en total con estos "
+                "filtros: no hay más.)"
             )
         return "\n".join(lines)
 
