@@ -8,6 +8,8 @@ from catalog import (
     load_policy_chunks,
     load_products_from_seed,
 )
+
+from fullstack_client import FullStackClient
 from search_tools import PolicySearchTool, ProductSearchTool, ToolManager
 from session_manager import SessionManager
 from vector_store import VectorStore
@@ -36,13 +38,20 @@ class RAGSystem:
             client=llm_client,
         )
         self.session_manager = SessionManager(config.MAX_HISTORY)
+        self.live_client = (
+            FullStackClient(config.FULLSTACK_API_URL)
+            if config.FULLSTACK_API_URL
+            else None
+        )
         self.tool_manager = ToolManager()
         self._register_tools()
 
     def _register_tools(self):
         # Re-created after indexing so the category list is up to date
         self.tool_manager = ToolManager()
-        self.tool_manager.register_tool(ProductSearchTool(self.vector_store))
+        self.tool_manager.register_tool(
+            ProductSearchTool(self.vector_store, self.live_client)
+        )
         self.tool_manager.register_tool(PolicySearchTool(self.vector_store))
 
     def build_index(self, clear_existing: bool = False) -> Dict[str, int]:

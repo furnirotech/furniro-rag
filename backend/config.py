@@ -55,10 +55,13 @@ class Config:
     POLICIES_PATH: str = os.getenv(
         "POLICIES_PATH", str(PROJECT_ROOT / "data" / "politicas")
     )
+
     ENRICHMENT_PATH: str = os.getenv(
         "ENRICHMENT_PATH",
         str(PROJECT_ROOT / "data" / "procesado" / "data_final.csv"),
     )
+    FULLSTACK_API_URL: str = os.getenv("FULLSTACK_API_URL", "")
+    
     CHROMA_PATH: str = os.getenv(
         "CHROMA_PATH", str(PROJECT_ROOT / "backend" / "chroma_db")
     )
