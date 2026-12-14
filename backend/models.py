@@ -1,7 +1,12 @@
-from typing import Optional
+from typing import List, Optional
 
 from pydantic import BaseModel
 
+def _num(value: float) -> str:
+    """45.0 -> '45', 4.5 -> '4,5' (como se escribe en español)."""
+    return f"{value:g}".replace(".", ",")
+
+STOCK_NOTES = ["Agotado.", "Agotada.", "Ya no se vende."]
 
 class Product(BaseModel):
     """A product of the Furniro catalog (same fields as FullStack's `products` table)."""
@@ -15,6 +20,15 @@ class Product(BaseModel):
     tax_rate: float  # 21 = 21 %
     stock: int
     status: str  # ACTIVE | INACTIVE
+    # --- Datos enriquecidos (vienen de data/enriquecimiento.csv) ---
+    largo_cm: Optional[float] = None
+    ancho_cm: Optional[float] = None
+    alto_cm: Optional[float] = None
+    materiales: List[str] = []  # el primero es el principal
+    colores: List[str] = []  # el primero es el predominante
+    peso_kg: Optional[float] = None
+    montaje: Optional[bool] = None  # True si hay que montarlo
+    plazas: Optional[int] = None  # nº de plazas (sofás, mesas)
 
     @property
     def price_with_vat(self) -> float:
@@ -26,15 +40,33 @@ class Product(BaseModel):
         return self.status == "ACTIVE"
 
     def to_document(self) -> str:
-        """Text that gets embedded.
+        """Texto que se convierte en embedding.
 
-        Only stable, descriptive information goes here. Price and stock change
-        often, so they live in the metadata (and should come from FullStack's
-        API in real time).
-        TODO (students): this is the place to add the enriched attributes
-        (dimensions, materials, colours, style, care...).
+        Solo información descriptiva y estable. Precio y stock cambian y
+        viajan en los metadatos. Los datos enriquecidos se añaden solo si existen.
         """
-        return f"{self.name}. Categoría: {self.category}. {self.description}"
+        description = self.description
+        for note in STOCK_NOTES:
+            description = description.replace(note, "")
+        parts = [f"{self.name}. Categoría: {self.category}. {description.strip()}"]
+        if self.materiales:
+            parts.append(f"Materiales: {', '.join(self.materiales)}.")
+        if self.colores:
+            parts.append(f"Colores: {', '.join(self.colores)}.")
+        medidas = [
+            f"{_num(valor)} cm de {nombre}"
+            for valor, nombre in (
+                (self.largo_cm, "ancho"),
+                (self.ancho_cm, "fondo"),
+                (self.alto_cm, "alto"),
+            )
+            if valor is not None
+        ]
+        if medidas:
+            parts.append(f"Medidas: {', '.join(medidas)}.")
+        if self.peso_kg is not None:
+            parts.append(f"Peso: {_num(self.peso_kg)} kg.")
+        return " ".join(parts)
 
 
 class PolicyChunk(BaseModel):

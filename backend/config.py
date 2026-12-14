@@ -43,6 +43,11 @@ class Config:
 
     # --- Retrieval and conversation ---
     MAX_RESULTS: int = int(os.getenv("MAX_RESULTS", "5"))
+    MAX_PRODUCT_RESULTS: int = int(os.getenv("MAX_PRODUCT_RESULTS", "5"))
+    # Cosine distance above which a product is discarded as "not related" (0 = off).
+    # 0.35 was measured with gemini-embedding-001: good matches reach 0.30 and
+    # unrelated questions start at 0.38. If the embedding model changes, measure again.
+    MAX_DISTANCE: float = float(os.getenv("MAX_DISTANCE", "0.35"))
     MAX_HISTORY: int = int(os.getenv("MAX_HISTORY", "2"))  # question/answer pairs
 
     # --- Policies (markdown) chunking ---
@@ -53,6 +58,11 @@ class Config:
     POLICIES_PATH: str = os.getenv(
         "POLICIES_PATH", str(PROJECT_ROOT / "data" / "politicas")
     )
+    ENRICHMENT_PATH: str = os.getenv(
+        "ENRICHMENT_PATH",
+        str(PROJECT_ROOT / "data" / "procesado" / "data_final.csv"),
+    )
+    FULLSTACK_API_URL: str = os.getenv("FULLSTACK_API_URL", "")
     CHROMA_PATH: str = os.getenv(
         "CHROMA_PATH", str(PROJECT_ROOT / "backend" / "chroma_db")
     )
@@ -64,6 +74,9 @@ class Config:
             o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if o.strip()
         ]
     )
+
+    RATE_LIMIT_MAX: int = int(os.getenv("RATE_LIMIT_MAX", "10"))
+    RATE_LIMIT_WINDOW: int = int(os.getenv("RATE_LIMIT_WINDOW", 60))
 
 
 config = Config()
