@@ -14,6 +14,8 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 from typing import Any, Dict, List, Optional, Set
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -86,10 +88,45 @@ class LLMJudge:
         client: Any = None,
     ):
         # The client can be injected (tests or a fake model)
-        self.client = client or OpenAI(
-            api_key=api_key or "missing-key", base_url=base_url
-        )
+        self.replicate = client is None and urlsplit(base_url or "").hostname == "api.replicate.com"
+        self.api_key = api_key
+        self.client = client
+        if not self.replicate and self.client is None:
+            self.client = OpenAI(api_key=api_key or "missing-key", base_url=base_url)
         self.model = model
+
+    def _replicate_text(self, user_content: str) -> str:
+        if not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+", self.model):
+            raise ValueError("JUDGE_MODEL debe tener el formato propietario/modelo.")
+        url = f"https://api.replicate.com/v1/models/{self.model}/predictions"
+        payload = json.dumps({"input": {
+            "prompt": f"{JUDGE_SYSTEM_PROMPT}\n\n{user_content}",
+            "max_tokens": JUDGE_MAX_TOKENS,
+            "temperature": 0,
+        }}).encode("utf-8")
+        headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
+        request = Request(url, data=payload, headers={**headers, "Prefer": "wait=30"})
+        deadline = time.monotonic() + 120
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("Replicate no terminó la predicción a tiempo.")
+            with urlopen(request, timeout=min(remaining, 40)) as response:
+                prediction = json.load(response)
+            status = prediction["status"]
+            if status == "succeeded":
+                output = prediction["output"]
+                return output if isinstance(output, str) else "".join(output)
+            if status not in {"starting", "processing"}:
+                raise RuntimeError(f"Predicción de Replicate: {status}")
+            prediction_id = prediction["id"]
+            if not re.fullmatch(r"[a-zA-Z0-9_-]+", prediction_id):
+                raise ValueError("ID de predicción inválido.")
+            time.sleep(2)
+            request = Request(
+                f"https://api.replicate.com/v1/predictions/{prediction_id}",
+                headers=headers,
+            )
 
     def grade(self, question: dict, answer: str, sources: List[str]) -> Dict[str, Any]:
         """Return the judgment dict for one answer, or an error placeholder."""
@@ -100,18 +137,23 @@ class LLMJudge:
             f"FUENTES RECUPERADAS:\n{chr(10).join(sources) or '(ninguna)'}\n\n"
             f"RESPUESTA DEL ASISTENTE:\n{answer}"
         )
-        for attempt in range(JUDGE_ATTEMPTS):
+        attempts = 1 if self.replicate else JUDGE_ATTEMPTS
+        for attempt in range(attempts):
             try:
-                response = self.client.chat.completions.create(
-                    model=self.model,
-                    temperature=0,
-                    max_tokens=JUDGE_MAX_TOKENS,
-                    messages=[
-                        {"role": "system", "content": JUDGE_SYSTEM_PROMPT},
-                        {"role": "user", "content": user_content},
-                    ],
-                )
-                judgment = parse_judgment(response.choices[0].message.content or "")
+                if self.replicate:
+                    text = self._replicate_text(user_content)
+                else:
+                    response = self.client.chat.completions.create(
+                        model=self.model,
+                        temperature=0,
+                        max_tokens=JUDGE_MAX_TOKENS,
+                        messages=[
+                            {"role": "system", "content": JUDGE_SYSTEM_PROMPT},
+                            {"role": "user", "content": user_content},
+                        ],
+                    )
+                    text = response.choices[0].message.content or ""
+                judgment = parse_judgment(text)
                 if judgment:
                     judgment["veredicto"] = verdict(judgment["puntuacion"])
                     return judgment
@@ -119,7 +161,8 @@ class LLMJudge:
                 logger.warning(
                     "judge attempt %d failed for %s: %s", attempt + 1, question["id"], e
                 )
-            time.sleep(2)
+            if attempt + 1 < attempts:
+                time.sleep(2)
         return {
             **{key: None for key in CHECK_KEYS},
             "puntuacion": 0,
