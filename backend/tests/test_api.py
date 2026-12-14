@@ -25,6 +25,8 @@ def test_catalog_stats(client):
 
 def test_query_end_to_end_with_fake_llm(client):
     test_client, app_module = client
+    # Los embeddings falsos no sirven para medir distancias: se apaga el umbral
+    app_module.rag_system.vector_store.max_distance = 0
     app_module.rag_system.ai_generator.client = FakeLLM(
         [
             completion(
