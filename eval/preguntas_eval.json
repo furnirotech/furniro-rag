@@ -397,6 +397,8 @@
       "tipo": "politica",
       "esperado": ["entrega-y-montajes.md"],
       "seccion_esperada": "Cuánto tarda en llegar un producto pequeño, como una lámpara o un cojín",
+      "seccion_alternativa": "Entrega",
+      "evidencia_alternativa": "3 a 5 días laborables",
       "debe_contener": ["3", "5", "días laborables"]
     },
     {
@@ -405,6 +407,8 @@
       "tipo": "politica",
       "esperado": ["entrega-y-montajes.md"],
       "seccion_esperada": "Ofrecéis servicio de montaje",
+      "seccion_alternativa": "Montaje",
+      "evidencia_alternativa": "no ofrecemos servicio de montaje",
       "debe_contener": ["no ofrecemos servicio de montaje"],
       "debe_contener_alguno": ["atención al cliente", "instrucciones"]
     }

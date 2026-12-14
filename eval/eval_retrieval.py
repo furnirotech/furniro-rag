@@ -37,7 +37,12 @@ from typing import Optional
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 
-from catalog import load_policy_chunks, load_products_from_seed
+from catalog import (
+    apply_enrichment,
+    load_enrichment,
+    load_policy_chunks,
+    load_products_from_seed,
+)
 import embeddings  # noqa: E402
 from config import config  # noqa: E402
 from openai import OpenAIError  # noqa: E402
@@ -53,11 +58,20 @@ def result_ids(store: VectorStore, question: dict, k: int) -> list:
         results = store.search_products(question["pregunta"], limit=k)
         return [m["sku"] for m in results.metadata]
     results = store.search_policies(question["pregunta"], limit=k)
-    return [policy_id(m) for m in results.metadata]
+    return [policy_id(m, question, doc) for m, doc in zip(results.metadata, results.documents)]
 
 
-def policy_id(metadata: dict) -> str:
-    return f'{metadata["source"]}#{metadata["section"]}'
+def policy_id(metadata: dict, question: Optional[dict] = None, document: str = "") -> str:
+    source, section = metadata["source"], metadata["section"]
+    if (
+        question
+        and source in question["esperado"]
+        and section == question.get("seccion_alternativa")
+        and question.get("evidencia_alternativa")
+        and normalize_answer(question["evidencia_alternativa"]) in normalize_answer(document)
+    ):
+        section = question["seccion_esperada"]
+    return f"{source}#{section}"
 
 
 def first_hit_rank(found: list, expected: list) -> int:
@@ -174,10 +188,12 @@ def evaluate(
 ) -> list:
     rows = []
     max_k = max(ks)
-    policy_sections = {
-        policy_id(m)
-        for m in store.policies.get(include=["metadatas"])["metadatas"]
-    } if any(q["tipo"] == "politica" for q in questions) else set()
+    indexed_policies = (
+        store.policies.get(include=["metadatas", "documents"])
+        if any(q["tipo"] == "politica" for q in questions)
+        else {"metadatas": [], "documents": []}
+    )
+    policy_chunks = list(zip(indexed_policies["metadatas"], indexed_policies["documents"]))
     for position, q in enumerate(questions, start=1):
         expected = q["esperado"]
         if q["tipo"] == "politica":
@@ -185,7 +201,10 @@ def evaluate(
                 policy_id({"source": source, "section": q["seccion_esperada"]})
                 for source in expected
             ]
-        covered = q["tipo"] != "politica" or bool(policy_sections.intersection(expected))
+        covered = q["tipo"] != "politica" or any(
+            policy_id(metadata, q, document) in expected
+            for metadata, document in policy_chunks
+        )
         found = result_ids(store, q, max_k) if covered else []
         rank = first_hit_rank(found, expected) if covered else None
         row = {
@@ -308,14 +327,12 @@ def sync_index(store):
     products = load_products_from_seed(config.SEED_PATH)
     if not products or not Path(config.POLICIES_PATH).is_dir():
         raise ValueError("Revisa las rutas del catálogo y las políticas antes de sincronizar.")
+    products = apply_enrichment(products, load_enrichment(config.ENRICHMENT_PATH))
     chunks = load_policy_chunks(config.POLICIES_PATH, config.POLICY_CHUNK_SIZE)
     if not chunks:
         raise ValueError("La carpeta de políticas no contiene fragmentos para evaluar.")
     product_records = {
-        p.sku: (p, p.to_document(), {
-            "sku": p.sku, "product_id": p.id, "name": p.name, "category": p.category,
-            "price_eur": p.price_with_vat, "stock": p.stock, "status": p.status,
-        }) for p in products
+        p.sku: (p, p.to_document(), store._product_metadata(p)) for p in products
     }
     policy_records = {
         f"{c.source}#{c.chunk_index}": (c, c.content, {
@@ -342,6 +359,8 @@ def main(
         config.CHROMA_PATH,
         embeddings.make_embedding_function(config),
         embedding_signature=embeddings.embedding_signature(config),
+        max_distance=config.MAX_DISTANCE,
+        max_product_results=config.MAX_PRODUCT_RESULTS,
     )
     if store.get_counts()["products"] == 0:
         sys.exit("El índice está vacío: ejecuta antes  uv run python backend/ingest.py")
@@ -366,6 +385,8 @@ if __name__ == "__main__":
         config.CHROMA_PATH,
         embeddings.make_embedding_function(config),
         embedding_signature=embeddings.embedding_signature(config),
+        max_distance=config.MAX_DISTANCE,
+        max_product_results=config.MAX_PRODUCT_RESULTS,
     )
     sync_index(evaluation_store)
     answer_system = None

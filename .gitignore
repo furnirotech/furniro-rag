@@ -32,3 +32,10 @@ eval/resultados/
 # OS
 .DS_Store
 Thumbs.db
+/data/imagenes/revision
+*.npz
+data/imagenes/kmeans/
+
+#Extras
+data/imagenes/
+data/procesado/*.html

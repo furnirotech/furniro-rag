@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 
 from conftest import FakeEmbedding
-from embeddings import OpenAICompatibleEmbeddingFunction
+from embeddings import OpenAICompatibleEmbeddingFunction, BATCH_SIZE
 from vector_store import VectorStore
 
 
@@ -25,10 +25,11 @@ def test_api_embeddings_keep_order_and_batch():
     ef = OpenAICompatibleEmbeddingFunction("gemini-embedding-001", "k", "http://x/v1/")
     api = FakeEmbeddingsAPI()
     ef.client = api  # type: ignore[assignment]
+    ef._esperar_turno = lambda n: None  # type: ignore[method-assign]
     texts = ["a" * n for n in range(1, 251)]
     vectors = ef(texts)
     assert [v[0] for v in vectors] == [float(n) for n in range(1, 251)]
-    assert api.calls == [100, 100, 50]
+    assert api.calls == [BATCH_SIZE, BATCH_SIZE, len(texts) - 2 * BATCH_SIZE]  # antes era ==[100, 100, 50]
 
 
 def test_api_embeddings_without_index_keep_response_order():
