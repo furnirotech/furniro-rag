@@ -48,7 +48,7 @@ class Config:
     # 0.35 was measured with gemini-embedding-001: good matches reach 0.30 and
     # unrelated questions start at 0.38. If the embedding model changes, measure again.
     MAX_DISTANCE: float = float(os.getenv("MAX_DISTANCE", "0.35"))
-    MAX_HISTORY: int = int(os.getenv("MAX_HISTORY", "2"))  # question/answer pairs
+    MAX_HISTORY: int = int(os.getenv("MAX_HISTORY", "6"))  # question/answer pairs
 
     # --- Policies (markdown) chunking ---
     POLICY_CHUNK_SIZE: int = int(os.getenv("POLICY_CHUNK_SIZE", "800"))
