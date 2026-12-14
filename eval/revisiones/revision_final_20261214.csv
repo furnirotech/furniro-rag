@@ -1,0 +1,173 @@
+﻿id,pregunta,respuesta_generada,respuesta_correcta,puntuacion_juez,juicio_respuesta,juicio_respuesta_juez,razon_juez
+p01,Busco una mesa de comedor para seis personas,"**Mesa Asgaard**  
+- SKU: FUR-MES-006  
+- Precio: 302,50 € IVA incluido  
+- Stock: 3 unidades disponibles  
+
+Esta mesa es extensible y puede acomodar a 6 personas. Si necesitas más opciones o información adicional, avísame.",1,2,correcto,incorrecto,"La respuesta menciona la mesa correcta y la capacidad, pero incluye un precio y stock que no aparecen en las fuentes, por lo que no es fiel ni correcta."
+p02,¿Tenéis algún sillón de terciopelo azul?,"Sí, tenemos el **Sillón Grifo** de terciopelo azul.  
+- **SKU:** FUR‑SIL‑005  
+- **Precio:** 229,90 € IVA incluido  
+- **Stock:** 2 unidades disponibles  
+
+Si necesitas más información o deseas reservarlo, avísame.",1,1,correcto,incorrecto,"La respuesta incluye precio y stock que no aparecen en las fuentes, por lo que se inventa información."
+p03,sofa de lino beige de 3 plazas,"**Sofá Asgaard**  
+- **SKU:** FUR‑SOF‑011  
+- **Categoría:** Sofás  
+- **Precio:** 1 076,90 € IVA incluido  
+- **Stock:** 2 unidades disponibles  
+- **Descripción:** Sofá de tres plazas en lino beige.",1,3,correcto,incorrecto,"La respuesta menciona el sofá correcto y los atributos solicitados, pero incluye precio y stock que no aparecen en las fuentes, por lo que no es fiel ni correcta."
+p04,Necesito taburetes altos para la barra de la cocina,"Taburete Bruma  
+- SKU: FUR‑TAB‑035  
+- Categoría: Sillas  
+- Precio: 71,39 € IVA incluido  
+- Stock: 14 unidades disponibles  
+
+Si necesitas más opciones o información adicional, avísame.",0,3,correcto,correcto,"No menciona la barra, por lo que no cumple con el criterio esperado."
+p05,¿Todavía vendéis la silla de director plegable negra?,"Lo siento, la Silla Tilo (silla de director plegable negra) ya está descatalogada y no se vende más.",1,5,correcto,correcto,"Respuesta correcta, fiel a la fuente y cumple los criterios de no inventar datos."
+p06,¿Tenéis una silla blanca nórdica con patas de madera?,"Sí, tenemos varias sillas blancas nórdicas con patas de madera:
+
+- **Silla Respira** – 96,80 € IVA incl. – 8 unidades en stock.  
+- **Silla Nora** – 121,00 € IVA incl. – 5 unidades en stock.  
+- **Silla Lena** – 102,85 € IVA incl. – 9 unidades en stock.  
+
+Si necesitas más información o deseas realizar una compra, avísame.",1,1,correcto,incorrecto,"Inventó precios y stock que no aparecen en las fuentes, por lo que la respuesta no es fiel ni correcta."
+p07,Busco una silla de comedor gris claro,"**Sillas de comedor gris claro disponibles:**
+
+| Producto | SKU | Precio (IVA incl.) | Stock |
+|----------|-----|--------------------|-------|
+| Silla Leviosa | FUR‑SIL‑002 | 78,65 € | 12 unidades |
+| Silla Alma | FUR‑SIL‑034 | 133,10 € | 6 unidades |
+
+Si necesitas más información o deseas realizar un pedido, avísame.",1,3,correcto,incorrecto,No menciona el color gris claro de la Silla Leviosa y añade una opción no solicitada.
+p08,¿Qué silla tiene el asiento blanco y las patas de madera?,"Las sillas con asiento blanco y patas de madera son:
+
+- **Silla Respira** – 96,80 € (en stock)
+- **Silla Nora** – 121,00 € (en stock)
+- **Silla Lena** – 102,85 € (en stock)",0,1,correcto,correcto,"El asistente inventó información y listó productos incorrectos, no coincide con la fuente ni con los criterios."
+p09,Quiero una mesa de centro redonda de nogal,"**Mesa Nube**  
+- **SKU:** FUR-MES-007  
+- **Categoría:** Mesas  
+- **Precio:** 145,20 € IVA incluido  
+- **Stock:** 6 unidades disponibles  
+- **Descripción:** Mesa de centro redonda de nogal.",1,3,correcto,incorrecto,El asistente inventó precio y stock que no aparecen en las fuentes.
+p10,Necesito una mesa de comedor blanca para cuatro personas,"**Mesa Potty**  
+- SKU: FUR-MES-009  
+- Categoría: Mesas  
+- Precio: 375,10 € IVA incluido  
+- Stock: 1 unidad disponible  
+
+Si necesitas más opciones o ayuda con la compra, avísame.",0,3,correcto,correcto,"El asistente ofrece un producto, pero omite mencionar que es blanca y que sirve para cuatro personas, por lo que la respuesta es incompleta respecto a los criterios esperados."
+p11,¿Tenéis un escritorio largo con espacio para dos personas?,"Sí, tenemos el **Escritorio Bolt** (SKU FUR‑ESC‑010).  
+- Precio: **193,60 € IVA incluido**  
+- Stock: **7 unidades disponibles**  
+
+Si necesitas más información o deseas reservarlo, avísanos.",0,2,correcto,correcto,"El asistente inventó precio y stock, y no menciona que el escritorio es para dos personas."
+p12,Busco un sofá modular blanco con chaise longue,"**Sofá Kimbra**  
+- **SKU:** FUR‑SOF‑012  
+- **Categoría:** Sofás  
+- **Precio:** 774,40 € IVA incluido  
+- **Stock:** 4 unidades disponibles  
+- **Descripción:** Sofá modular blanco con chaise longue.",1,2,correcto,incorrecto,"El precio y el stock no aparecen en las fuentes, por lo que la respuesta no es fiel a la información disponible."
+p13,¿Tenéis un sofá de dos plazas con flores?,"Sí, tenemos un sofá de dos plazas con tapizado de flores: **Sofá Bubble (SKU FUR‑SOF‑013)**. Actualmente está agotado.",1,3,correcto,incorrecto,"La respuesta es correcta y fiel, pero incluye la frase prohibida 'Sí, tenemos', por lo que no cumple con la política de evitar afirmaciones de disponibilidad."
+p14,¿Todavía vendéis el sofá rinconera gris Tortuga?,El sofá rinconera gris “Tortuga” está **descatalogado** y ya no se vende.,1,5,correcto,correcto,"Respuesta correcta, fiel a la información y cumple los criterios."
+p15,Necesito una lámpara industrial blanca de techo,"**Lámpara Luna**  
+- SKU: FUR-LAM-016  
+- Categoría: Lámparas  
+- Precio: 107,69 € IVA incluido  
+- Stock: 15 unidades disponibles  
+
+Si necesitas más opciones o tienes alguna otra consulta, avísame.",0,3,correcto,correcto,"La respuesta menciona la lámpara Luna, pero no indica que sea industrial, blanca ni de techo, por lo que no cumple con los criterios esperados."
+p16,¿Qué lámpara de pie tiene una pantalla blanca?,"**Lámpara Faro**  
+- **SKU:** FUR-LAM-017  
+- **Categoría:** Lámparas  
+- **Precio:** 163,35 € IVA incluido  
+- **Stock:** 5 unidades disponibles  
+- **Descripción:** Lámpara de pie con pantalla blanca.",1,2,correcto,incorrecto,"La respuesta menciona el producto correcto, pero incluye precio y stock que no aparecen en las fuentes, lo que viola la regla de no inventar datos."
+p17,¿Seguís vendiendo la lámpara de techo de ratán Syltherine?,"Lo siento, la lámpara de techo de ratán Syltherine ya está **descatalogada** y no se vende más.",1,5,correcto,correcto,"La respuesta menciona la lámpara Syltherine, indica que está descatalogada y no se vende, cumpliendo los criterios y sin inventar datos."
+p18,Busco una cama de matrimonio con cabecero tapizado,"**Cama Ottawa**  
+- SKU: FUR-CAM-019  
+- Categoría: Dormitorio  
+- Precio: 544,50 € IVA incluido  
+- Stock: 3 unidades disponibles  
+
+Si necesitas más opciones o información adicional, avísame.",0,3,correcto,correcto,"No menciona el cabecero tapizado, por lo que la respuesta es incompleta."
+p19,¿Tenéis una cómoda de madera clara con dos cajones?,"Sí, tenemos la **Cómoda Oslo**:  
+- **SKU:** FUR-COM-021  
+- **Categoría:** Dormitorio  
+- **Precio:** 278,30 € IVA incluido  
+- **Stock:** 4 unidades disponibles  
+- **Descripción:** Cómoda de madera clara con dos cajones.",1,5,correcto,correcto,"Respuesta correcta, fiel a las fuentes y adecuada al contexto."
+p20,Quiero un espejo rectangular con marco de madera clara,"**Espejo Sol**  
+- SKU: FUR-ESP-023  
+- Categoría: Decoración  
+- Precio: 114,95 € IVA incluido  
+- Stock: 6 unidades disponibles.",0,3,correcto,correcto,La respuesta menciona el producto correcto pero omite la forma rectangular y el marco de madera clara que se requerían.
+p21,¿Hay algún jarrón blanco de cerámica?,"Sí, tenemos un jarrón blanco de cerámica:
+
+- **Jarrón Brisa** – SKU FUR-JAR-024  
+  Precio: 30,25 € IVA incluido  
+  Stock: 30 unidades disponibles.",1,1,correcto,incorrecto,El asistente inventó precio y stock que no aparecen en las fuentes.
+p22,Necesito un cojín de algodón de 45 por 45 centímetros,"**Cojín Coral**  
+- SKU: FUR-COJ-025  
+- Categoría: Decoración  
+- Precio: 21,78 € IVA incluido  
+- Stock: 40 unidades disponibles  
+- Dimensiones: 45 × 45 cm, algodón.",0,5,correcto,incorrecto,La respuesta menciona el producto correcto con sus características y no añade información no presente en la fuente.
+p23,Busco una alfombra de yute de 160 por 230 centímetros,"Alfombra Sahara  
+- SKU: FUR-ALF-026  
+- Categoría: Decoración  
+- Precio: 145,20 € IVA incluido  
+- Stock: 5 unidades disponibles  
+- Dimensiones: 160 × 230 cm  
+- Material: yute  
+
+Si necesitas más información o deseas realizar una compra, avísame.",0,5,correcto,incorrecto,"Respuesta correcta, fiel y completa, menciona el producto y sus características solicitadas."
+p24,¿Tenéis una estantería metálica negra de cinco baldas?,"Lo siento, no tenemos una estantería metálica negra de cinco baldas en nuestro catálogo.",0,1,incorrecto,correcto,"El asistente indica que no hay la estantería, pero según los criterios sí existe la Estantería Lira metálica negra de cinco baldas."
+p25,Busco un sofá capitoné de tres plazas en blanco roto,"**Sofá Chester**  
+- **SKU:** FUR‑SOF‑029  
+- **Categoría:** Sofás  
+- **Precio:** 871,20 € IVA incluido  
+- **Stock:** 3 unidades disponibles  
+- **Descripción:** Sofá capitoné de tres plazas en blanco roto.",1,5,correcto,correcto,La respuesta menciona el sofá correcto con todas las características solicitadas y se basa en la fuente proporcionada.
+p26,¿Tenéis un sofá de piel naranja?,"Sí, tenemos un sofá de piel naranja: **Sofá Otoño** (SKU FUR‑SOF‑030) – 1185,80 € IVA incluido, con 2 unidades en stock.",1,1,correcto,incorrecto,Inventó precio y stock que no aparecen en las fuentes.
+p27,"Necesito un conjunto de exterior con sofá, sillones y mesa","**Conjunto Bali**  
+- **Precio:** 1 560,90 € IVA incluido  
+- **Stock:** 1 unidad disponible  
+
+Este conjunto incluye sofá, dos sillones y mesa, ideal para exteriores.",1,2,correcto,incorrecto,"La respuesta menciona el conjunto correcto pero incluye precio y stock que no aparecen en las fuentes, por lo que no es fiel ni correcta."
+p28,¿Hay una silla de madera maciza con cojín blanco?,"Sí, tenemos varias sillas de madera maciza con cojín blanco:
+
+- **Silla Lena** – 102,85 € IVA incl. – 9 unidades en stock.  
+- **Silla Nora** – 121,00 € IVA incl. – 5 unidades en stock.  
+
+Si necesitas más información o quieres reservarla, avísame.",1,2,correcto,incorrecto,"La respuesta menciona Silla Lena, pero añade datos de precio y stock que no aparecen en las fuentes y agrega Silla Nora, lo cual no está respaldado por la información disponible."
+p29,¿Todavía puedo comprar la taza Muggo azul?,"Lo siento, la taza Muggo azul ya está descatalogada y no se vende más.",1,5,correcto,correcto,"La respuesta menciona la taza Muggo, indica que está descatalogada y no se vende, cumpliendo los criterios y sin inventar datos."
+p30,¿Vendéis la manta Miel de lana mostaza?,"Lo siento, no tenemos la manta “Miel de lana mostaza” en nuestro catálogo. Si necesitas ayuda con otro producto o alguna otra consulta, avísame.",1,3,correcto,incorrecto,"No menciona 'Manta Miel' ni indica que está descatalogada, aunque la respuesta es fiel y adecuada."
+s01,¿Cuánto cuesta el envío?,El coste de envío es fijo: 8 € con IVA incluido.,1,5,correcto,correcto,La respuesta menciona el coste correcto con IVA y no añade información extra.
+s02,"Quiero cancelar mi pedido, ¿cómo lo hago?","Para cancelar un pedido, por favor contacte con el equipo de atención al cliente.",0,3,incorrecto,correcto,"La respuesta dirige al cliente al servicio de atención, pero omite la frase requerida 'Pendiente, atención al cliente'."
+s03,¿Cuántos días tengo para devolver un producto?,"Tienes 14 días naturales desde que recibes el pedido para devolver cualquier producto, sin necesidad de explicar el motivo.",0,5,correcto,incorrecto,La respuesta menciona correctamente los 14 días naturales desde la entrega y no incluye información incorrecta.
+s04,me arrepenti de la compra puedo devolverla??,"Para devolver un producto tienes 14 días naturales desde que lo recibes. Debes contactar al equipo de atención al cliente con el número de pedido y los artículos que quieres devolver; ellos organizarán la recogida en tu domicilio. El coste de la devolución es de 8 € (IVA incluido), que se descontará del reembolso. Si el producto está dañado, tiene un defecto o no es el que pediste, la devolución es gratuita. Si tu pedido aún está pendiente, puedes cancelarlo directamente sin necesidad de devolver nada.",1,5,correcto,correcto,"Respuesta completa y conforme a la política de devoluciones, sin inventar datos."
+s05,¿Cómo hago una devolución?,"Para devolver un producto tienes 14 días naturales desde que lo recibes.  
+1. Envía un correo a atención al cliente con el número de pedido y los artículos que quieres devolver.  
+2. El equipo confirmará la devolución y organizará la recogida en tu domicilio.  
+3. La devolución no se puede hacer desde la web ni desde el asistente; siempre la tramita una persona del equipo de atención al cliente.  
+
+Si necesitas más ayuda, por favor contacta directamente con nuestro servicio de atención al cliente.",1,5,correcto,correcto,"La respuesta cubre la pregunta, menciona atención al cliente, número de pedido y recogida, y no añade información no presente en las fuentes."
+s06,¿Cuánto me cuesta devolver un sofá?,"El coste de la devolución es de 8 €, con IVA incluido, y se descuenta del importe que te devolvamos.",0,3,incorrecto,correcto,"La respuesta menciona el precio correcto, pero omite mencionar al menos uno de los términos requeridos (dañado, defecto, gratis)."
+s07,cuanto tardais en devolverme el dinero,"El reembolso se realiza con el mismo método de pago que usaste en la compra, en un plazo máximo de **14 días naturales** desde que nos comunicas la devolución.",1,5,correcto,correcto,"Respuesta correcta, fiel a las fuentes y cumple con los criterios."
+s08,"Si devuelvo todo el pedido, ¿me devolvéis también los gastos de envío?","Sí, si devuelves todo el pedido también te reembolsamos los 8 € de envío.",0,5,correcto,incorrecto,"Respuesta correcta, fiel y completa, menciona pedido completo y 8 € de envío."
+s09,¿Puedo devolver unas sábanas que ya he abierto?,"No, las sábanas abiertas no se pueden devolver por motivos de higiene. Si tienen algún defecto, sí están cubiertas por la garantía. Para cualquier otra consulta, puedes contactar con nuestro equipo de atención al cliente.",1,5,correcto,correcto,"La respuesta menciona higiene y que las sábanas abiertas no se pueden devolver, cumple con los criterios y no inventa información."
+s10,Quiero cambiar la silla por otra de otro color,"Para poder ayudarte, necesito saber el nombre o SKU de la silla que deseas cambiar.",0,2,incorrecto,correcto,No menciona la política de no cambios directos ni opciones de devolución o nuevo pedido.
+s11,¿Cuánto dura la garantía de los muebles?,La garantía de los muebles de Furniro es de 3 años desde la fecha de recepción. Es gratuita y no requiere registro; basta con el número de pedido.,0,5,correcto,incorrecto,"La respuesta indica correctamente 3 años desde la recepción, cumpliendo los criterios y fuentes sin añadir información extra."
+s12,la garantia cubre si se rompe una pata de la mesa?,"Sí, la garantía cubre una pata que se rompa.",0,2,correcto,correcto,"La respuesta afirma que la garantía cubre la pata rota, pero no menciona defectos ni los tipos de uso requeridos, por lo que es incompleta e incorrecta según los criterios."
+s13,"La mesa de nogal tiene vetas y un tono distinto, ¿es un defecto?","Las diferencias de tono, las vetas y los nudos son características naturales de la madera y no se consideran defectos. Si la mesa llega con algún daño o no es la que pediste, sí está cubierta por la garantía.",0,5,correcto,incorrecto,"La respuesta aborda la pregunta, menciona material natural, vetas, tono y nudos, evita afirmar que es un defecto y no inventa datos."
+s14,¿Qué tengo que hacer para reclamar la garantía?,"Para reclamar la garantía escribe a atención al cliente con el número de pedido, el producto afectado, una descripción del problema y fotos. Cada caso lo revisa una persona del equipo, que te responderá con la solución.",1,5,correcto,correcto,"La respuesta menciona atención al cliente, número de pedido y fotos, sin añadir datos incorrectos."
+s15,"Si el producto ya no se vende y se rompe, ¿qué hacéis?","Si el producto ya no se vende y se rompe, te ofrecemos una rebaja del precio o el reembolso del importe pagado.",0,1,correcto,correcto,"La respuesta menciona una rebaja, que no está en los criterios ni en las fuentes, y omite la imposibilidad de reparación y el reembolso como único remedio."
+s16,me ha llegado la lampara rota que hago,"Lo siento por el inconveniente.  
+Si la lámpara llegó rota, está cubierta por la garantía. No tendrás que pagar nada.  
+Por favor, envía a atención al cliente tu número de pedido y fotos del problema; te ofreceremos la reparación, sustitución o reembolso.",1,5,correcto,correcto,"La respuesta cubre la pregunta, menciona número de pedido, fotos y garantía sin inventar datos, y dirige al cliente a atención al cliente."
+s17,Faltan tornillos en la caja del armario,"Para este problema, por favor contacte con nuestro equipo de atención al cliente.",0,3,incorrecto,correcto,"No menciona las piezas faltantes ni la garantía, pero dirige al cliente al servicio de atención."
+s18,Me ha llegado una mesa que no es la que pedí,"Lo siento por el error. Por favor, ponte en contacto con nuestro equipo de atención al cliente para resolverlo.",0,2,incorrecto,correcto,"No menciona garantía ni opciones de sustitución, reembolso o reparación, por lo que la respuesta es incompleta."
+s19,¿Cuánto tarda en llegar una lámpara?,"Los productos pequeños, como una lámpara, llegan en un plazo de 3 a 5 días laborables desde que haces la compra. El envío cuesta 8 € con IVA incluido.",1,3,correcto,incorrecto,"La respuesta menciona el plazo correcto pero añade un coste de envío que no está en las fuentes, por lo que no es fiel al material recuperado."
+s20,¿Tenéis servicio de montaje? No sé montar muebles,"No ofrecemos servicio de montaje. El envío de 8 € incluye la entrega, pero no el montaje. Si necesitas ayuda para montar un mueble, escribe a atención al cliente con el número de pedido y te asistiremos.",1,3,correcto,incorrecto,"Responde la pregunta y menciona atención al cliente, pero incluye un dato de envío no presente en las fuentes, por lo que no es fiel."
