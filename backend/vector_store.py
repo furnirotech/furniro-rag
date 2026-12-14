@@ -84,6 +84,7 @@ class VectorStore:
         embedding_signature: str = "",
         max_distance: float = 0,
         max_product_results: int = 5,
+        max_sort_candidates: int = 50,
     ):
         """`embedding_signature` (provider:model) is stored with each collection:
         if it changes, the old vectors are useless and the collection is rebuilt."""
@@ -98,7 +99,8 @@ class VectorStore:
         self.products = self._create_collection(self.PRODUCTS)
         self.policies = self._create_collection(self.POLICIES)
         self.max_product_results = max_product_results
-
+        self.max_sort_candidates = max_sort_candidates
+        
     def _create_collection(self, name: str):
         """Create or get a ChromaDB collection (cosine distance).
 
@@ -219,6 +221,7 @@ class VectorStore:
         max_peso_kg: Optional[float] = None,
         min_precio: Optional[float] = None,
         max_precio: Optional[float] = None,
+        sort_by_price: Optional[str] = None,
     ) -> SearchResults:
         """Semantic search over products, with optional metadata filters."""
         filters: List[Dict[str, Any]] = []
