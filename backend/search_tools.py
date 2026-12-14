@@ -71,11 +71,7 @@ NUMERIC_FILTERS = {
 }
 
 class ProductSearchTool(Tool):
-    """Semantic search over the Furniro catalog.
-
-    TODO (students): add filters the model can fill from the question, e.g.
-    max_precio, max_largo_cm, material, colour... (see VectorStore).
-    """
+    """Semantic search over the Furniro catalog, with optional filters (see VectorStore)."""
 
     def __init__(self, vector_store: VectorStore, live_client=None):
         self.store = vector_store
@@ -211,7 +207,7 @@ class ProductSearchTool(Tool):
         except (TypeError, ValueError):
             return "Los filtros numéricos y el límite deben ser números."
         if limit is not None:
-            limit = max(limit, self.store.max_product_results) 
+            limit = max(limit, self.store.max_product_results)
 
         # 3. Comprueba que ningún mínimo sea mayor que su máximo
         for base in ("precio", "largo_cm", "alto_cm", "ancho_cm", "peso_kg"):
@@ -341,7 +337,6 @@ class PolicySearchTool(Tool):
             lines.append(f"[{label}]\n{doc}")
             if label not in sources:
                 sources.append(label)
-        # self.last_sources = sources
         self._remember_sources(sources)
         return "\n\n".join(lines)
 

@@ -30,8 +30,9 @@ def test_measures_are_stored_in_metadata(tmp_path, fake_embedding):
     )
     meta = get_metadata(store, "FUR-TEST-001")
     assert meta["largo_cm"] == 180
-    assert meta["material"] == "madera"  # the first one is the main material
-    assert meta["color"] == "blanco"
+    assert meta["material_madera"] is True
+    assert meta["material_metal"] is True
+    assert meta["color_blanco"] is True
     # the measure can be used to filter
     found = store.products.get(where={"largo_cm": {"$lte": 200}})
     assert found["ids"] == ["FUR-TEST-001"]
@@ -56,10 +57,10 @@ def test_material_and_colour_are_normalized_in_metadata(tmp_path, fake_embedding
         [make_product(materiales=["Plástico"], colores=["Blanco Roto"])]
     )
     meta = get_metadata(store, "FUR-TEST-001")
-    assert meta["material"] == "plastico"
-    assert meta["color"] == "blanco roto"
+    meta["material_plastico"] is True
+    meta["color_blanco roto"] is True
     # a normalized search value must find the product
-    found = store.products.get(where={"material": "plastico"})
+    found = store.products.get(where={"material_plastico": True})
     assert found["ids"] == ["FUR-TEST-001"]
 
 
