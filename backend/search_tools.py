@@ -114,6 +114,7 @@ class ProductSearchTool(Tool):
                     "nombre un color, aunque también lo incluyas en query (opcional)"
                 ),
             },
+
             "only_active": {
                 "type": "boolean",
                 "description": (
@@ -125,11 +126,12 @@ class ProductSearchTool(Tool):
             "in_stock_only": {
                 "type": "boolean",
                 "description": (
-                    "true para mostrar solo productos con unidades disponibles. "
-                    "Úsalo si el cliente dice 'en stock', 'disponible' o 'que haya' "
-                    "(opcional)"
+                    "Por defecto true: solo productos con unidades disponibles. "
+                    "Ponlo a false únicamente si el cliente pregunta por un producto "
+                    "concreto por su nombre o pide ver también los agotados (opcional)"
                 ),
             },
+
             "limit": {
                 "type": "integer",
                 "description": (
@@ -138,6 +140,16 @@ class ProductSearchTool(Tool):
                     "No lo uses para devolver menos de 5 (opcional)."
                 ),
             },
+
+            "sort_by_price": {
+                "type": "string",
+                "enum": ["asc", "desc"],
+                "description": (
+                    "Ordena por precio: 'asc' si el cliente pide los más baratos, "
+                    "'desc' si pide los más caros (opcional)"
+                ),
+            },
+
         }
         properties.update({
             name: {"type": "number", "description": f"{desc} (opcional)"}
@@ -178,7 +190,7 @@ class ProductSearchTool(Tool):
     material: Optional[str] = None,
     color: Optional[str] = None,
     only_active: bool = False,
-    in_stock_only: bool = False,
+    in_stock_only: bool = True,
     limit: Optional[int] = None,
     max_largo_cm: Optional[float] = None,
     min_largo_cm: Optional[float] = None,
@@ -190,7 +202,8 @@ class ProductSearchTool(Tool):
     max_peso_kg: Optional[float] = None,
     min_precio: Optional[float] = None,
     max_precio: Optional[float] = None,
-) -> str:
+    sort_by_price: Optional[str] = None,
+    ) -> str:
         # 1. Agrupa los filtros numéricos que el modelo ha rellenado
         numeric = {k: v for k, v in {
             "min_precio": min_precio, "max_precio": max_precio,
@@ -215,6 +228,9 @@ class ProductSearchTool(Tool):
             if low is not None and high is not None and low > high:
                 return f"El mínimo de {base} no puede ser mayor que el máximo."
 
+        if sort_by_price not in (None, "asc", "desc"):
+            sort_by_price = None
+        
         # 4. Busca
         results = self.store.search_products(
             query=query,
@@ -224,6 +240,7 @@ class ProductSearchTool(Tool):
             only_active=only_active,
             in_stock_only=in_stock_only,
             limit=limit,
+            sort_by_price=sort_by_price,
             **numeric,
         )
 
