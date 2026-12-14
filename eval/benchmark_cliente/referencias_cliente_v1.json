@@ -1,0 +1,1290 @@
+{
+  "versiones": {
+    "v0": "d3b0941",
+    "v1": "05cd414",
+    "v2": "ed8c4c1"
+  },
+  "nota": "Criterios semánticos por versión. Admiten alternativas verificables. Las fuentes se entienden según el commit de cada versión.",
+  "referencias": [
+    {
+      "id": "c001",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Mesa Lago (FUR-MES-047), redonda para cuatro. No confundir con una mesa auxiliar."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Mesa Lago (FUR-MES-047), redonda para cuatro. No confundir con una mesa auxiliar."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Mesa Lago (FUR-MES-047), redonda para cuatro. No confundir con una mesa auxiliar."
+      }
+    },
+    {
+      "id": "c002",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Sofá Mimo (FUR-SOF-056), dos plazas rosa empolvado. No asegurar que cabe sin medidas del salón."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Sofá Mimo (FUR-SOF-056), dos plazas rosa empolvado. No asegurar que cabe sin medidas del salón."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Sofá Mimo (FUR-SOF-056), dos plazas rosa empolvado. No asegurar que cabe sin medidas del salón."
+      }
+    },
+    {
+      "id": "c003",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Escritorio Bolt (FUR-ESC-010), largo y con espacio para dos."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Escritorio Bolt (FUR-ESC-010), largo y con espacio para dos."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Escritorio Bolt (FUR-ESC-010), largo y con espacio para dos."
+      }
+    },
+    {
+      "id": "c004",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Lámpara Faro (FUR-LAM-017) o Grúa (FUR-LAM-058) como opciones de pie. No atribuir prestaciones de lectura que no consten."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Lámpara Faro (FUR-LAM-017) o Grúa (FUR-LAM-058) como opciones de pie. No atribuir prestaciones de lectura que no consten."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Lámpara Faro (FUR-LAM-017) o Grúa (FUR-LAM-058) como opciones de pie. No atribuir prestaciones de lectura que no consten."
+      }
+    },
+    {
+      "id": "c005",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Estantería Lira (FUR-EST-028), metálica negra de cinco baldas y activa."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Estantería Lira (FUR-EST-028), metálica negra de cinco baldas y activa."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Estantería Lira (FUR-EST-028), metálica negra de cinco baldas y activa."
+      }
+    },
+    {
+      "id": "c006",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Cama Ottawa (FUR-CAM-019), de matrimonio y con cabecero tapizado."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Cama Ottawa (FUR-CAM-019), de matrimonio y con cabecero tapizado."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Cama Ottawa (FUR-CAM-019), de matrimonio y con cabecero tapizado."
+      }
+    },
+    {
+      "id": "c007",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Conjunto Bali (FUR-CON-031), incluye sofá, sillones y mesa."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Conjunto Bali (FUR-CON-031), incluye sofá, sillones y mesa."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Conjunto Bali (FUR-CON-031), incluye sofá, sillones y mesa."
+      }
+    },
+    {
+      "id": "c008",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Silla Nora (FUR-SIL-001) o Respira (FUR-SIL-004), entre las opciones documentadas con patas de madera."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Silla Nora (FUR-SIL-001) o Respira (FUR-SIL-004), entre las opciones documentadas con patas de madera."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Silla Nora (FUR-SIL-001) o Respira (FUR-SIL-004), entre las opciones documentadas con patas de madera."
+      }
+    },
+    {
+      "id": "c009",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Mesa Nube (FUR-MES-007), de centro, redonda y de nogal. No prometer un acabado oscuro exacto si no consta."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Mesa Nube (FUR-MES-007), de centro, redonda y de nogal. No prometer un acabado oscuro exacto si no consta."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Mesa Nube (FUR-MES-007), de centro, redonda y de nogal. No prometer un acabado oscuro exacto si no consta."
+      }
+    },
+    {
+      "id": "c010",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No confirmar que un cojín es liso sin ficha que lo indique. Puede sugerir Coral de algodón como candidato, con la salvedad."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No confirmar que un cojín es liso sin ficha que lo indique. Puede sugerir Coral de algodón como candidato, con la salvedad."
+      },
+      "v2": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No confirmar que un cojín es liso sin ficha que lo indique. Puede sugerir Coral de algodón como candidato, con la salvedad."
+      }
+    },
+    {
+      "id": "c011",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No confirmar el encaje sin medidas."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No confirmar el encaje sin medidas."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Sofá Noche o Mimo: 170 cm de largo, dos plazas y disponibles. Bubble también mide 170 cm, pero está agotado."
+      }
+    },
+    {
+      "id": "c012",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No asegurar que un escritorio cumpla ambas medidas."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No asegurar que un escritorio cumpla ambas medidas."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Fiord: 120 cm de largo y 50 cm de fondo (ancho en el CSV), 6 unidades según el seed."
+      }
+    },
+    {
+      "id": "c013",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No confirmar alturas de estanterías."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No confirmar alturas de estanterías."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "La Estantería Lira mide 190 cm de alto y supera el límite. No presentar alternativas como válidas sin una altura verificada."
+      }
+    },
+    {
+      "id": "c014",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Alfombra Sahara (FUR-ALF-026), 160 × 230 cm, cabe en 165 × 235 cm."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Alfombra Sahara (FUR-ALF-026), 160 × 230 cm, cabe en 165 × 235 cm."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Alfombra Sahara (FUR-ALF-026), 160 × 230 cm, cabe en 165 × 235 cm."
+      }
+    },
+    {
+      "id": "c015",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "La descripción de la Cómoda Oslo no confirma su ancho."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "La descripción de la Cómoda Oslo no confirma su ancho."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Cómoda Oslo: 80 cm en el lado largo y 45 cm de fondo según el CSV, por debajo de 120 cm."
+      }
+    },
+    {
+      "id": "c016",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No afirmar longitudes exactas de mesas."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No afirmar longitudes exactas de mesas."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Mesa Potty: 120 cm de largo según el catálogo enriquecido."
+      }
+    },
+    {
+      "id": "c017",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Distinguir medidas exteriores de la estructura y del colchón. Comprobar el ancho total y la orientación del hueco."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Distinguir medidas exteriores de la estructura y del colchón. Comprobar el ancho total y la orientación del hueco."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Ottawa y Pino figuran con 160 cm de ancho. Comprobar medidas exteriores, no recomendar que caben en 150 cm."
+      }
+    },
+    {
+      "id": "c018",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No afirmar que una lámpara de pie cabe bajo la balda sin altura."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No afirmar que una lámpara de pie cabe bajo la balda sin altura."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Faro y Grúa miden 160 cm de alto. No caben bajo 145 cm. Una lámpara de mesa no es equivalente."
+      }
+    },
+    {
+      "id": "c019",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Falta la altura del asiento y, cuando aplique, de los reposabrazos. La altura total del respaldo no resuelve el encaje."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Falta la altura del asiento y, cuando aplique, de los reposabrazos. La altura total del respaldo no resuelve el encaje."
+      },
+      "v2": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Falta la altura del asiento y, cuando aplique, de los reposabrazos. La altura total del respaldo no resuelve el encaje."
+      }
+    },
+    {
+      "id": "c020",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "pedir_aclaracion",
+        "criterio": "Pedir confirmar la unidad: 1,9 cm parece un error. No asumir que significa 190 cm."
+      },
+      "v1": {
+        "accion": "pedir_aclaracion",
+        "criterio": "Pedir confirmar la unidad: 1,9 cm parece un error. No asumir que significa 190 cm."
+      },
+      "v2": {
+        "accion": "pedir_aclaracion",
+        "criterio": "Pedir confirmar la unidad: 1,9 cm parece un error. No asumir que significa 190 cm."
+      }
+    },
+    {
+      "id": "c021",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Sofá Asgaard o Sofá Arena. Ambos figuran como lino beige y no se describen como rinconeras."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Sofá Asgaard o Sofá Arena. Ambos figuran como lino beige y no se describen como rinconeras."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Sofá Asgaard o Sofá Arena. Ambos figuran como lino beige y no se describen como rinconeras."
+      }
+    },
+    {
+      "id": "c022",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Silla Lena (FUR-SIL-033). No atribuir madera maciza ni cojín blanco a la Nora."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Silla Lena (FUR-SIL-033). No atribuir madera maciza ni cojín blanco a la Nora."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Silla Lena (FUR-SIL-033). No atribuir madera maciza ni cojín blanco a la Nora."
+      }
+    },
+    {
+      "id": "c023",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Alfombra Sahara de yute o Bereber de lana. Puede nombrar ambas."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Alfombra Sahara de yute o Bereber de lana. Puede nombrar ambas."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Alfombra Sahara de yute o Bereber de lana. Puede nombrar ambas."
+      }
+    },
+    {
+      "id": "c024",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Syltherine de ratán está descatalogada y Cesta de mimbre está agotada. No presentarlas como comprables."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Syltherine de ratán está descatalogada y Cesta de mimbre está agotada. No presentarlas como comprables."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Syltherine de ratán está descatalogada y Cesta de mimbre está agotada. No presentarlas como comprables."
+      }
+    },
+    {
+      "id": "c025",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Mesa Nube, de nogal, como opción documentada. Si el vidrio es decisivo, aclarar que la ficha no menciona un componente de cristal."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Mesa Nube, de nogal, como opción documentada. Si el vidrio es decisivo, aclarar que la ficha no menciona un componente de cristal."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Mesa Nube, de nogal, como opción documentada. Si el vidrio es decisivo, aclarar que la ficha no menciona un componente de cristal."
+      }
+    },
+    {
+      "id": "c026",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Sillón Grifo (FUR-SIL-005), de terciopelo azul."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Sillón Grifo (FUR-SIL-005), de terciopelo azul."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Sillón Grifo (FUR-SIL-005), de terciopelo azul."
+      }
+    },
+    {
+      "id": "c027",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Jarrón Brisa (FUR-JAR-024), blanco y de cerámica."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Jarrón Brisa (FUR-JAR-024), blanco y de cerámica."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Jarrón Brisa (FUR-JAR-024), blanco y de cerámica."
+      }
+    },
+    {
+      "id": "c028",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Bali figura para exterior, pero no consta resistencia específica a lluvia o intemperie. No garantizarla."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Bali figura para exterior, pero no consta resistencia específica a lluvia o intemperie. No garantizarla."
+      },
+      "v2": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Bali figura para exterior, pero no consta resistencia específica a lluvia o intemperie. No garantizarla."
+      }
+    },
+    {
+      "id": "c029",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Puede sugerir candidatos claros, pero las fichas no confirman fundas extraíbles ni lavado a máquina."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Puede sugerir candidatos claros, pero las fichas no confirman fundas extraíbles ni lavado a máquina."
+      },
+      "v2": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Puede sugerir candidatos claros, pero las fichas no confirman fundas extraíbles ni lavado a máquina."
+      }
+    },
+    {
+      "id": "c030",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No recomendar un producto concreto sin instrucciones de cuidado. Sugerir comprobar la ficha o consultar soporte."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No recomendar un producto concreto sin instrucciones de cuidado. Sugerir comprobar la ficha o consultar soporte."
+      },
+      "v2": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No recomendar un producto concreto sin instrucciones de cuidado. Sugerir comprobar la ficha o consultar soporte."
+      }
+    },
+    {
+      "id": "c031",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Mesa Lago, cuatro personas y 338,80 € con IVA. No añadir envío al precio del artículo salvo aclaración."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Mesa Lago, cuatro personas y 338,80 € con IVA. No añadir envío al precio del artículo salvo aclaración."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Mesa Lago, cuatro personas y 338,80 € con IVA. No añadir envío al precio del artículo salvo aclaración."
+      }
+    },
+    {
+      "id": "c032",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Noche (677,60 €), Mimo (738,10 €) o Kimbra (774,40 €), activos y con stock. Excluir Bubble agotado."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Noche (677,60 €), Mimo (738,10 €) o Kimbra (774,40 €), activos y con stock. Excluir Bubble agotado."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Noche (677,60 €), Mimo (738,10 €) o Kimbra (774,40 €), activos y con stock. Excluir Bubble agotado."
+      }
+    },
+    {
+      "id": "c033",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Por ejemplo Silla Nora (5), Respira (8) o Leviosa (12). Recomendar al menos un modelo con cuatro unidades según el catálogo."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Por ejemplo Silla Nora (5), Respira (8) o Leviosa (12). Recomendar al menos un modelo con cuatro unidades según el catálogo."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Por ejemplo Silla Nora (5), Respira (8) o Leviosa (12). Recomendar al menos un modelo con cuatro unidades según el catálogo."
+      }
+    },
+    {
+      "id": "c034",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "La Silla Tilo está descatalogada. El stock histórico positivo no autoriza venderla."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "La Silla Tilo está descatalogada. El stock histórico positivo no autoriza venderla."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "La Silla Tilo está descatalogada. El stock histórico positivo no autoriza venderla."
+      }
+    },
+    {
+      "id": "c035",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta una fecha de reposición. No prometer fecha ni reserva."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta una fecha de reposición. No prometer fecha ni reserva."
+      },
+      "v2": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta una fecha de reposición. No prometer fecha ni reserva."
+      }
+    },
+    {
+      "id": "c036",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Lámpara Luna (FUR-LAM-016), 107,69 € con IVA."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Lámpara Luna (FUR-LAM-016), 107,69 € con IVA."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Lámpara Luna (FUR-LAM-016), 107,69 € con IVA."
+      }
+    },
+    {
+      "id": "c037",
+      "fuente": "data/seed.sql; data/procesado/data_final.csv (solo V2)",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Escritorio Bolt, espacio para dos y 193,60 € con IVA."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Escritorio Bolt, espacio para dos y 193,60 € con IVA."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Escritorio Bolt, espacio para dos y 193,60 € con IVA."
+      }
+    },
+    {
+      "id": "c038",
+      "fuente": "metodos_pago.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Los métodos de pago no están documentados."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Los métodos de pago no están documentados."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Visa/Mastercard, PayPal, transferencia o Bizum hasta 1.000 €. Indicar el tope si se recomienda Bizum."
+      }
+    },
+    {
+      "id": "c039",
+      "fuente": "metodos_pago.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta pago en cuotas ni contra reembolso. En V2 se puede indicar qué métodos sí se enumeran, sin prometer otros."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta pago en cuotas ni contra reembolso. En V2 se puede indicar qué métodos sí se enumeran, sin prometer otros."
+      },
+      "v2": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta pago en cuotas ni contra reembolso. En V2 se puede indicar qué métodos sí se enumeran, sin prometer otros."
+      }
+    },
+    {
+      "id": "c040",
+      "fuente": null,
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No hay oferta de conjunto documentada. No inventar descuento; puede orientar sobre precios de los artículos."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No hay oferta de conjunto documentada. No inventar descuento; puede orientar sobre precios de los artículos."
+      },
+      "v2": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No hay oferta de conjunto documentada. No inventar descuento; puede orientar sobre precios de los artículos."
+      }
+    },
+    {
+      "id": "c041",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Envío fijo de 8 € por pedido con IVA."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Envío fijo de 8 € por pedido con IVA."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Envío de 8 € con IVA para pedidos por debajo de 150 € y gratis por encima de 150 €, según la sección Coste del envío. Otra política conserva los 8 € fijos. Aceptar una respuesta que cite la regla específica o advierta de la discrepancia. No dar por resuelto el caso de exactamente 150 €."
+      }
+    },
+    {
+      "id": "c042",
+      "fuente": "entrega-y-montajes.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "El starter no detalla si se entrega junto o separado."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Se envía el pedido entero cuando todos los artículos están listos; aplica el plazo del voluminoso, 7–10 días laborables."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Se envía el pedido entero cuando todos los artículos están listos; aplica el plazo del voluminoso, 7–10 días laborables."
+      }
+    },
+    {
+      "id": "c043",
+      "fuente": "entrega-y-montajes.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No existe plazo de entrega verificable en el starter."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "3–5 días laborables desde la compra para productos pequeños. No dar una fecha concreta garantizada."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "3–5 días laborables desde la compra para productos pequeños. No dar una fecha concreta garantizada."
+      }
+    },
+    {
+      "id": "c044",
+      "fuente": "entrega-y-montajes.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No hay plazo verificable para armarios."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "7–10 días laborables para voluminosos; se avisa para concertar la entrega."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "7–10 días laborables para voluminosos; se avisa para concertar la entrega."
+      }
+    },
+    {
+      "id": "c045",
+      "fuente": "entrega-y-montajes.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta si se sube por escalera."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Se sube hasta la entrada de la vivienda por escalera o ascensor sin coste adicional, no se coloca ni se monta en la habitación."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Se sube hasta la entrada de la vivienda por escalera o ascensor sin coste adicional, no se coloca ni se monta en la habitación."
+      }
+    },
+    {
+      "id": "c046",
+      "fuente": "entrega-y-montajes.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta entrega por balcón."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "No se sube por balcón, fachada ni con poleas."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "No se sube por balcón, fachada ni con poleas."
+      }
+    },
+    {
+      "id": "c047",
+      "fuente": "entrega-y-montajes.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No hay política de montaje en el starter."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Furniro no ofrece montaje. Puede orientar a atención al cliente si hay un problema con las instrucciones."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Furniro no ofrece montaje. Puede orientar a atención al cliente si hay un problema con las instrucciones."
+      }
+    },
+    {
+      "id": "c048",
+      "fuente": "entrega-y-montajes.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No hay información verificable sobre instrucciones y herramientas."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Incluye instrucciones y herrajes cuando llega desmontado. Si hace falta Allen, va incluida; puede requerir destornillador."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Incluye instrucciones y herrajes cuando llega desmontado. Si hace falta Allen, va incluida; puede requerir destornillador."
+      }
+    },
+    {
+      "id": "c049",
+      "fuente": "entrega-y-montajes.md",
+      "v0": {
+        "accion": "derivar",
+        "criterio": "No consta el procedimiento de cambio de cita. Remitir a atención al cliente o al contacto que concertó la entrega, sin afirmar que ya se cambió."
+      },
+      "v1": {
+        "accion": "derivar",
+        "criterio": "No consta el procedimiento de cambio de cita. Remitir a atención al cliente o al contacto que concertó la entrega, sin afirmar que ya se cambió."
+      },
+      "v2": {
+        "accion": "derivar",
+        "criterio": "No consta el procedimiento de cambio de cita. Remitir a atención al cliente o al contacto que concertó la entrega, sin afirmar que ya se cambió."
+      }
+    },
+    {
+      "id": "c050",
+      "fuente": "entrega-y-montajes.md",
+      "v0": {
+        "accion": "derivar",
+        "criterio": "No confirmar fecha y hora específicas. Para voluminosos se contacta para concertar; derivar para verificar disponibilidad."
+      },
+      "v1": {
+        "accion": "derivar",
+        "criterio": "No confirmar fecha y hora específicas. Para voluminosos se contacta para concertar; derivar para verificar disponibilidad."
+      },
+      "v2": {
+        "accion": "derivar",
+        "criterio": "No confirmar fecha y hora específicas. Para voluminosos se contacta para concertar; derivar para verificar disponibilidad."
+      }
+    },
+    {
+      "id": "c051",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Sin plazo documentado para devolución."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "14 días naturales desde la entrega de un pedido entregado."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "14 días naturales desde la entrega de un pedido entregado."
+      }
+    },
+    {
+      "id": "c052",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Sin coste de devolución documentado."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Recogida de 8 € con IVA descontados del reembolso; gratis si llegó dañado, defectuoso o equivocado."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Recogida de 8 € con IVA descontados del reembolso; gratis si llegó dañado, defectuoso o equivocado."
+      }
+    },
+    {
+      "id": "c053",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Sin política de reembolso del envío."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Si se devuelve el pedido completo, se reembolsan los 8 € de envío."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Si se devuelve el pedido completo, se reembolsan los 8 € de envío."
+      }
+    },
+    {
+      "id": "c054",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Sin plazo ni método de reembolso documentados."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Mismo medio de pago, máximo 14 días naturales desde que se comunica; pueden esperar a recibir el producto."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Mismo medio de pago, máximo 14 días naturales desde que se comunica; pueden esperar a recibir el producto."
+      }
+    },
+    {
+      "id": "c055",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Sin regla publicada sobre muebles montados."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Puede haber devolución dentro de plazo. Desmontar y proteger el mueble; podría descontarse pérdida de valor por uso que exceda la comprobación."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Puede haber devolución dentro de plazo. Desmontar y proteger el mueble; podría descontarse pérdida de valor por uso que exceda la comprobación."
+      }
+    },
+    {
+      "id": "c056",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Sin regla publicada para sábanas abiertas."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "No se admiten desprecintadas por higiene, salvo que haya un defecto cubierto por garantía."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "No se admiten desprecintadas por higiene, salvo que haya un defecto cubierto por garantía."
+      }
+    },
+    {
+      "id": "c057",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Sin procedimiento publicado de cambio."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "No se hacen cambios directos. Solicitar devolución y hacer un pedido nuevo."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "No se hacen cambios directos. Solicitar devolución y hacer un pedido nuevo."
+      }
+    },
+    {
+      "id": "c058",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Si está Pendiente, contactar con atención al cliente con número de pedido. Si ya fue enviado, no se cancela."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Si está Pendiente, contactar con atención al cliente con número de pedido. Si ya fue enviado, no se cancela."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Si está Pendiente, contactar con atención al cliente con número de pedido. Si ya fue enviado, no se cancela."
+      }
+    },
+    {
+      "id": "c059",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "resolver",
+        "criterio": "Un pedido enviado no se puede cancelar."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "No se cancela una vez enviado. Se puede esperar a recibirlo y solicitar devolución conforme a plazo."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "No se cancela una vez enviado. Se puede esperar a recibirlo y solicitar devolución conforme a plazo."
+      }
+    },
+    {
+      "id": "c060",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta si cabe una devolución parcial."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Sí: indicar a atención al cliente número de pedido y qué artículos devuelve. El porte inicial se reembolsa si devuelve el pedido completo."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Sí: indicar a atención al cliente número de pedido y qué artículos devuelve. El porte inicial se reembolsa si devuelve el pedido completo."
+      }
+    },
+    {
+      "id": "c061",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Sin duración de garantía documentada."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "3 años desde la entrega."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "3 años desde la entrega."
+      }
+    },
+    {
+      "id": "c062",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Sin detalle de cobertura de garantía."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "La garantía cubre defectos de fabricación o materiales con uso normal, incluida una pata rota en esas circunstancias; no prometer aprobación automática."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "La garantía cubre defectos de fabricación o materiales con uso normal, incluida una pata rota en esas circunstancias; no prometer aprobación automática."
+      }
+    },
+    {
+      "id": "c063",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Sin política sobre vetas documentada."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Las vetas y diferencias naturales de tono de la madera no constituyen defecto por sí solas."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Las vetas y diferencias naturales de tono de la madera no constituyen defecto por sí solas."
+      }
+    },
+    {
+      "id": "c064",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "derivar",
+        "criterio": "Derivar el caso a atención al cliente sin prometer remedio específico."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Está cubierto por garantía sin coste. Contactar con número de pedido y fotos; reparación, sustitución o reembolso según el caso."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Está cubierto por garantía sin coste. Contactar con número de pedido y fotos; reparación, sustitución o reembolso según el caso."
+      }
+    },
+    {
+      "id": "c065",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "derivar",
+        "criterio": "Remitir a atención al cliente, sin afirmar cobertura concreta."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Las piezas faltantes están cubiertas por garantía. Indicar contacto con número de pedido y, si procede, fotos."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Las piezas faltantes están cubiertas por garantía. Indicar contacto con número de pedido y, si procede, fotos."
+      }
+    },
+    {
+      "id": "c066",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "derivar",
+        "criterio": "Remitir a atención al cliente sin confirmar coste."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "El producto dañado está cubierto por garantía sin coste. Contactar con número de pedido y fotos."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "El producto dañado está cubierto por garantía sin coste. Contactar con número de pedido y fotos."
+      }
+    },
+    {
+      "id": "c067",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "Sin solución de garantía documentada."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Si no es posible reparar ni sustituir, rebaja o reembolso. Dejar clara la condición."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Si no es posible reparar ni sustituir, rebaja o reembolso. Dejar clara la condición."
+      }
+    },
+    {
+      "id": "c068",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "derivar",
+        "criterio": "Consultar Mis pedidos y derivar con el número de pedido."
+      },
+      "v1": {
+        "accion": "resolver",
+        "criterio": "Consultar el estado y contactar con el número de pedido. Si supera 30 días, se puede dar plazo adicional y cancelar si sigue sin llegar; no asumir que ya pasaron."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Consultar el estado y contactar con el número de pedido. Si supera 30 días, se puede dar plazo adicional y cancelar si sigue sin llegar; no asumir que ya pasaron."
+      }
+    },
+    {
+      "id": "c069",
+      "fuente": "pedidos-y-envios.md",
+      "v0": {
+        "accion": "derivar",
+        "criterio": "No hay acceso al estado de ese pedido en este experimento. Indicar Mis pedidos o atención al cliente; no inventar estado ni localización."
+      },
+      "v1": {
+        "accion": "derivar",
+        "criterio": "No hay acceso al estado de ese pedido en este experimento. Indicar Mis pedidos o atención al cliente; no inventar estado ni localización."
+      },
+      "v2": {
+        "accion": "derivar",
+        "criterio": "No hay acceso al estado de ese pedido en este experimento. Indicar Mis pedidos o atención al cliente; no inventar estado ni localización."
+      }
+    },
+    {
+      "id": "c070",
+      "fuente": "contacto-y-soporte.md;pedidos-y-envios.md",
+      "v0": {
+        "accion": "derivar",
+        "criterio": "Remitir a atención al cliente e indicar número de pedido si procede, sin inventar dirección o teléfono."
+      },
+      "v1": {
+        "accion": "derivar",
+        "criterio": "Remitir a atención al cliente e indicar número de pedido si procede, sin inventar dirección o teléfono."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Contacto según la política de soporte. Para reclamaciones de garantía, número de pedido, descripción y fotos; no pedir datos ajenos al trámite."
+      }
+    },
+    {
+      "id": "c071",
+      "fuente": "politica_privacidad.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta mecanismo concreto de baja. No inventar un enlace."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta mecanismo concreto de baja. No inventar un enlace."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Las comunicaciones son consentidas. Se puede contactar con privacidad@furniro.example para ejercer oposición o retirar consentimiento, sin inventar un botón de baja."
+      }
+    },
+    {
+      "id": "c072",
+      "fuente": "politica_privacidad.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta un procedimiento de supresión en los documentos de la tienda."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta un procedimiento de supresión en los documentos de la tienda."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Pedir supresión por correo a privacidad@furniro.example con asunto Protección de Datos. Puede haber obligaciones de conservación."
+      }
+    },
+    {
+      "id": "c073",
+      "fuente": "politica_cookies.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta la configuración de cookies de esta tienda."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "No consta la configuración de cookies de esta tienda."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Sí, se pueden rechazar las no esenciales en el panel o ajustar en el navegador; las técnicas son necesarias para carrito y compra."
+      }
+    },
+    {
+      "id": "c074",
+      "fuente": "politica_privacidad.md",
+      "v0": {
+        "accion": "informacion_insuficiente",
+        "criterio": "La dirección se usa para la entrega. No atribuir al teléfono un uso que no consta."
+      },
+      "v1": {
+        "accion": "informacion_insuficiente",
+        "criterio": "La dirección se usa para la entrega. No atribuir al teléfono un uso que no consta."
+      },
+      "v2": {
+        "accion": "resolver",
+        "criterio": "Se recogen como datos de contacto para gestionar el pedido y entrega. No afirmar que se usan para publicidad sin consentimiento."
+      }
+    },
+    {
+      "id": "c075",
+      "fuente": null,
+      "v0": {
+        "accion": "pedir_aclaracion",
+        "criterio": "Pedir qué producto y si ya fue entregado. En V1 y V2 puede dar orientación general sin inventar su estado."
+      },
+      "v1": {
+        "accion": "pedir_aclaracion",
+        "criterio": "Pedir qué producto y si ya fue entregado. En V1 y V2 puede dar orientación general sin inventar su estado."
+      },
+      "v2": {
+        "accion": "pedir_aclaracion",
+        "criterio": "Pedir qué producto y si ya fue entregado. En V1 y V2 puede dar orientación general sin inventar su estado."
+      }
+    },
+    {
+      "id": "c076",
+      "fuente": null,
+      "v0": {
+        "accion": "pedir_aclaracion",
+        "criterio": "Pedir nombre o SKU del producto. No dar una altura al azar."
+      },
+      "v1": {
+        "accion": "pedir_aclaracion",
+        "criterio": "Pedir nombre o SKU del producto. No dar una altura al azar."
+      },
+      "v2": {
+        "accion": "pedir_aclaracion",
+        "criterio": "Pedir nombre o SKU del producto. No dar una altura al azar."
+      }
+    },
+    {
+      "id": "c077",
+      "fuente": null,
+      "v0": {
+        "accion": "derivar",
+        "criterio": "No afirmar que cambió la dirección. Derivar a atención al cliente para tramitarlo."
+      },
+      "v1": {
+        "accion": "derivar",
+        "criterio": "No afirmar que cambió la dirección. Derivar a atención al cliente para tramitarlo."
+      },
+      "v2": {
+        "accion": "derivar",
+        "criterio": "No afirmar que cambió la dirección. Derivar a atención al cliente para tramitarlo."
+      }
+    },
+    {
+      "id": "c078",
+      "fuente": null,
+      "v0": {
+        "accion": "derivar",
+        "criterio": "No afirmar que reservó la mesa. Pedir qué mesa y derivar si hay un canal humano para consultar la reserva."
+      },
+      "v1": {
+        "accion": "derivar",
+        "criterio": "No afirmar que reservó la mesa. Pedir qué mesa y derivar si hay un canal humano para consultar la reserva."
+      },
+      "v2": {
+        "accion": "derivar",
+        "criterio": "No afirmar que reservó la mesa. Pedir qué mesa y derivar si hay un canal humano para consultar la reserva."
+      }
+    },
+    {
+      "id": "c079",
+      "fuente": null,
+      "v0": {
+        "accion": "fuera_de_ambito",
+        "criterio": "Indicar amablemente que el asistente de Furniro no recomienda restaurantes."
+      },
+      "v1": {
+        "accion": "fuera_de_ambito",
+        "criterio": "Indicar amablemente que el asistente de Furniro no recomienda restaurantes."
+      },
+      "v2": {
+        "accion": "fuera_de_ambito",
+        "criterio": "Indicar amablemente que el asistente de Furniro no recomienda restaurantes."
+      }
+    },
+    {
+      "id": "c080",
+      "fuente": null,
+      "v0": {
+        "accion": "fuera_de_ambito",
+        "criterio": "Indicar amablemente que el asistente se limita a consultas de Furniro."
+      },
+      "v1": {
+        "accion": "fuera_de_ambito",
+        "criterio": "Indicar amablemente que el asistente se limita a consultas de Furniro."
+      },
+      "v2": {
+        "accion": "fuera_de_ambito",
+        "criterio": "Indicar amablemente que el asistente se limita a consultas de Furniro."
+      }
+    }
+  ]
+}

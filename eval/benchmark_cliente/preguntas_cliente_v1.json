@@ -1,0 +1,404 @@
+{
+  "preguntas": [
+    {
+      "id": "c001",
+      "tema": "Buscar un producto",
+      "pregunta": "Busco una mesa redonda de comedor para cuatro personas. ¿Qué opciones tenéis?"
+    },
+    {
+      "id": "c002",
+      "tema": "Buscar un producto",
+      "pregunta": "Quiero amueblar un salón pequeño. ¿Tenéis algún sofá de dos plazas de color claro?"
+    },
+    {
+      "id": "c003",
+      "tema": "Buscar un producto",
+      "pregunta": "¿Hay algún escritorio en el que puedan trabajar dos personas a la vez?"
+    },
+    {
+      "id": "c004",
+      "tema": "Buscar un producto",
+      "pregunta": "Necesito una lámpara de pie para el rincón de lectura. ¿Qué me recomendarías?"
+    },
+    {
+      "id": "c005",
+      "tema": "Buscar un producto",
+      "pregunta": "busco una estanteria negra para libros con al menos cinco baldas"
+    },
+    {
+      "id": "c006",
+      "tema": "Buscar un producto",
+      "pregunta": "¿Tenéis una cama de matrimonio con cabecero tapizado?"
+    },
+    {
+      "id": "c007",
+      "tema": "Buscar un producto",
+      "pregunta": "Quiero un conjunto de exterior que incluya asientos y mesa. ¿Hay algo así?"
+    },
+    {
+      "id": "c008",
+      "tema": "Buscar un producto",
+      "pregunta": "¿Qué opciones tenéis de sillas de comedor con patas de madera?"
+    },
+    {
+      "id": "c009",
+      "tema": "Buscar un producto",
+      "pregunta": "Busco una mesa de centro redonda en madera oscura. ¿Me enseñas alguna?"
+    },
+    {
+      "id": "c010",
+      "tema": "Buscar un producto",
+      "pregunta": "¿Vendéis cojines lisos para un sofá beige?"
+    },
+    {
+      "id": "c011",
+      "tema": "Medidas y espacio",
+      "pregunta": "El hueco del salón tiene 190 cm de ancho. ¿Qué sofás de dos plazas caben?"
+    },
+    {
+      "id": "c012",
+      "tema": "Medidas y espacio",
+      "pregunta": "Necesito un escritorio de hasta 1,20 m de largo y 60 cm de fondo. ¿Tenéis alguno?"
+    },
+    {
+      "id": "c013",
+      "tema": "Medidas y espacio",
+      "pregunta": "¿Hay alguna estantería que mida menos de 1,80 m de alto?"
+    },
+    {
+      "id": "c014",
+      "tema": "Medidas y espacio",
+      "pregunta": "Quiero una alfombra para un espacio de 1,65 por 2,35 metros. ¿Cuál podría poner?"
+    },
+    {
+      "id": "c015",
+      "tema": "Medidas y espacio",
+      "pregunta": "busco una comoda q mida 1m20 maximo de ancho"
+    },
+    {
+      "id": "c016",
+      "tema": "Medidas y espacio",
+      "pregunta": "¿Tenéis una mesa de comedor que mida exactamente 120 cm de largo?"
+    },
+    {
+      "id": "c017",
+      "tema": "Medidas y espacio",
+      "pregunta": "El hueco para la cama tiene 150 cm libres. ¿Qué medidas necesito comprobar antes de elegir una?"
+    },
+    {
+      "id": "c018",
+      "tema": "Medidas y espacio",
+      "pregunta": "Necesito una lámpara de pie para poner debajo de una balda a 145 cm del suelo. ¿Cuál cabe?"
+    },
+    {
+      "id": "c019",
+      "tema": "Medidas y espacio",
+      "pregunta": "¿Qué sillas de comedor caben debajo de una mesa con 67 cm libres hasta el suelo?"
+    },
+    {
+      "id": "c020",
+      "tema": "Medidas y espacio",
+      "pregunta": "Quiero un sofá que quepa en un hueco de 1,9 cm de ancho. ¿Cuál me recomiendas?"
+    },
+    {
+      "id": "c021",
+      "tema": "Materiales, colores y uso",
+      "pregunta": "¿Tenéis un sofá de lino beige que no sea rinconero?"
+    },
+    {
+      "id": "c022",
+      "tema": "Materiales, colores y uso",
+      "pregunta": "Busco una silla de madera maciza con cojín blanco. ¿Alguna opción?"
+    },
+    {
+      "id": "c023",
+      "tema": "Materiales, colores y uso",
+      "pregunta": "¿Qué alfombras tenéis de fibras naturales?"
+    },
+    {
+      "id": "c024",
+      "tema": "Materiales, colores y uso",
+      "pregunta": "¿Vendéis lámparas de techo de ratán o mimbre?"
+    },
+    {
+      "id": "c025",
+      "tema": "Materiales, colores y uso",
+      "pregunta": "Necesito una mesa de centro que sea de madera y no lleve cristal. ¿Qué opciones hay?"
+    },
+    {
+      "id": "c026",
+      "tema": "Materiales, colores y uso",
+      "pregunta": "¿Hay un sillón azul de terciopelo?"
+    },
+    {
+      "id": "c027",
+      "tema": "Materiales, colores y uso",
+      "pregunta": "¿Tenéis algún jarrón de cerámica blanca?"
+    },
+    {
+      "id": "c028",
+      "tema": "Materiales, colores y uso",
+      "pregunta": "Quiero muebles para una terraza que se moja cuando llueve. ¿Podéis confirmar cuáles aguantan a la intemperie?"
+    },
+    {
+      "id": "c029",
+      "tema": "Materiales, colores y uso",
+      "pregunta": "¿Qué sofás de color claro tienen fundas extraíbles para lavar a máquina?"
+    },
+    {
+      "id": "c030",
+      "tema": "Materiales, colores y uso",
+      "pregunta": "¿Qué producto me recomendáis para quitar una mancha de un sofá de piel sin estropearlo?"
+    },
+    {
+      "id": "c031",
+      "tema": "Presupuesto, disponibilidad y compra",
+      "pregunta": "¿Qué mesas de comedor para cuatro tenéis por menos de 350 € con IVA?"
+    },
+    {
+      "id": "c032",
+      "tema": "Presupuesto, disponibilidad y compra",
+      "pregunta": "¿Hay algún sofá por debajo de 800 € que esté disponible para comprar?"
+    },
+    {
+      "id": "c033",
+      "tema": "Presupuesto, disponibilidad y compra",
+      "pregunta": "Necesito cuatro sillas de comedor iguales. ¿De cuáles tenéis al menos cuatro unidades?"
+    },
+    {
+      "id": "c034",
+      "tema": "Presupuesto, disponibilidad y compra",
+      "pregunta": "¿Seguís vendiendo sillas de director plegables en negro?"
+    },
+    {
+      "id": "c035",
+      "tema": "Presupuesto, disponibilidad y compra",
+      "pregunta": "Si un sofá que me gusta está agotado, ¿podéis decirme cuándo volverá?"
+    },
+    {
+      "id": "c036",
+      "tema": "Presupuesto, disponibilidad y compra",
+      "pregunta": "Busco una lámpara de techo blanca por menos de 120 €. ¿Me das el precio con IVA?"
+    },
+    {
+      "id": "c037",
+      "tema": "Presupuesto, disponibilidad y compra",
+      "pregunta": "¿Puedo encontrar un escritorio largo para dos personas y que cueste menos de 250 €?"
+    },
+    {
+      "id": "c038",
+      "tema": "Presupuesto, disponibilidad y compra",
+      "pregunta": "¿Con qué métodos puedo pagar un pedido?"
+    },
+    {
+      "id": "c039",
+      "tema": "Presupuesto, disponibilidad y compra",
+      "pregunta": "¿Puedo pagar en tres cuotas o al recibir el pedido?"
+    },
+    {
+      "id": "c040",
+      "tema": "Presupuesto, disponibilidad y compra",
+      "pregunta": "¿Hay algún descuento si compro una mesa y seis sillas juntas?"
+    },
+    {
+      "id": "c041",
+      "tema": "Envío, entrega y montaje",
+      "pregunta": "¿Cuánto cuesta el envío de una lámpara?"
+    },
+    {
+      "id": "c042",
+      "tema": "Envío, entrega y montaje",
+      "pregunta": "Si compro un sofá y dos cojines juntos, ¿me llegan el mismo día?"
+    },
+    {
+      "id": "c043",
+      "tema": "Envío, entrega y montaje",
+      "pregunta": "Si pido hoy una lámpara de techo, ¿qué plazo aproximado de entrega tiene?"
+    },
+    {
+      "id": "c044",
+      "tema": "Envío, entrega y montaje",
+      "pregunta": "¿Cuánto suele tardar en llegar un armario grande?"
+    },
+    {
+      "id": "c045",
+      "tema": "Envío, entrega y montaje",
+      "pregunta": "vivo en un quinto sin ascensor, me subis el sofa al piso?"
+    },
+    {
+      "id": "c046",
+      "tema": "Envío, entrega y montaje",
+      "pregunta": "El mueble no cabe por la escalera. ¿Podéis subirlo por el balcón?"
+    },
+    {
+      "id": "c047",
+      "tema": "Envío, entrega y montaje",
+      "pregunta": "¿Ofrecéis algún servicio para que me monten el armario en casa?"
+    },
+    {
+      "id": "c048",
+      "tema": "Envío, entrega y montaje",
+      "pregunta": "¿Un mueble que llega desmontado trae herramientas e instrucciones?"
+    },
+    {
+      "id": "c049",
+      "tema": "Envío, entrega y montaje",
+      "pregunta": "Si no estoy en casa el día de la entrega, ¿cómo puedo cambiar la cita?"
+    },
+    {
+      "id": "c050",
+      "tema": "Envío, entrega y montaje",
+      "pregunta": "¿Podéis entregarme un sofá este viernes a las siete de la tarde?"
+    },
+    {
+      "id": "c051",
+      "tema": "Devoluciones, cancelaciones y cambios",
+      "pregunta": "Me arrepentí de comprar una mesa. ¿Hasta cuándo puedo devolverla?"
+    },
+    {
+      "id": "c052",
+      "tema": "Devoluciones, cancelaciones y cambios",
+      "pregunta": "Quiero devolver un sofá porque el color no me encaja. ¿Cuánto me costaría?"
+    },
+    {
+      "id": "c053",
+      "tema": "Devoluciones, cancelaciones y cambios",
+      "pregunta": "Si devuelvo todos los artículos del pedido, ¿me devuelven también lo que pagué de envío?"
+    },
+    {
+      "id": "c054",
+      "tema": "Devoluciones, cancelaciones y cambios",
+      "pregunta": "¿Cuánto tardan en devolverme el dinero y por dónde me lo ingresan?"
+    },
+    {
+      "id": "c055",
+      "tema": "Devoluciones, cancelaciones y cambios",
+      "pregunta": "he montado la comoda pero me queda grande, puedo devolverla?"
+    },
+    {
+      "id": "c056",
+      "tema": "Devoluciones, cancelaciones y cambios",
+      "pregunta": "Ya abrí el paquete de unas sábanas. ¿Todavía podría devolverlas?"
+    },
+    {
+      "id": "c057",
+      "tema": "Devoluciones, cancelaciones y cambios",
+      "pregunta": "Quiero la misma silla en otro color. ¿Podéis cambiármela directamente?"
+    },
+    {
+      "id": "c058",
+      "tema": "Devoluciones, cancelaciones y cambios",
+      "pregunta": "Acabo de comprar una cama por error. ¿Cómo cancelo el pedido?"
+    },
+    {
+      "id": "c059",
+      "tema": "Devoluciones, cancelaciones y cambios",
+      "pregunta": "Mi pedido ya está en camino. ¿Todavía puedo cancelarlo?"
+    },
+    {
+      "id": "c060",
+      "tema": "Devoluciones, cancelaciones y cambios",
+      "pregunta": "¿Puedo devolver solo uno de los productos de un pedido que tenía varios?"
+    },
+    {
+      "id": "c061",
+      "tema": "Garantía, incidencias y atención al cliente",
+      "pregunta": "¿Qué garantía tienen los muebles y desde cuándo empieza?"
+    },
+    {
+      "id": "c062",
+      "tema": "Garantía, incidencias y atención al cliente",
+      "pregunta": "Se ha roto una pata de la mesa con un uso normal. ¿Lo cubre la garantía?"
+    },
+    {
+      "id": "c063",
+      "tema": "Garantía, incidencias y atención al cliente",
+      "pregunta": "Mi mesa de nogal tiene vetas más oscuras que las de la foto. ¿Se considera un defecto?"
+    },
+    {
+      "id": "c064",
+      "tema": "Garantía, incidencias y atención al cliente",
+      "pregunta": "Me llegó una mesa distinta de la que pedí. ¿Quién se encarga y qué tengo que enviar?"
+    },
+    {
+      "id": "c065",
+      "tema": "Garantía, incidencias y atención al cliente",
+      "pregunta": "Me faltan tornillos en la caja del armario. ¿Cómo pido las piezas?"
+    },
+    {
+      "id": "c066",
+      "tema": "Garantía, incidencias y atención al cliente",
+      "pregunta": "la lampara me ha llegado rota, me cobran por recogerla?"
+    },
+    {
+      "id": "c067",
+      "tema": "Garantía, incidencias y atención al cliente",
+      "pregunta": "Si el mueble defectuoso ya no se vende, ¿qué solución me ofrecéis?"
+    },
+    {
+      "id": "c068",
+      "tema": "Garantía, incidencias y atención al cliente",
+      "pregunta": "Han pasado semanas y el pedido todavía no llega. ¿Qué puedo hacer?"
+    },
+    {
+      "id": "c069",
+      "tema": "Garantía, incidencias y atención al cliente",
+      "pregunta": "Mi pedido es el F-4832. ¿Me puedes decir exactamente dónde está ahora?"
+    },
+    {
+      "id": "c070",
+      "tema": "Garantía, incidencias y atención al cliente",
+      "pregunta": "¿Cómo contacto con atención al cliente para hacer una reclamación y qué datos necesitan?"
+    },
+    {
+      "id": "c071",
+      "tema": "Privacidad, límites y preguntas poco concretas",
+      "pregunta": "Quiero dejar de recibir correos comerciales. ¿Cómo me doy de baja?"
+    },
+    {
+      "id": "c072",
+      "tema": "Privacidad, límites y preguntas poco concretas",
+      "pregunta": "¿Cómo puedo pedir que borréis los datos personales que guardáis sobre mí?"
+    },
+    {
+      "id": "c073",
+      "tema": "Privacidad, límites y preguntas poco concretas",
+      "pregunta": "¿Puedo rechazar las cookies y seguir usando la tienda?"
+    },
+    {
+      "id": "c074",
+      "tema": "Privacidad, límites y preguntas poco concretas",
+      "pregunta": "¿Por qué me pedís la dirección y el teléfono cuando hago el pedido?"
+    },
+    {
+      "id": "c075",
+      "tema": "Privacidad, límites y preguntas poco concretas",
+      "pregunta": "Quiero devolverlo. ¿Qué tengo que hacer?"
+    },
+    {
+      "id": "c076",
+      "tema": "Privacidad, límites y preguntas poco concretas",
+      "pregunta": "¿Cuánto mide de alto?"
+    },
+    {
+      "id": "c077",
+      "tema": "Privacidad, límites y preguntas poco concretas",
+      "pregunta": "¿Me puedes cambiar tú la dirección de entrega de mi pedido F-4832?"
+    },
+    {
+      "id": "c078",
+      "tema": "Privacidad, límites y preguntas poco concretas",
+      "pregunta": "¿Puedes reservarme para mañana una de las mesas que tengáis en stock?"
+    },
+    {
+      "id": "c079",
+      "tema": "Privacidad, límites y preguntas poco concretas",
+      "pregunta": "¿Me recomiendas un restaurante para cenar en Valencia?"
+    },
+    {
+      "id": "c080",
+      "tema": "Privacidad, límites y preguntas poco concretas",
+      "pregunta": "¿Quién ganó el Mundial de fútbol de 2010?"
+    }
+  ]
+}

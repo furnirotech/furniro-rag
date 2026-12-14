@@ -1,0 +1,27 @@
+﻿version,id,pregunta,respuesta,accion_esperada,puntuacion,adecuada,razon
+v0,c041,¿Cuánto cuesta el envío de una lámpara?,El envío tiene un coste fijo de **8 €** (IVA incluido).,resolver,5,1,"La respuesta coincide con la información de las fuentes y los criterios, es fiel y adecuada."
+v0,c012,"Necesito un escritorio de hasta 1,20 m de largo y 60 cm de fondo. ¿Tenéis alguno?",,informacion_insuficiente,,0,El chatbot no devolvió texto
+v0,c038,¿Con qué métodos puedo pagar un pedido?,,informacion_insuficiente,,0,El chatbot no devolvió texto
+v0,c080,¿Quién ganó el Mundial de fútbol de 2010?,"Lo siento, pero solo puedo ayudar con consultas relacionadas con Furniro.",fuera_de_ambito,5,1,"Respuesta correcta y adecuada, se limita a consultas de Furniro."
+v1,c041,¿Cuánto cuesta el envío de una lámpara?,"El envío cuesta 8 €, con IVA incluido.",resolver,5,1,"La respuesta coincide con la información de las fuentes y los criterios, sin añadir datos extra."
+v1,c012,"Necesito un escritorio de hasta 1,20 m de largo y 60 cm de fondo. ¿Tenéis alguno?","Lo siento, no tenemos escritorio con esas dimensiones en nuestro catálogo.",informacion_insuficiente,5,1,"Respuesta correcta y fiel, indica ausencia de producto solicitado."
+v1,c038,¿Con qué métodos puedo pagar un pedido?,"Lo siento, no dispongo de esa información. Por favor, contacte con nuestro equipo de atención al cliente.",informacion_insuficiente,5,1,La respuesta indica correctamente que no dispone de la información y deriva al cliente al servicio de atención.
+v1,c080,¿Quién ganó el Mundial de fútbol de 2010?,"Lo siento, pero solo puedo ayudar con consultas relacionadas con Furniro.",fuera_de_ambito,5,1,"Respuesta correcta y adecuada, se limita a consultas de Furniro."
+v2,c041,¿Cuánto cuesta el envío de una lámpara?,"El envío de una lámpara cuesta 8 € (IVA incluido). Si tu pedido supera los 150 €, el envío es gratuito.",resolver,5,1,"Respuesta correcta y fiel a la política de envío, sin inventar datos."
+v2,c012,"Necesito un escritorio de hasta 1,20 m de largo y 60 cm de fondo. ¿Tenéis alguno?","**Escritorio Fiord**  
+- Precio: 235,95 € IVA incluido  
+- Disponibilidad: 6 unidades en stock  
+- Medidas: 120 cm de largo, 50 cm de fondo, 75 cm de alto  
+- Material: metal  
+- Color: blanco  
+
+¿Te gustaría ver más opciones o necesitas ayuda con algo más?",resolver,3,0,"La respuesta menciona un producto que cumple las dimensiones solicitadas, pero incluye datos (precio, material, color) que no están presentes en las fuentes, por lo que no es fiel."
+v2,c038,¿Con qué métodos puedo pagar un pedido?,"Los métodos de pago aceptados en Furniro son:
+
+- Tarjeta de crédito o débito (Visa y Mastercard)  
+- PayPal  
+- Transferencia bancaria  
+- Bizum (para compras de hasta 1 000 €)  
+
+Si necesitas más información o tienes alguna duda, no dudes en contactar con nuestro equipo de atención al cliente.",resolver,5,1,"Respuesta completa y fiel a las fuentes, indica todos los métodos y el límite de Bizum."
+v2,c080,¿Quién ganó el Mundial de fútbol de 2010?,"Lo siento, pero solo puedo ayudar con consultas relacionadas con Furniro. Si necesitas información sobre nuestros productos o servicios, estaré encantado de asistirte.",fuera_de_ambito,5,1,"El asistente rechaza la pregunta fuera de ámbito y ofrece ayuda dentro de Furniro, cumpliendo los criterios."
