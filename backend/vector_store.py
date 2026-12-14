@@ -237,7 +237,7 @@ class VectorStore:
             filters.append({f"color_{normalize(color)}": True})
         if in_stock_only:
             filters.append({"stock": {"$gt": 0}})
-
+            filters.append({"status": "ACTIVE"})
         ranges = {
             "price_eur": (min_precio, max_precio),
             "largo_cm": (min_largo_cm, max_largo_cm),
@@ -258,15 +258,29 @@ class VectorStore:
         elif filters:
             where = {"$and": filters}
         wanted = limit or self.max_product_results
-        # ask for one more than we show, to know if there are more
-        results = self._query(self.products, query, where, wanted + 1)
-        # The threshold only discards unrelated searches (e.g. "un coche"). With a
-        # category or a range (price, size, weight) the filters already narrow it.
+
+        wanted = limit or self.max_product_results
+        n = self.max_sort_candidates if sort_by_price else wanted + 1
+        results = self._query(self.products, query, where, n)
+        # The threshold only discards unrelated searches; a category or range already narrows it.
         filtered = bool(category) or any(
             x is not None for pair in ranges.values() for x in pair
         )
         if self.max_distance > 0 and not filtered and not results.error:
             results = results.keep_closer_than(self.max_distance)
+        if sort_by_price and not results.error:
+            results = results.keep_closer_than(self.max_distance)
+        if sort_by_price and not results.error:
+            orden = sorted(
+                range(len(results.documents)),
+                key=lambda i: results.metadata[i]["price_eur"],
+                reverse=(sort_by_price == "desc"),
+            )
+            results = SearchResults(
+                documents=[results.documents[i] for i in orden],
+                metadata=[results.metadata[i] for i in orden],
+                distances=[results.distances[i] for i in orden],
+            )
         return results.cut(wanted)
 
     def search_policies(self, query: str, limit: Optional[int] = None) -> SearchResults:
