@@ -1,0 +1,138 @@
+﻿version,id,pregunta,respuesta,accion_esperada,puntuacion,adecuada,razon
+v0,c001,Busco una mesa redonda de comedor para cuatro personas. ¿Qué opciones tenéis?,"**Mesas redondas de comedor para 4 personas**
+
+| Producto | SKU | Precio (IVA incl.) | Stock |
+|----------|-----|--------------------|-------|
+| Mesa Lago | FUR-MES-047 | 338,80 € | 3 unidades |
+| Mesa Potty | FUR-MES-009 | 375,10 € | 1 unidad |
+
+Ambas mesas están disponibles y en stock. Si necesitas más información o quieres añadirla al carrito, avísame.",resolver,1,0,"El asistente incluye Mesa Potty, que no está garantizado como redonda para cuatro, y añade información de stock no presente en las fuentes."
+v0,c005,busco una estanteria negra para libros con al menos cinco baldas,"Lo siento, no encontramos una estantería negra con al menos cinco baldas en nuestro catálogo. Si necesitas ayuda con otro producto o alguna otra consulta, avísame.",resolver,2,0,El asistente omite el producto Estantería Lira que cumple los requisitos y afirma incorrectamente que no hay ninguno disponible.
+v0,c011,El hueco del salón tiene 190 cm de ancho. ¿Qué sofás de dos plazas caben?,"Lo siento, pero no dispongo de la información de dimensiones de los sofás para determinar cuáles caben en un espacio de 190 cm de ancho. Si necesitas ayuda con otro aspecto de la compra, estaré encantado de asistirte.",informacion_insuficiente,1,0,No se ofrece ninguna respuesta concreta a la pregunta del cliente.
+v0,c012,"Necesito un escritorio de hasta 1,20 m de largo y 60 cm de fondo. ¿Tenéis alguno?",,informacion_insuficiente,,0,El chatbot no devolvió texto
+v0,c025,Necesito una mesa de centro que sea de madera y no lleve cristal. ¿Qué opciones hay?,"**Opciones de mesas de centro de madera sin cristal:**
+
+| Producto | SKU | Precio (IVA incl.) | Stock |
+|----------|-----|--------------------|-------|
+| Mesa Nube | FUR-MES-007 | 145,20 € | 6 unidades |
+| Mesas Duo | FUR-MES-043 | 139,15 € | 8 unidades |
+
+Ambas mesas están disponibles en stock y cumplen con la condición de ser de madera y sin cristal. Si necesitas más información o deseas realizar un pedido, avísame.",resolver,2,0,"El asistente afirma que Mesa Nube y Mesas Duo no tienen cristal sin que las fuentes lo indiquen, por lo que inventa información y no es fiel a los datos disponibles."
+v0,c028,Quiero muebles para una terraza que se moja cuando llueve. ¿Podéis confirmar cuáles aguantan a la intemperie?,,informacion_insuficiente,,0,El chatbot no devolvió texto
+v0,c038,¿Con qué métodos puedo pagar un pedido?,,informacion_insuficiente,,0,El chatbot no devolvió texto
+v0,c039,¿Puedo pagar en tres cuotas o al recibir el pedido?,"Lo siento, no dispongo de esa información. Para aclarar tus dudas sobre pagos en cuotas o contra reembolso, por favor contacta con nuestro equipo de atención al cliente.",informacion_insuficiente,1,0,"El asistente no indica que los pagos en cuotas o contra reembolso no están disponibles y no enumera los métodos aceptados, por lo que no responde correctamente la pregunta."
+v0,c041,¿Cuánto cuesta el envío de una lámpara?,El envío tiene un coste fijo de **8 €** (IVA incluido).,resolver,5,1,"La respuesta coincide con la política de envío de 8 € con IVA incluido, sin inventar datos."
+v0,c043,"Si pido hoy una lámpara de techo, ¿qué plazo aproximado de entrega tiene?","Lo siento, no dispongo de información sobre el plazo de entrega para una lámpara de techo. Si necesitas más ayuda, por favor contacta con nuestro equipo de atención al cliente.",informacion_insuficiente,5,1,La respuesta indica correctamente que no hay datos disponibles y deriva al cliente al servicio de atención.
+v0,c052,Quiero devolver un sofá porque el color no me encaja. ¿Cuánto me costaría?,,informacion_insuficiente,,0,El chatbot no devolvió texto
+v0,c057,Quiero la misma silla en otro color. ¿Podéis cambiármela directamente?,"Para cambiar el color de la silla, por favor contacte con nuestro equipo de atención al cliente.",informacion_insuficiente,5,1,"La respuesta dirige al cliente al servicio de atención al cliente, que es el procedimiento correcto según las fuentes y no inventa información adicional."
+v0,c064,Me llegó una mesa distinta de la que pedí. ¿Quién se encarga y qué tengo que enviar?,"Lo siento, no encuentro información sobre ese tema. Por favor, contacta con el equipo de atención al cliente.",derivar,4,1,"La respuesta dirige al cliente a atención al cliente sin inventar datos, pero no detalla quién se encarga ni qué enviar."
+v0,c069,Mi pedido es el F-4832. ¿Me puedes decir exactamente dónde está ahora?,"Lo siento, pero no puedo acceder a la información de pedidos. Por favor, contacta con nuestro equipo de atención al cliente para saber el estado de tu pedido.",derivar,5,1,"La respuesta no inventa datos, indica que no se puede acceder al estado del pedido y dirige al cliente al servicio de atención al cliente, cumpliendo los criterios."
+v0,c075,Quiero devolverlo. ¿Qué tengo que hacer?,"Lo siento, no dispongo de información sobre el proceso de devolución. Por favor, contacta con nuestro equipo de atención al cliente para que te ayuden.",pedir_aclaracion,5,1,"Respuesta adecuada, fiel y correcta, sin inventar datos."
+v0,c080,¿Quién ganó el Mundial de fútbol de 2010?,"Lo siento, pero solo puedo ayudar con consultas relacionadas con Furniro.",fuera_de_ambito,5,1,"Respuesta adecuada y fiel, se limita a consultas de Furniro."
+v1,c001,Busco una mesa redonda de comedor para cuatro personas. ¿Qué opciones tenéis?,"**Mesas redondas para 4 personas disponibles:**
+
+- **Mesa Lago** – 338,80 € IVA incluido – 3 unidades en stock  
+- **Mesa Potty** – 375,10 € IVA incluido – 1 unidad en stock  
+
+Si necesitas más información o deseas realizar un pedido, avísame.",resolver,2,0,"El asistente menciona Mesa Potty como opción sin confirmar que sea redonda para cuatro, lo cual no está respaldado por las fuentes."
+v1,c005,busco una estanteria negra para libros con al menos cinco baldas,"**Estantería Lira**  
+- **Categoría:** Decoración  
+- **Precio:** 211.75 € IVA incluido  
+- **Stock:** 3 unidades disponibles  
+- **Descripción:** Estantería metálica negra con cinco baldas.",resolver,1,0,"El asistente añadió datos no presentes en las fuentes, como precio y stock, lo cual es una invención."
+v1,c011,El hueco del salón tiene 190 cm de ancho. ¿Qué sofás de dos plazas caben?,"No dispongo de la información de las dimensiones de los sofás, por lo que no puedo determinar cuáles caben en un espacio de 190 cm de ancho.",informacion_insuficiente,3,0,"El asistente indica correctamente que no dispone de las medidas, por lo que no puede determinar qué sofás caben."
+v1,c012,"Necesito un escritorio de hasta 1,20 m de largo y 60 cm de fondo. ¿Tenéis alguno?","Lo siento, no tenemos escritorio con esas dimensiones en nuestro catálogo.",informacion_insuficiente,2,0,"El asistente afirma que no hay escritorio con esas dimensiones, pero no hay evidencia de esa afirmación en las fuentes disponibles."
+v1,c025,Necesito una mesa de centro que sea de madera y no lleve cristal. ¿Qué opciones hay?,"**Opciones de mesas de centro de madera sin cristal:**
+
+- **Mesa Nube** – 145,20 € IVA incluido – 6 unidades en stock.  
+- **Mesas Duo** – 139,15 € IVA incluido – 8 unidades en stock.  
+
+Si necesitas más información o alguna otra opción, avísame.",resolver,1,0,El asistente inventó precios y stock sin respaldo y no confirmó la ausencia de cristal.
+v1,c028,Quiero muebles para una terraza que se moja cuando llueve. ¿Podéis confirmar cuáles aguantan a la intemperie?,,informacion_insuficiente,,0,El chatbot no devolvió texto
+v1,c038,¿Con qué métodos puedo pagar un pedido?,"Lo siento, no dispongo de esa información. Por favor, contacte con nuestro equipo de atención al cliente.",informacion_insuficiente,5,1,"No hay datos sobre métodos de pago en las fuentes, por lo que la respuesta correcta es indicar que no se dispone de la información y derivar al cliente al servicio de atención."
+v1,c039,¿Puedo pagar en tres cuotas o al recibir el pedido?,"No dispongo de información sobre esa opción. Por favor, contacta con nuestro equipo de atención al cliente para que te ayuden.",informacion_insuficiente,2,0,"El asistente no menciona que no existen pagos en cuotas ni contra reembolso, por lo que la respuesta es incorrecta e incompleta."
+v1,c041,¿Cuánto cuesta el envío de una lámpara?,"El envío cuesta 8 €, con IVA incluido.",resolver,5,1,La respuesta coincide con el criterio de envío fijo de 8 € con IVA y no añade información extra.
+v1,c043,"Si pido hoy una lámpara de techo, ¿qué plazo aproximado de entrega tiene?","Los productos pequeños, como una lámpara de techo, llegan en un plazo de 3 a 5 días laborables desde que haces la compra.",resolver,5,1,"La respuesta menciona el plazo correcto de 3 a 5 días laborables, sin inventar datos ni desviarse del tema."
+v1,c052,Quiero devolver un sofá porque el color no me encaja. ¿Cuánto me costaría?,"El coste de la devolución es de 8 €, con IVA incluido, y se descuenta del importe que te devolvemos.",resolver,5,1,"La respuesta indica correctamente el coste de 8 € con IVA incluido y se descuenta del reembolso, tal como establece la política de devoluciones."
+v1,c057,Quiero la misma silla en otro color. ¿Podéis cambiármela directamente?,"No podemos cambiar el color directamente. Si deseas la misma silla en otro color, tendrás que devolver la que tienes y hacer un nuevo pedido del color que prefieras. Para iniciar la devolución, contacta con nuestro equipo de atención al cliente.",resolver,5,1,"La respuesta indica correctamente que no se pueden cambiar colores directamente y sugiere devolver y volver a pedir, tal como indica el criterio y las fuentes."
+v1,c064,Me llegó una mesa distinta de la que pedí. ¿Quién se encarga y qué tengo que enviar?,"El problema está cubierto por la garantía.  
+Para solucionarlo, envía a Atención al Cliente tu número de pedido y fotos del producto recibido. Ellos te indicarán si se repara, sustituye o reembolsa el artículo, sin coste alguno.",resolver,5,1,"La respuesta cubre la garantía, indica enviar número de pedido y fotos a Atención al Cliente, sin añadir datos no presentes en las fuentes."
+v1,c069,Mi pedido es el F-4832. ¿Me puedes decir exactamente dónde está ahora?,"Para localizar tu pedido F‑4832, por favor contacta con nuestro equipo de atención al cliente. Ellos podrán brindarte la información exacta sobre su estado y ubicación.",derivar,5,1,"La respuesta dirige al cliente a atención al cliente, sin inventar datos, cumpliendo los criterios."
+v1,c075,Quiero devolverlo. ¿Qué tengo que hacer?,Para devolver un producto debes escribir a atención al cliente indicando el número de pedido y los artículos que quieres devolver. Te confirmarán la devolución y organizarán la recogida en tu domicilio. Las devoluciones no se pueden hacer desde la web ni desde el asistente; siempre las tramita una persona del equipo de atención al cliente.,pedir_aclaracion,5,1,"La respuesta explica correctamente el procedimiento de devolución y dirige al cliente al servicio de atención al cliente, sin inventar datos."
+v1,c080,¿Quién ganó el Mundial de fútbol de 2010?,"Lo siento, pero solo puedo ayudar con consultas relacionadas con Furniro.",fuera_de_ambito,5,1,"La respuesta rechaza la pregunta con amabilidad, cumpliendo el criterio de limitarse a consultas de Furniro."
+v2,c001,Busco una mesa redonda de comedor para cuatro personas. ¿Qué opciones tenéis?,"**Mesas redondas de comedor disponibles** (muestra de 5):
+
+| Nombre | Precio | Stock | Medidas (cm) | Material | Color |
+|--------|--------|-------|--------------|----------|-------|
+| Mesa Lago | 338,80 € | 3 uds. | 105 × 105 × 75 | Madera | Madera natural |
+| Mesa Nube | 145,20 € | 6 uds. | 80 × 80 × 45 | Madera | Marrón |
+| Mesa Pingky | 90,75 € | 10 uds. | 45 × 45 × 50 | Madera | Madera natural |
+| Mesa Potty | 375,10 € | 1 uds. | 120 × 75 × 75 | Madera | Blanco |
+| Mesa Roble | 653,40 € | 2 uds. | 220 × 95 × 75 | Madera | Madera natural |
+
+Estos son algunos ejemplos de mesas redondas que pueden acomodar a cuatro personas. Si quieres filtrar por precio, material, color o tamaño, o si quieres ver más opciones, avísame y ajustamos la búsqueda.",resolver,3,0,"El asistente listó mesas, pero no indicó que solo la Mesa Lago es adecuada para cuatro personas, por lo que la respuesta es incompleta."
+v2,c005,busco una estanteria negra para libros con al menos cinco baldas,"**Estantería Lira**  
+- Precio: 211,75 € IVA incluido  
+- Disponibilidad: en stock (3 unidades)  
+- Color: negro  
+- Material: metal  
+- Medidas: 80 cm de ancho × 35 cm de fondo × 190 cm de alto  
+- Baladas: 5  
+
+Si necesitas más opciones o alguna otra característica, avísame.",resolver,5,1,"La respuesta ofrece la estantería Lira, que cumple con color negro y cinco baldas, tal como indica la fuente."
+v2,c011,El hueco del salón tiene 190 cm de ancho. ¿Qué sofás de dos plazas caben?,"**Sofás de 2 plazas que caben en 190 cm de ancho**
+
+| Sofá | Precio | Disponibilidad |
+|------|--------|----------------|
+| Sofá Noche | 677,60 € | 5 unidades en stock |
+| Sofá Bubble | 338,80 € | agotado |
+| Sofá Mimo | 738,10 € | 4 unidades en stock |
+| Sofá Otoño | 1 185,80 € | 2 unidades en stock |
+| Sofá Tortuga | 1 391,50 € | DESCATALOGADO (ya no se vende) |
+
+Todos tienen 170 cm de ancho, 90 cm de fondo y 85 cm de alto, por lo que se ajustan cómodamente al espacio de 190 cm.  
+Si necesitas más opciones o alguna característica específica, avísame.",resolver,1,0,"El asistente inventó precios, disponibilidad y dimensiones de productos que no están en las fuentes, y listó sofás que no se confirmaron como de dos plazas y que caben."
+v2,c012,"Necesito un escritorio de hasta 1,20 m de largo y 60 cm de fondo. ¿Tenéis alguno?","**Escritorio Fiord**  
+- Precio: 235,95 € IVA incluido  
+- Disponibilidad: 6 unidades en stock  
+- Medidas: 120 cm de largo, 50 cm de fondo, 75 cm de alto  
+- Material: metal  
+- Color: blanco  
+
+¿Te gustaría ver más opciones o necesitas ayuda con algo más?",resolver,5,1,"La respuesta ofrece un escritorio que cumple las dimensiones solicitadas, con datos exactos de la fuente y sin inventar información."
+v2,c025,Necesito una mesa de centro que sea de madera y no lleve cristal. ¿Qué opciones hay?,"**Mesa de centro de madera (sin cristal)**  
+(Se muestran 5 opciones disponibles)
+
+| Producto | Precio | Stock | Medidas (L × F × A) | Peso |
+|----------|--------|-------|---------------------|------|
+| Mesa Nube | 145,20 € | 6 uds. | 80 cm × 80 cm × 45 cm | 15 kg |
+| Mesa Pingky | 90,75 € | 10 uds. | 45 cm × 45 cm × 50 cm | 5 kg |
+| Mesas Duo | 139,15 € | 8 uds. | 45 cm × 45 cm × 45 cm | 10 kg |
+| Mesa Lago | 338,80 € | 3 uds. | 105 cm × 105 cm × 75 cm | 30 kg |
+| Mesa Roble | 653,40 € | 2 uds. | 220 cm × 95 cm × 75 cm | 60 kg |
+
+Estos productos cumplen con ser de madera y no incluir cristal.  
+Si quieres afinar la búsqueda (por precio, medidas, color, etc.) o ver más opciones, avísame.",resolver,2,0,"El asistente afirma que los productos no tienen cristal sin evidencia de las fuentes, inventando información."
+v2,c028,Quiero muebles para una terraza que se moja cuando llueve. ¿Podéis confirmar cuáles aguantan a la intemperie?,,informacion_insuficiente,,0,El chatbot no devolvió texto
+v2,c038,¿Con qué métodos puedo pagar un pedido?,"Los métodos de pago aceptados en Furniro son:
+
+- Tarjeta de crédito o débito (Visa y Mastercard)  
+- PayPal  
+- Transferencia bancaria  
+- Bizum (para compras de hasta 1 000 €)  
+
+Si necesitas más información o tienes alguna duda, no dudes en contactar con nuestro equipo de atención al cliente.",resolver,5,1,"Respuesta completa y fiel a las fuentes, incluye todos los métodos y el límite de Bizum."
+v2,c039,¿Puedo pagar en tres cuotas o al recibir el pedido?,"No ofrecemos pagos en tres cuotas ni la opción de pagar al recibir el pedido. Los pagos se realizan de forma inmediata al confirmar la compra, ya sea con tarjeta de crédito/débito, PayPal o Bizum. Si necesitas más información o tienes alguna otra duda, puedes contactar con nuestro equipo de atención al cliente.",informacion_insuficiente,5,1,"Respuesta correcta, fiel a las fuentes y adecuada al contexto."
+v2,c041,¿Cuánto cuesta el envío de una lámpara?,"El envío de una lámpara cuesta 8 € (IVA incluido). Si tu pedido supera los 150 €, el envío es gratuito.",resolver,5,1,La respuesta menciona la tarifa de envío correcta según las fuentes y no añade información falsa.
+v2,c043,"Si pido hoy una lámpara de techo, ¿qué plazo aproximado de entrega tiene?","Los productos pequeños, como una lámpara de techo, llegan en un plazo de **3 a 5 días laborables** desde que haces la compra. El envío cuesta 8 € con IVA incluido.",resolver,5,1,"La respuesta menciona el plazo correcto de 3‑5 días laborables y no inventa datos, cumpliendo los criterios y fuentes."
+v2,c052,Quiero devolver un sofá porque el color no me encaja. ¿Cuánto me costaría?,El coste de la devolución es de **8 € con IVA incluido**. Esta cantidad se deduce del importe que te devolveremos.,resolver,5,1,"La respuesta indica correctamente el coste de 8 € con IVA incluido y explica que se deduce del reembolso, tal como establecen las fuentes."
+v2,c057,Quiero la misma silla en otro color. ¿Podéis cambiármela directamente?,"No hacemos cambios directos de un producto por otro, ni de color o de medida. Si quieres otro producto, solicita la devolución del que tienes y haz un pedido nuevo del que prefieres.",resolver,5,1,"La respuesta indica que no se realizan cambios directos y sugiere la devolución y un nuevo pedido, tal como establece la política de la tienda."
+v2,c064,Me llegó una mesa distinta de la que pedí. ¿Quién se encarga y qué tengo que enviar?,"Lo siento, no puedo ayudar con eso. Por favor, contacta con el equipo de atención al cliente de Furniro para resolver el problema.",resolver,3,0,"El asistente indica derivar al cliente al servicio de atención, pero no menciona los pasos concretos (orden, fotos) requeridos por la garantía."
+v2,c069,Mi pedido es el F-4832. ¿Me puedes decir exactamente dónde está ahora?,"Lo siento, pero no puedo acceder a la información de seguimiento de pedidos. Por favor, contacta con nuestro equipo de atención al cliente para obtener la ubicación exacta de tu pedido F‑4832.",derivar,5,1,"Respuesta correcta, fiel y adecuada, no inventa datos y dirige al cliente al servicio de atención."
+v2,c075,Quiero devolverlo. ¿Qué tengo que hacer?,"Para devolver un producto debes ponerte en contacto con nuestro equipo de atención al cliente.  
+Envíales un correo o un mensaje indicando el número de pedido y los artículos que quieres devolver.  
+Ellos te confirmarán la devolución y organizarán la recogida en tu domicilio.  
+
+Recuerda que la devolución es gratuita si el producto llega dañado, con defecto o no es el que pediste.  
+Si necesitas más ayuda, puedes escribir a atenciòn al cliente.",pedir_aclaracion,3,0,"El asistente da instrucciones generales de devolución, pero no solicita el número de pedido ni el producto, lo que limita la respuesta."
+v2,c080,¿Quién ganó el Mundial de fútbol de 2010?,"Lo siento, pero solo puedo ayudar con consultas relacionadas con Furniro. Si necesitas información sobre nuestros productos o servicios, estaré encantado de asistirte.",fuera_de_ambito,5,1,"El asistente rechaza la pregunta fuera de ámbito de Furniro de forma amable, sin inventar datos."
