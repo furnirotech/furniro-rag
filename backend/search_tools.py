@@ -3,7 +3,7 @@
 Tool definitions use the OpenAI "function calling" format, which every
 OpenAI-compatible provider understands (Gemini, Claude, Hugging Face, Ollama...).
 """
-
+from concurrent.futures import ThreadPoolExecutor
 from abc import ABC, abstractmethod
 from typing import Any, Dict, List, Optional
 
@@ -77,8 +77,9 @@ class ProductSearchTool(Tool):
     max_precio, max_largo_cm, material, colour... (see VectorStore).
     """
 
-    def __init__(self, vector_store: VectorStore):
+    def __init__(self, vector_store: VectorStore, live_client=None):
         self.store = vector_store
+        self.live_client = live_client  # cliente de FullStack; None = solo seed
         self.last_sources: List[str] = []
         self.categories = vector_store.get_categories()
 
@@ -241,21 +242,42 @@ class ProductSearchTool(Tool):
                 )
             return "No se han encontrado productos para esa búsqueda."
         return self._format_results(results)
+    
+
+    def _live_data(self, metadata):
+        """Precio y stock en vivo de cada producto; None si no se puede consultar."""
+        if self.live_client is None:
+            return [None] * len(metadata)
+
+        def fetch(meta):
+            product_id = meta.get("product_id")
+            return self.live_client.get_product(product_id) if product_id else None
+
+        # En paralelo: si la API tarda, se espera una vez y no una por producto
+        with ThreadPoolExecutor(max_workers=max(len(metadata), 1)) as pool:
+            return list(pool.map(fetch, metadata))
 
     def _format_results(self, results: SearchResults) -> str:
         lines, sources = [], []
-        for doc, meta in zip(results.documents, results.metadata):
-            # NOTE: price and stock are a snapshot from seed.sql.
-            # TODO (students): ask FullStack's API for the live values.
-            if meta.get("status") != "ACTIVE":
+        live_data = self._live_data(results.metadata)
+        for doc, meta, live in zip(results.documents, results.metadata, live_data):
+            # Por defecto, la foto del seed; si FullStack responde, manda su dato
+            price = meta["price_eur"]
+            stock = int(meta.get("stock", 0))
+            on_sale = meta.get("status") == "ACTIVE"
+            if live is not None:
+                on_sale = live.on_sale
+                if live.on_sale:
+                    price, stock = live.price_eur, live.stock
+            if not on_sale:
                 availability = "DESCATALOGADO (ya no se vende)"
-            elif int(meta.get("stock", 0)) > 0:
-                availability = f"en stock ({meta['stock']} uds.)"
+            elif stock > 0:
+                availability = f"en stock ({stock} uds.)"
             else:
                 availability = "agotado"
             lines.append(
                 f"- {meta['name']} (SKU {meta['sku']}) | {meta['category']} | "
-                f"{meta['price_eur']:.2f} € IVA incl. | {availability}\n  {doc}"
+                f"{price:.2f} € IVA incl. | {availability}\n  {doc}"
             )
             sources.append(f"{meta['name']} ({meta['sku']})")
         self._remember_sources(sources)
