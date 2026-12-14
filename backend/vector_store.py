@@ -83,7 +83,7 @@ class VectorStore:
         max_results: int = 5,
         embedding_signature: str = "",
         max_distance: float = 0,
-        max_product_results: int = 10,
+        max_product_results: int = 5,
     ):
         """`embedding_signature` (provider:model) is stored with each collection:
         if it changes, the old vectors are useless and the collection is rebuilt."""
@@ -198,7 +198,7 @@ class VectorStore:
 
     # ------------------------------------------------------------- reading ---
 
-    def search_products( 
+    def search_products(
         self,
         # la llamada pasa a ser keyword-only
         query: str,

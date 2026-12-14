@@ -133,9 +133,9 @@ class ProductSearchTool(Tool):
             "limit": {
                 "type": "integer",
                 "description": (
-                    "Número de productos a devolver (por defecto 10, máximo 20). "
-                    "Déjalo vacío salvo que el cliente pida ver más de 10 productos. "
-                    "No lo uses para devolver menos de 10 (opcional)."
+                    "Número de productos a devolver (por defecto 5, máximo 20). "
+                    "Déjalo vacío salvo que el cliente pida ver más o todos los productos. "
+                    "No lo uses para devolver menos de 5 (opcional)."
                 ),
             },
         }
