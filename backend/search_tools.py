@@ -71,11 +71,7 @@ NUMERIC_FILTERS = {
 }
 
 class ProductSearchTool(Tool):
-    """Semantic search over the Furniro catalog.
-
-    TODO (students): add filters the model can fill from the question, e.g.
-    max_precio, max_largo_cm, material, colour... (see VectorStore).
-    """
+    """Semantic search over the Furniro catalog, with optional filters (see VectorStore)."""
 
     def __init__(self, vector_store: VectorStore, live_client=None):
         self.store = vector_store
@@ -103,11 +99,20 @@ class ProductSearchTool(Tool):
             "category": category_param,
             "material": {
                 "type": "string",
-                "description": "Material principal, en español y minúsculas (opcional)",
+                "description": (
+                    "Material del producto, en español y minúsculas (madera, metal, tela, lino, "
+                    "piel, polipiel, terciopelo, mimbre, cerámica, mármol, plástico, lana...). "
+                    "Úsalo SIEMPRE que el cliente nombre un material, aunque también lo "
+                    "incluyas en query (opcional)"
+                ),
             },
             "color": {
                 "type": "string",
-                "description": "Color predominante, en español y minúsculas (opcional)",
+                "description": (
+                    "Color del producto, en español y minúsculas (blanco, negro, gris, beige, "
+                    "marrón, azul, verde, rojo, rosa...). Úsalo SIEMPRE que el cliente "
+                    "nombre un color, aunque también lo incluyas en query (opcional)"
+                ),
             },
             "only_active": {
                 "type": "boolean",
@@ -128,9 +133,9 @@ class ProductSearchTool(Tool):
             "limit": {
                 "type": "integer",
                 "description": (
-                    "Número de productos a devolver (por defecto 5, máximo 20). Déjalo "
-                    "vacío salvo que el cliente pida ver más de 5 o un número concreto de "
-                    "productos. No lo uses para devolver menos de 5 por tu cuenta (opcional)"
+                    "Número de productos a devolver (por defecto 5, máximo 20). "
+                    "Déjalo vacío salvo que el cliente pida ver más o todos los productos. "
+                    "No lo uses para devolver menos de 5 (opcional)."
                 ),
             },
         }
@@ -201,6 +206,8 @@ class ProductSearchTool(Tool):
             limit = min(int(limit), 20) if limit is not None else None
         except (TypeError, ValueError):
             return "Los filtros numéricos y el límite deben ser números."
+        if limit is not None:
+            limit = max(limit, self.store.max_product_results)
 
         # 3. Comprueba que ningún mínimo sea mayor que su máximo
         for base in ("precio", "largo_cm", "alto_cm", "ancho_cm", "peso_kg"):
@@ -270,6 +277,19 @@ class ProductSearchTool(Tool):
             )
             sources.append(f"{meta['name']} ({meta['sku']})")
         self._remember_sources(sources)
+        if results.has_more:
+            lines.append(
+                f"\n(Se muestran {len(results.documents)} productos y hay más que "
+                "cumplen la búsqueda, pero NO se sabe cuántos en total: no des "
+                "cifras de total. Dile al cliente que es solo una muestra, "
+                "indica qué filtros has aplicado y propón afinar (precio, medidas, "
+                "material, color) o pedir ver más.)"
+            )
+        else:
+            lines.append(
+                f"\n(Son {len(results.documents)} productos en total con estos "
+                "filtros: no hay más.)"
+            )
         return "\n".join(lines)
 
 
@@ -317,7 +337,6 @@ class PolicySearchTool(Tool):
             lines.append(f"[{label}]\n{doc}")
             if label not in sources:
                 sources.append(label)
-        # self.last_sources = sources
         self._remember_sources(sources)
         return "\n\n".join(lines)
 

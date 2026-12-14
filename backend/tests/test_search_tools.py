@@ -89,15 +89,15 @@ def furniture_store(test_config, fake_embedding):
 
     products = [
         meta("T-A", "Sofá Nube", "Sofás", 400.0, largo_cm=150.0, alto_cm=85.0,
-             ancho_cm=90.0, material="lino", color="beige"),
+             ancho_cm=90.0, material_lino=True, color_beige=True),
         meta("T-B", "Sofá Roca", "Sofás", 900.0, largo_cm=250.0, alto_cm=80.0,
-             ancho_cm=100.0, material="cuero", color="negro"),
+             ancho_cm=100.0, material_cuero=True, color_negro=True),
         meta("T-C", "Mesa Roble", "Mesas", 600.0, largo_cm=180.0, alto_cm=75.0,
-             ancho_cm=95.0, material="madera", color="marron"),
+             ancho_cm=95.0, material_madera=True, color_marron=True),
         meta("T-D", "Sofá Sin Medidas", "Sofás", 300.0, stock=0,
-             material="lino", color="beige"),
+             material_lino=True, color_beige=True),
         meta("T-E", "Sofá Antiguo", "Sofás", 200.0, status="INACTIVE",
-             material="pino", color="blanco"),
+             material_pino=True, color_blanco=True),
     ]
     store.products.upsert(
         ids=[m["sku"] for m in products],
@@ -188,3 +188,36 @@ def test_tool_in_stock_only(furniture_store):
     text = tool.execute(query="sofá", in_stock_only=True, limit=20)
     assert "Sofá Nube" in text
     assert "Sofá Sin Medidas" not in text
+
+def test_has_more_when_limit_is_smaller_than_matches(furniture_store):
+    search = furniture_store.search_products
+    few = search("sofá", limit=2)
+    assert len(few.documents) == 2
+    assert few.has_more is True
+    everything = search("sofá", limit=20)
+    assert everything.has_more is False
+
+
+def test_tool_warns_when_there_are_more_results(furniture_store):
+    furniture_store.max_product_results = 2   # force the cut
+    tool = ProductSearchTool(furniture_store)
+    text = tool.execute(query="sofá")
+    assert "hay más" in text
+    assert "Se muestran 2 productos" in text
+
+def test_has_more_when_limit_is_smaller_than_matches(furniture_store):
+    results = furniture_store.search_products("sofá", limit=2)
+    assert len(results.documents) == 2
+    assert results.has_more is True
+
+
+def test_no_has_more_when_everything_fits(furniture_store):
+    results = furniture_store.search_products("sofá", limit=10)
+    assert results.has_more is False
+
+
+def test_tool_warns_when_there_are_more_results(furniture_store):
+    furniture_store.max_product_results = 2
+    text = ProductSearchTool(furniture_store).execute(query="sofá")
+    assert "hay más" in text
+    assert "Se muestran 2 productos" in text
