@@ -12,11 +12,14 @@ from catalog import (
 from fullstack_client import FullStackClient
 from search_tools import PolicySearchTool, ProductSearchTool, ToolManager
 from session_manager import SessionManager
+from text_utils import normalize
 from vector_store import VectorStore
 
 
 class RAGSystem:
     """Main orchestrator: indexing, tools, model and conversation history."""
+
+    CONFIRMATIONS = {"si", "vale", "ok", "claro", "correcto", "eso", "dale", "adelante", "por favor", "venga", "efectivamente", "por supuesto"}
 
     def __init__(self, config, embedding_function=None, llm_client=None):
         self.config = config
@@ -82,7 +85,7 @@ class RAGSystem:
             else None
         )
         answer = self.ai_generator.generate_response(
-            query=query,
+            query=self._expand_confirmation(query, history),
             conversation_history=history,
             tools=self.tool_manager.get_tool_definitions(),
             tool_manager=self.tool_manager,
@@ -95,3 +98,13 @@ class RAGSystem:
     def get_catalog_stats(self) -> Dict:
         counts = self.vector_store.get_counts()
         return {**counts, "categories": self.vector_store.get_categories()}
+
+    @staticmethod
+    def _expand_confirmation(query: str, history: Optional[str]) -> str:
+        """Un "sí" suelto no dice qué confirma: se le recuerda al modelo."""
+        if history and normalize(query).strip(" .!¡") in RAGSystem.CONFIRMATIONS:
+            return (
+                f"{query} (El cliente confirma lo que le propusiste en tu último "
+                "mensaje. Hazlo ahora, buscando con las herramientas si hace falta.)"
+            )
+        return query
