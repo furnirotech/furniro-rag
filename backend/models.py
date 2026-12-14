@@ -29,6 +29,7 @@ class Product(BaseModel):
     peso_kg: Optional[float] = None
     montaje: Optional[bool] = None  # True si hay que montarlo
     plazas: Optional[int] = None  # nº de plazas (sofás, mesas)
+    componentes: dict = {}  # piezas de un conjunto: {"sillón": {"unidades": 2, "largo_cm": 80, ...}}
 
     @property
     def price_with_vat(self) -> float:
@@ -64,6 +65,15 @@ class Product(BaseModel):
         ]
         if medidas:
             parts.append(f"Medidas: {', '.join(medidas)}.")
+        if self.componentes:
+            piezas = []
+            for nombre, p in self.componentes.items():
+                dims = " x ".join(
+                    _num(p[k]) for k in ("largo_cm", "ancho_cm", "alto_cm") if p.get(k) is not None
+                )
+                piezas.append(f"{p.get('unidades', 1)} {nombre} ({dims} cm)")
+            parts.append(f"Incluye: {'; '.join(piezas)}.")
+        
         if self.peso_kg is not None:
             parts.append(f"Peso: {_num(self.peso_kg)} kg.")
         return " ".join(parts)
