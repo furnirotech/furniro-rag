@@ -258,9 +258,17 @@ class VectorStore:
         elif filters:
             where = {"$and": filters}
         wanted = limit or self.max_product_results
+
+        wanted = limit or self.max_product_results
         n = self.max_sort_candidates if sort_by_price else wanted + 1
         results = self._query(self.products, query, where, n)
-        if self.max_distance > 0 and not results.error and not (sort_by_price and category):
+        # The threshold only discards unrelated searches; a category or range already narrows it.
+        filtered = bool(category) or any(
+            x is not None for pair in ranges.values() for x in pair
+        )
+        if self.max_distance > 0 and not filtered and not results.error:
+            results = results.keep_closer_than(self.max_distance)
+        if sort_by_price and not results.error:
             results = results.keep_closer_than(self.max_distance)
         if sort_by_price and not results.error:
             orden = sorted(
