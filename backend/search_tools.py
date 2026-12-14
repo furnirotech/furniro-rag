@@ -86,7 +86,26 @@ class ProductSearchTool(Tool):
         if not self.product_names:
             data = self.store.products.get(include=["metadatas"])
             self.product_names = [normalize(m["name"]) for m in data.get("metadatas") or []]
-        return self.product_names    
+        return self.product_names   
+
+    def _alternatives(self, results: SearchResults, query: str) -> str:
+        """Si el producto nombrado no se puede comprar, busca 3 parecidos que sí."""
+        q = normalize(query)
+        for doc, meta in zip(results.documents, results.metadata):
+            if normalize(meta["name"]) not in q:
+                continue
+            if meta.get("status") == "ACTIVE" and int(meta.get("stock", 0)) > 0:
+                return ""
+            alt = self.store.search_products(
+                query=doc, category=meta["category"], in_stock_only=True, limit=3
+            )
+            if alt.error or alt.is_empty():
+                return ""
+            return (
+                "\n\nALTERNATIVAS A LA VENTA (propón estas al cliente sin preguntarle antes):\n"
+                + self._format_results(alt)
+            )
+        return "" 
 
     def get_tool_definition(self) -> Dict[str, Any]:
         category_param: Dict[str, Any] = {
@@ -240,7 +259,8 @@ class ProductSearchTool(Tool):
         if sort_by_price not in (None, "asc", "desc"):
             sort_by_price = None
 
-        if any(name in normalize(query) for name in self._names()):
+        named = any(name in normalize(query) for name in self._names())
+        if named:
             in_stock_only = False
             category = None
         
@@ -267,7 +287,10 @@ class ProductSearchTool(Tool):
                     "dato no se incluyen). No afirmes que no existen."
                 )
             return "No se han encontrado productos para esa búsqueda."
-        return self._format_results(results)
+        text = self._format_results(results)
+        if named:
+            text += self._alternatives(results, query)
+        return text
     
 
     def _live_data(self, metadata):
