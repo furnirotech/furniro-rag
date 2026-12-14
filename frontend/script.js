@@ -105,7 +105,7 @@ function addMessage(content, type, sources = null, isError = false) {
     }
     body.appendChild(bubble);
 
-    if (sources && sources.length > 0) {
+    /*if (sources && sources.length > 0) {
         const details = document.createElement('details');
         details.className = 'sources';
         const summary = document.createElement('summary');
@@ -115,7 +115,7 @@ function addMessage(content, type, sources = null, isError = false) {
         list.textContent = sources.join(' · ');
         details.append(summary, list);
         body.appendChild(details);
-    }
+    }*/
 
     message.appendChild(body);
     chatMessages.appendChild(message);
