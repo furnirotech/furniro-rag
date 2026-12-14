@@ -300,13 +300,14 @@ body {
 .icon-button {
     border: 1px solid var(--border);
     background: #fff;
-    color: var(--text-soft);
-}
-
-.icon-button:hover:not(:disabled) {
     color: var(--gold);
     border-color: var(--gold);
 }
+
+/*.icon-button:hover:not(:disabled) {
+    color: var(--gold);
+    border-color: var(--gold);
+}*/
 
 .send-button:active:not(:disabled),
 .icon-button:active:not(:disabled) { transform: scale(0.94); }
