@@ -93,6 +93,7 @@ def test_config(tmp_path):
 
     cfg = Config()
     cfg.CHROMA_PATH = str(tmp_path / "chroma")
+    cfg.FULLSTACK_API_URL = ""  # los tests no llaman a la API real
     return cfg
 
 
