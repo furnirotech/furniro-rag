@@ -3,7 +3,7 @@
 Tool definitions use the OpenAI "function calling" format, which every
 OpenAI-compatible provider understands (Gemini, Claude, Hugging Face, Ollama...).
 """
-
+from concurrent.futures import ThreadPoolExecutor
 from abc import ABC, abstractmethod
 from typing import Any, Dict, List, Optional
 
@@ -21,69 +21,275 @@ class Tool(ABC):
     def execute(self, *args: Any, **kwargs: Any) -> str:
         """Execute the tool with given parameters"""
 
+    def _remember_sources(self, sources: List[str]) -> None:
+        """Add this call's sources to the ones already collected in this query."""
+        for source in sources:
+            if source not in self.last_sources:
+                self.last_sources.append(source)
+
+NUMERIC_FILTERS = {
+    "min_precio": (
+        "Precio mínimo en euros, IVA incluido. Úsalo si el cliente dice "
+        "'desde', 'a partir de', 'más de', 'por encima de', 'superior a' o 'mínimo'"
+    ),
+    "max_precio": (
+        "Precio máximo en euros, IVA incluido. Úsalo si el cliente dice "
+        "'hasta', 'menos de', 'por debajo de', 'inferior a' o 'máximo'"
+    ),
+    "min_largo_cm": (
+        "Largo mínimo en cm: el lado horizontal MAYOR del producto. En sofás, mesas, "
+        "camas, escritorios o estanterías es la medida de frente, lo que el cliente "
+        "suele llamar 'ancho' o 'largo'. Úsalo si dice 'de ancho al menos', "
+        "'más de X cm de ancho' o 'más de X cm de largo'"
+    ),
+    "max_largo_cm": (
+        "Largo máximo en cm: el lado horizontal MAYOR del producto. En sofás, mesas, "
+        "camas, escritorios o estanterías es la medida de frente, lo que el cliente "
+        "suele llamar 'ancho' o 'largo'. Úsalo si dice 'que quepa en X cm', "
+        "'de ancho como mucho' o 'menos de X cm de ancho/largo'"
+    ),
+    "min_ancho_cm": (
+        "Ancho mínimo en cm: el lado horizontal MENOR del producto, es decir, el fondo "
+        "o la profundidad. Úsalo si dice 'de fondo al menos', 'de profundidad' o "
+        "'más de X cm de fondo'. No lo uses cuando el cliente dice 'ancho' a secas "
+        "hablando del frente del mueble (eso es largo)"
+    ),
+    "max_ancho_cm": (
+        "Ancho máximo en cm: el lado horizontal MENOR del producto, es decir, el fondo "
+        "o la profundidad. Úsalo si dice 'de fondo como mucho', 'poco profundo' o "
+        "'menos de X cm de fondo'. No lo uses cuando el cliente dice 'ancho' a secas "
+        "hablando del frente del mueble (eso es largo)"
+    ),
+    "min_alto_cm": (
+        "Alto mínimo en cm. Úsalo si dice 'de alto al menos' o 'más de X cm de alto'"
+    ),
+    "max_alto_cm": (
+        "Alto máximo en cm. Úsalo si dice 'de alto como mucho' o 'menos de X cm de alto'"
+    ),
+    "min_peso_kg": "Peso mínimo en kg",
+    "max_peso_kg": "Peso máximo en kg",
+}
 
 class ProductSearchTool(Tool):
-    """Semantic search over the Furniro catalog.
+    """Semantic search over the Furniro catalog, with optional filters (see VectorStore)."""
 
-    TODO (students): add filters the model can fill from the question, e.g.
-    max_price, max_width_cm, material, colour... (see VectorStore).
-    """
-
-    def __init__(self, vector_store: VectorStore):
+    def __init__(self, vector_store: VectorStore, live_client=None):
         self.store = vector_store
+        self.live_client = live_client  # cliente de FullStack; None = solo seed
         self.last_sources: List[str] = []
+        self.categories = vector_store.get_categories()
 
     def get_tool_definition(self) -> Dict[str, Any]:
+        category_param: Dict[str, Any] = {
+            "type": "string",
+            "description": "Categoría para filtrar (opcional)",
+        }
+        if self.categories:
+            category_param["enum"] = self.categories
+
+        properties: Dict[str, Any] = {
+            "query": {
+                "type": "string",
+                "description": (
+                    "Texto de búsqueda. Siempre obligatorio. Si el cliente solo da filtros "
+                    "(precio, medidas), usa el tipo de producto de la conversación, por "
+                    "ejemplo 'mesas' o 'sofá'"
+                ),
+            },
+            "category": category_param,
+            "material": {
+                "type": "string",
+                "description": (
+                    "Material del producto, en español y minúsculas (madera, metal, tela, lino, "
+                    "piel, polipiel, terciopelo, mimbre, cerámica, mármol, plástico, lana...). "
+                    "Úsalo SIEMPRE que el cliente nombre un material, aunque también lo "
+                    "incluyas en query (opcional)"
+                ),
+            },
+            "color": {
+                "type": "string",
+                "description": (
+                    "Color del producto, en español y minúsculas (blanco, negro, gris, beige, "
+                    "marrón, azul, verde, rojo, rosa...). Úsalo SIEMPRE que el cliente "
+                    "nombre un color, aunque también lo incluyas en query (opcional)"
+                ),
+            },
+            "only_active": {
+                "type": "boolean",
+                "description": (
+                    "true para ocultar los productos descatalogados. Úsalo solo en "
+                    "listados ('¿qué sofás tenéis a la venta?'), no al buscar un "
+                    "producto concreto por nombre (opcional)"
+                ),
+            },
+            "in_stock_only": {
+                "type": "boolean",
+                "description": (
+                    "true para mostrar solo productos con unidades disponibles. "
+                    "Úsalo si el cliente dice 'en stock', 'disponible' o 'que haya' "
+                    "(opcional)"
+                ),
+            },
+            "limit": {
+                "type": "integer",
+                "description": (
+                    "Número de productos a devolver (por defecto 5, máximo 20). "
+                    "Déjalo vacío salvo que el cliente pida ver más o todos los productos. "
+                    "No lo uses para devolver menos de 5 (opcional)."
+                ),
+            },
+        }
+        properties.update({
+            name: {"type": "number", "description": f"{desc} (opcional)"}
+            for name, desc in NUMERIC_FILTERS.items()
+        })
+
         return {
             "type": "function",
             "function": {
                 "name": "search_products",
                 "description": (
-                    "Busca productos del catálogo de Furniro. Devuelve nombre, "
-                    "SKU, precio, stock y disponibilidad."
+                    "Busca productos del catálogo de Furniro por descripción, "
+                    "nombre, tipo de mueble, color o material, y permite filtrar "
+                    "por precio (en euros, IVA incluido) y medidas (en centímetros; "
+                    "si el cliente habla en metros, conviértelo: 2 m = 200). "
+                    "Si el cliente da una cifra sin unidad con 'por' ('una mesa por 300', "
+                    "'entre 300 y 600'), asúmela como precio en euros y dilo al responder "
+                    "('He buscado mesas por unos 300 €. Si te referías a medidas, dímelo'). "
+                    "Si la cifra va con 'de' ('una mesa de 300') o suelta, no rellenes ningún "
+                    "filtro numérico: pregunta si son euros o centímetros y, en ese caso, de "
+                    "qué medida (largo, ancho o alto). Con unidad explícita (€, euros, cm, "
+                    "metros) no hace falta preguntar. "
+                    "Devuelve nombre, SKU, categoría, precio con IVA, stock y si "
+                    "sigue a la venta."
                 ),
                 "parameters": {
                     "type": "object",
-                    "properties": {
-                        "query": {
-                            "type": "string",
-                            "description": "Qué busca el cliente, en lenguaje natural",
-                        },
-                        "category": {
-                            "type": "string",
-                            "description": "Categoría (ej: sofás, sillas, mesas). Opcional.",
-                        },
-                    },
+                    "properties": properties,
                     "required": ["query"],
                 },
             },
         }
 
-    def execute(self, query: str, category: Optional[str] = None) -> str:
-        results = self.store.search_products(query=query, category=category)
+    def execute(
+    self,
+    query: str,
+    category: Optional[str] = None,
+    material: Optional[str] = None,
+    color: Optional[str] = None,
+    only_active: bool = False,
+    in_stock_only: bool = False,
+    limit: Optional[int] = None,
+    max_largo_cm: Optional[float] = None,
+    min_largo_cm: Optional[float] = None,
+    max_alto_cm: Optional[float] = None,
+    min_alto_cm: Optional[float] = None,
+    max_ancho_cm: Optional[float] = None,
+    min_ancho_cm: Optional[float] = None,
+    min_peso_kg: Optional[float] = None,
+    max_peso_kg: Optional[float] = None,
+    min_precio: Optional[float] = None,
+    max_precio: Optional[float] = None,
+) -> str:
+        # 1. Agrupa los filtros numéricos que el modelo ha rellenado
+        numeric = {k: v for k, v in {
+            "min_precio": min_precio, "max_precio": max_precio,
+            "min_largo_cm": min_largo_cm, "max_largo_cm": max_largo_cm,
+            "min_alto_cm": min_alto_cm, "max_alto_cm": max_alto_cm,
+            "min_ancho_cm": min_ancho_cm, "max_ancho_cm": max_ancho_cm,
+            "min_peso_kg": min_peso_kg, "max_peso_kg": max_peso_kg,
+        }.items() if v is not None}
+
+        # 2. Convierte los tipos (el modelo a veces manda "200" como texto)
+        try:
+            numeric = {k: float(v) for k, v in numeric.items()}
+            limit = min(int(limit), 20) if limit is not None else None
+        except (TypeError, ValueError):
+            return "Los filtros numéricos y el límite deben ser números."
+        if limit is not None:
+            limit = max(limit, self.store.max_product_results)
+
+        # 3. Comprueba que ningún mínimo sea mayor que su máximo
+        for base in ("precio", "largo_cm", "alto_cm", "ancho_cm", "peso_kg"):
+            low, high = numeric.get(f"min_{base}"), numeric.get(f"max_{base}")
+            if low is not None and high is not None and low > high:
+                return f"El mínimo de {base} no puede ser mayor que el máximo."
+
+        # 4. Busca
+        results = self.store.search_products(
+            query=query,
+            category=category,
+            material=material,
+            color=color,
+            only_active=only_active,
+            in_stock_only=in_stock_only,
+            limit=limit,
+            **numeric,
+        )
+
+        # 5. Devuelve el resultado como texto para el modelo
         if results.error:
             return results.error
         if results.is_empty():
+            if numeric or category or material or color or only_active or in_stock_only:
+                return (
+                    "Ningún producto cumple esos filtros (los productos sin ese "
+                    "dato no se incluyen). No afirmes que no existen."
+                )
             return "No se han encontrado productos para esa búsqueda."
         return self._format_results(results)
+    
+
+    def _live_data(self, metadata):
+        """Precio y stock en vivo de cada producto; None si no se puede consultar."""
+        if self.live_client is None:
+            return [None] * len(metadata)
+
+        def fetch(meta):
+            product_id = meta.get("product_id")
+            return self.live_client.get_product(product_id) if product_id else None
+
+        # En paralelo: si la API tarda, se espera una vez y no una por producto
+        with ThreadPoolExecutor(max_workers=max(len(metadata), 1)) as pool:
+            return list(pool.map(fetch, metadata))
 
     def _format_results(self, results: SearchResults) -> str:
         lines, sources = [], []
-        for doc, meta in zip(results.documents, results.metadata):
-            # NOTE: price and stock are a snapshot from seed.sql.
-            # TODO (students): ask FullStack's API for the live values.
-            if meta.get("status") != "ACTIVE":
+        live_data = self._live_data(results.metadata)
+        for doc, meta, live in zip(results.documents, results.metadata, live_data):
+            # Por defecto, la foto del seed; si FullStack responde, manda su dato
+            price = meta["price_eur"]
+            stock = int(meta.get("stock", 0))
+            on_sale = meta.get("status") == "ACTIVE"
+            if live is not None:
+                on_sale = live.on_sale
+                if live.on_sale:
+                    price, stock = live.price_eur, live.stock
+            if not on_sale:
                 availability = "DESCATALOGADO (ya no se vende)"
-            elif int(meta.get("stock", 0)) > 0:
-                availability = f"en stock ({meta['stock']} uds.)"
+            elif stock > 0:
+                availability = f"en stock ({stock} uds.)"
             else:
                 availability = "agotado"
             lines.append(
                 f"- {meta['name']} (SKU {meta['sku']}) | {meta['category']} | "
-                f"{meta['price_eur']:.2f} € IVA incl. | {availability}\n  {doc}"
+                f"{price:.2f} € IVA incl. | {availability}\n  {doc}"
             )
             sources.append(f"{meta['name']} ({meta['sku']})")
-        self.last_sources = sources
+        self._remember_sources(sources)
+        if results.has_more:
+            lines.append(
+                f"\n(Se muestran {len(results.documents)} productos y hay más que "
+                "cumplen la búsqueda, pero NO se sabe cuántos en total: no des "
+                "cifras de total. Dile al cliente que es solo una muestra, "
+                "indica qué filtros has aplicado y propón afinar (precio, medidas, "
+                "material, color) o pedir ver más.)"
+            )
+        else:
+            lines.append(
+                f"\n(Son {len(results.documents)} productos en total con estos "
+                "filtros: no hay más.)"
+            )
         return "\n".join(lines)
 
 
@@ -100,8 +306,9 @@ class PolicySearchTool(Tool):
             "function": {
                 "name": "search_policies",
                 "description": (
-                    "Busca en las políticas y FAQ de la tienda "
-                    "(envíos, devoluciones, etc.). Devuelve fragmentos relevantes."
+                    "Busca en las políticas y preguntas frecuentes de la tienda: "
+                    "envíos, plazos, pedidos, devoluciones, garantía, montaje, "
+                    "pagos y cuidado de los muebles."
                 ),
                 "parameters": {
                     "type": "object",
@@ -130,7 +337,7 @@ class PolicySearchTool(Tool):
             lines.append(f"[{label}]\n{doc}")
             if label not in sources:
                 sources.append(label)
-        self.last_sources = sources
+        self._remember_sources(sources)
         return "\n\n".join(lines)
 
 
