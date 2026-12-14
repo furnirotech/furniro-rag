@@ -84,3 +84,36 @@ def test_max_distance_discards_unrelated_products(tmp_path, fake_embedding):
     assert [m["sku"] for m in found.metadata] == ["FUR-A"]
     # una pregunta sin relacion no devuelve nada
     assert con_umbral.search_products("coche deportivo").is_empty()
+
+def test_every_material_and_colour_can_be_searched(tmp_path, fake_embedding):
+    store = VectorStore(
+        str(tmp_path / "chroma"), fake_embedding, 5, embedding_signature="fake"
+    )
+    store.add_products(
+        [
+            make_product(
+                sku="FUR-A",
+                name="Sofá Lino",
+                materiales=["Tela", "Lino"],
+                colores=["Beige", "Crudo"],
+            ),
+            make_product(
+                sku="FUR-B", name="Sofá Cuero", materiales=["Piel"], colores=["Negro"]
+            ),
+            make_product(sku="FUR-C", name="Sofá Sin Datos"),  # sin material ni color
+        ]
+    )
+
+    def skus(**filters):
+        found = store.search_products("sofá", **filters)
+        return sorted(m["sku"] for m in found.metadata)
+
+    # el segundo material cuenta igual que el primero, y mayúsculas y tildes dan igual
+    assert skus(material="lino") == ["FUR-A"]
+    assert skus(material="Tela") == ["FUR-A"]
+    assert skus(color="crudo") == ["FUR-A"]
+    assert skus(color="Beige") == ["FUR-A"]
+    # los otros productos siguen encontrándose por lo suyo
+    assert skus(material="piel") == ["FUR-B"]
+    # un material que nadie tiene no devuelve nada
+    assert skus(material="mármol") == []

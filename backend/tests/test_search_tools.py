@@ -89,15 +89,15 @@ def furniture_store(test_config, fake_embedding):
 
     products = [
         meta("T-A", "Sofá Nube", "Sofás", 400.0, largo_cm=150.0, alto_cm=85.0,
-             ancho_cm=90.0, material="lino", color="beige"),
+             ancho_cm=90.0, material_lino=True, color_beige=True),
         meta("T-B", "Sofá Roca", "Sofás", 900.0, largo_cm=250.0, alto_cm=80.0,
-             ancho_cm=100.0, material="cuero", color="negro"),
+             ancho_cm=100.0, material_cuero=True, color_negro=True),
         meta("T-C", "Mesa Roble", "Mesas", 600.0, largo_cm=180.0, alto_cm=75.0,
-             ancho_cm=95.0, material="madera", color="marron"),
+             ancho_cm=95.0, material_madera=True, color_marron=True),
         meta("T-D", "Sofá Sin Medidas", "Sofás", 300.0, stock=0,
-             material="lino", color="beige"),
+             material_lino=True, color_beige=True),
         meta("T-E", "Sofá Antiguo", "Sofás", 200.0, status="INACTIVE",
-             material="pino", color="blanco"),
+             material_pino=True, color_blanco=True),
     ]
     store.products.upsert(
         ids=[m["sku"] for m in products],

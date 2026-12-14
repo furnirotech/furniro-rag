@@ -102,11 +102,20 @@ class ProductSearchTool(Tool):
             "category": category_param,
             "material": {
                 "type": "string",
-                "description": "Material principal, en español y minúsculas (opcional)",
+                "description": (
+                    "Material del producto, en español y minúsculas (madera, metal, tela, lino, "
+                    "piel, polipiel, terciopelo, mimbre, cerámica, mármol, plástico, lana...). "
+                    "Úsalo SIEMPRE que el cliente nombre un material, aunque también lo "
+                    "incluyas en query (opcional)"
+                ),
             },
             "color": {
                 "type": "string",
-                "description": "Color predominante, en español y minúsculas (opcional)",
+                "description": (
+                    "Color del producto, en español y minúsculas (blanco, negro, gris, beige, "
+                    "marrón, azul, verde, rojo, rosa...). Úsalo SIEMPRE que el cliente "
+                    "nombre un color, aunque también lo incluyas en query (opcional)"
+                ),
             },
             "only_active": {
                 "type": "boolean",

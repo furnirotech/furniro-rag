@@ -164,6 +164,10 @@ class VectorStore:
         for key, value in optional.items():
             if value is not None:
                 metadata[key] = value
+        for m in p.materiales:
+            metadata[f"material_{normalize(m)}"] = True
+        for c in p.colores:
+            metadata[f"color_{normalize(c)}"] = True
         return metadata
 
     def add_policy_chunks(self, chunks: List[PolicyChunk]):
@@ -224,9 +228,9 @@ class VectorStore:
         if only_active:
             filters.append({"status": "ACTIVE"})
         if material:
-            filters.append({"material": normalize(material)})
+            filters.append({f"material_{normalize(material)}": True})
         if color:
-            filters.append({"color": normalize(color)})
+            filters.append({f"color_{normalize(color)}": True})
         if in_stock_only:
             filters.append({"stock": {"$gt": 0}})
 
