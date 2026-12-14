@@ -223,7 +223,9 @@ class VectorStore:
         """Semantic search over products, with optional metadata filters."""
         filters: List[Dict[str, Any]] = []
         if category:
-            filters.append({"category": category})
+            # Chroma filters are exact: the model may send "sofás" when the
+            # index stores "Sofás", so resolve against real categories first.
+            filters.append({"category": self._resolve_category(category) or category})
         if only_active:
             filters.append({"status": "ACTIVE"})
         if material:
@@ -281,6 +283,14 @@ class VectorStore:
         """Distinct categories present in the index"""
         data = self.products.get(include=["metadatas"])
         return sorted({m["category"] for m in data.get("metadatas") or []})
+
+    def _resolve_category(self, category: str) -> Optional[str]:
+        """Map a category to its canonical form in the index (case-insensitive)."""
+        target = category.strip().casefold()
+        for known in self.get_categories():
+            if known.casefold() == target:
+                return known
+        return None
 
     def get_counts(self) -> Dict[str, int]:
         return {
