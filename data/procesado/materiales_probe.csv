@@ -1,0 +1,81 @@
+sku,nombre,tipo,material_real,material_pred,prob,material_pred_2,prob_2,prob_sin_reglas,material_zero_shot,modelo
+FUR-SIL-001,Silla Nora,hueco,,Madera,0.581,Tela / Lino,0.209,0.361,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-002,Silla Leviosa,conocido,Tela / Lino,Tela / Lino,0.918,Terciopelo / Borreguito,0.066,0.868,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-TAB-003,Taburete Lolito,conocido,Madera,Madera,0.997,Tela / Lino,0.002,0.993,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-004,Silla Respira,hueco,,Tela / Lino,0.886,Terciopelo / Borreguito,0.07,0.883,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-005,Sillón Grifo,conocido,Terciopelo / Borreguito,Tela / Lino,0.789,Terciopelo / Borreguito,0.206,0.787,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-006,Mesa Asgaard,hueco,,Metal,0.948,Cristal / Espejo,0.032,0.91,Metal,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-007,Mesa Nube,conocido,Madera,Madera,0.771,Metal,0.226,0.764,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-008,Mesa Pingky,conocido,Madera,Madera,0.986,Cristal / Espejo,0.006,0.954,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-009,Mesa Potty,hueco,,Mármol,0.355,Cristal / Espejo,0.332,0.157,Cerámica,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ESC-010,Escritorio Bolt,hueco,,Cristal / Espejo,0.539,Madera,0.31,0.069,Papel / Lienzo,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-011,Sofá Asgaard,conocido,Tela / Lino,Tela / Lino,0.952,Terciopelo / Borreguito,0.044,0.943,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-012,Sofá Kimbra,hueco,,Tela / Lino,0.771,Terciopelo / Borreguito,0.227,0.763,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-013,Sofá Bubble,conocido,Tela / Lino,Tela / Lino,0.971,Terciopelo / Borreguito,0.028,0.956,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-014,Sofá Tortuga,hueco,,Terciopelo / Borreguito,0.567,Tela / Lino,0.426,0.303,Terciopelo / Borreguito,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-015,Lámpara Syltherine,conocido,Mimbre / Ratán / Yute,Mimbre / Ratán / Yute,0.994,Madera,0.005,0.992,Mimbre / Ratán / Yute,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-016,Lámpara Luna,hueco,,Cerámica,0.621,Cristal / Espejo,0.315,0.013,Cera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-017,Lámpara Faro,hueco,,Cristal / Espejo,0.851,Tela / Lino,0.087,0.742,Cristal / Espejo,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-FLE-018,Flexo Duna,hueco,,Metal,0.794,Madera,0.206,0.002,Cristal / Espejo,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CAM-019,Cama Ottawa,hueco,,Tela / Lino,0.674,Piel / Polipiel,0.206,0.666,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-BAN-020,Banco Kioto,hueco,,Metal,0.992,Piel / Polipiel,0.002,0.289,Cristal / Espejo,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-COM-021,Cómoda Oslo,conocido,Madera,Madera,0.999,Mimbre / Ratán / Yute,0.001,0.982,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-FUN-022,Funda nórdica Nilo,hueco,,Tela / Lino,0.791,Terciopelo / Borreguito,0.198,0.651,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ESP-023,Espejo Sol,conocido,Cristal / Espejo,Cristal / Espejo,1.0,Madera,0.0,0.0,Papel / Lienzo,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-JAR-024,Jarrón Brisa,conocido,Cerámica,Cerámica,0.578,Mármol,0.422,0.571,Cerámica,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-COJ-025,Cojín Coral,conocido,Tela / Lino,Tela / Lino,0.972,Mimbre / Ratán / Yute,0.015,0.942,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ALF-026,Alfombra Sahara,conocido,Mimbre / Ratán / Yute,Mimbre / Ratán / Yute,0.667,Tela / Lino,0.294,0.605,Mimbre / Ratán / Yute,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-TAZ-027,Taza Muggo,conocido,Cerámica,Cerámica,0.96,Metal,0.023,0.906,Cerámica,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-EST-028,Estantería Lira,conocido,Metal,Metal,0.93,Madera,0.07,0.001,Cristal / Espejo,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-029,Sofá Chester,hueco,,Tela / Lino,0.81,Piel / Polipiel,0.13,0.803,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-030,Sofá Otoño,conocido,Piel / Polipiel,Piel / Polipiel,0.994,Tela / Lino,0.004,0.993,Piel / Polipiel,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CON-031,Conjunto Bali,hueco,,Madera,0.562,Tela / Lino,0.382,0.562,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-032,Sillones Cuerda,conocido,Madera,Tela / Lino,0.363,Cuerda trenzada,0.308,0.36,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-033,Silla Lena,conocido,Madera,Tela / Lino,0.784,Madera,0.193,0.771,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-034,Silla Alma,conocido,Tela / Lino,Tela / Lino,0.946,Terciopelo / Borreguito,0.048,0.945,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-TAB-035,Taburete Bruma,conocido,Madera,Madera,0.988,Mimbre / Ratán / Yute,0.009,0.975,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MEC-036,Mecedora Abril,conocido,Madera,Madera,0.954,Mimbre / Ratán / Yute,0.027,0.939,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-037,Silla Tilo,hueco,,Piel / Polipiel,0.635,Tela / Lino,0.137,0.611,Piel / Polipiel,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-BUT-038,Butaca Rubí,conocido,Terciopelo / Borreguito,Terciopelo / Borreguito,0.629,Tela / Lino,0.329,0.625,Terciopelo / Borreguito,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SIL-039,Silla Cielo,conocido,Tela / Lino,Tela / Lino,0.928,Terciopelo / Borreguito,0.067,0.926,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-PUF-040,Puf Coco,conocido,Lana,Cuerda trenzada,0.614,Mimbre / Ratán / Yute,0.213,0.613,Cuerda trenzada,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-041,Mesa Roble,conocido,Madera,Madera,0.991,Cristal / Espejo,0.005,0.972,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-042,Mesa Carrara,conocido,Mármol,Mármol,0.953,Cristal / Espejo,0.035,0.93,Mármol,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-043,Mesas Duo,conocido,Madera,Madera,0.997,Mimbre / Ratán / Yute,0.002,0.996,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ESC-044,Escritorio Fiord,hueco,,Metal,0.757,Madera,0.188,0.526,Metal,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-045,Mesa Olivo,conocido,Madera,Madera,0.982,Metal,0.011,0.93,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CON-046,Consola Vera,conocido,Madera,Madera,0.966,Cristal / Espejo,0.021,0.892,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-047,Mesa Lago,conocido,Madera,Madera,0.996,Mármol,0.002,0.994,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ESC-048,Escritorio Cumbre,hueco,,Madera,0.999,Metal,0.0,0.983,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-049,Sofá Niebla,hueco,,Tela / Lino,0.997,Terciopelo / Borreguito,0.002,0.993,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-050,Sofá cama Duo,hueco,,Tela / Lino,0.97,Terciopelo / Borreguito,0.028,0.964,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-051,Sofá Esmeralda,conocido,Terciopelo / Borreguito,Terciopelo / Borreguito,0.503,Tela / Lino,0.486,0.501,Terciopelo / Borreguito,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-052,Sofá Habana,conocido,Piel / Polipiel,Piel / Polipiel,0.982,Terciopelo / Borreguito,0.016,0.981,Piel / Polipiel,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-053,Sofá Noche,hueco,,Tela / Lino,0.903,Terciopelo / Borreguito,0.078,0.852,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-054,Sofá Arena,conocido,Tela / Lino,Tela / Lino,0.985,Terciopelo / Borreguito,0.015,0.984,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-055,Sofá Atlas,hueco,,Tela / Lino,0.92,Terciopelo / Borreguito,0.077,0.916,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SOF-056,Sofá Mimo,hueco,,Tela / Lino,0.656,Terciopelo / Borreguito,0.326,0.645,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-057,Lámpara Gota,hueco,,Cristal / Espejo,0.451,Metal,0.238,0.348,Cristal / Espejo,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-058,Lámpara Grúa,conocido,Metal,Metal,0.994,Papel / Lienzo,0.002,0.984,Metal,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-059,Lámpara Seta,hueco,,Cristal / Espejo,0.808,Cerámica,0.122,0.224,Cera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-APL-060,Aplique Halo,hueco,,Metal,0.996,Cristal / Espejo,0.003,0.993,Metal,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-061,Lámpara Cesta,conocido,Mimbre / Ratán / Yute,Mimbre / Ratán / Yute,0.998,Madera,0.002,0.985,Mimbre / Ratán / Yute,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-FLE-062,Flexo Cobre,hueco,,Madera,0.817,Metal,0.183,0.156,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-GUI-063,Guirnalda Verbena,hueco,,Cristal / Espejo,0.867,Papel / Lienzo,0.071,0.716,Cristal / Espejo,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAM-064,Lámpara Tierra,hueco,,Tela / Lino,0.843,Cerámica,0.13,0.776,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CAM-065,Cama Pino,conocido,Madera,Tela / Lino,0.963,Terciopelo / Borreguito,0.027,0.956,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MES-066,Mesita Alba,hueco,,Madera,0.708,Cristal / Espejo,0.247,0.566,Madera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ARM-067,Armario Nieve,hueco,,Madera,0.811,Metal,0.179,0.235,Papel / Lienzo,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CAB-068,Cabecero Sol,conocido,Mimbre / Ratán / Yute,Mimbre / Ratán / Yute,0.955,Tela / Lino,0.039,0.939,Mimbre / Ratán / Yute,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CUN-069,Cuna Luna,conocido,Madera,Madera,0.581,Mimbre / Ratán / Yute,0.412,0.069,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-SAB-070,Sábanas Lino,conocido,Tela / Lino,Tela / Lino,0.992,Mimbre / Ratán / Yute,0.004,0.983,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-PER-071,Perchero Árbol,conocido,Madera,Madera,0.975,Metal,0.021,0.38,Mármol,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MAN-072,Manta Miel,conocido,Lana,Lana,0.725,Terciopelo / Borreguito,0.245,0.725,Lana,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-MAC-073,Maceta Selva,conocido,Cerámica,Cerámica,0.761,Metal,0.109,0.466,Cerámica,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-REL-074,Reloj Tiempo,hueco,,Metal,0.558,Cristal / Espejo,0.399,0.274,Piel / Polipiel,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-VEL-075,Vela Ámbar,conocido,Cera,Cera,1.0,Madera,0.0,0.999,Cera,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-LAN-076,Lámina Tarde,conocido,Papel / Lienzo,Papel / Lienzo,1.0,Madera,0.0,0.948,Papel / Lienzo,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-CES-077,Cesta Nido,conocido,Mimbre / Ratán / Yute,Mimbre / Ratán / Yute,0.998,Cuerda trenzada,0.002,0.996,Mimbre / Ratán / Yute,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ESP-078,Espejo Aro,conocido,Cristal / Espejo,Cristal / Espejo,1.0,Madera,0.0,0.413,Papel / Lienzo,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-ALF-079,Alfombra Bereber,conocido,Lana,Tela / Lino,0.749,Piel / Polipiel,0.095,0.731,Tela / Lino,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+FUR-JAR-080,Jarrón Terracota,conocido,Cerámica,Cerámica,0.999,Cristal / Espejo,0.001,0.997,Cerámica,laion/CLIP-ViT-L-14-laion2B-s32B-b82K
