@@ -6,6 +6,7 @@ OpenAI-compatible provider understands (Gemini, Claude, Hugging Face, Ollama...)
 from concurrent.futures import ThreadPoolExecutor
 from abc import ABC, abstractmethod
 from typing import Any, Dict, List, Optional
+from text_utils import normalize
 
 from vector_store import SearchResults, VectorStore
 
@@ -78,6 +79,8 @@ class ProductSearchTool(Tool):
         self.live_client = live_client  # cliente de FullStack; None = solo seed
         self.last_sources: List[str] = []
         self.categories = vector_store.get_categories()
+        data = vector_store.products.get(include=["metadatas"])
+        self.product_names = [normalize(m["name"]) for m in data.get("metadatas") or []]
 
     def get_tool_definition(self) -> Dict[str, Any]:
         category_param: Dict[str, Any] = {
@@ -230,6 +233,9 @@ class ProductSearchTool(Tool):
 
         if sort_by_price not in (None, "asc", "desc"):
             sort_by_price = None
+
+        if in_stock_only and any(name in normalize(query) for name in self.product_names):
+            in_stock_only = False
         
         # 4. Busca
         results = self.store.search_products(
