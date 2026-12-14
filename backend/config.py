@@ -26,6 +26,7 @@ class Config:
     LLM_TEMPERATURE: float = float(os.getenv("LLM_TEMPERATURE", "0"))
     LLM_MAX_TOKENS: int = int(os.getenv("LLM_MAX_TOKENS", "800"))
     LLM_TIMEOUT_SECONDS: float = float(os.getenv("LLM_TIMEOUT_SECONDS", "30"))
+    LLM_EXTRA_BODY: str = os.getenv("LLM_EXTRA_BODY", "")
     MAX_TOOL_ROUNDS: int = int(os.getenv("MAX_TOOL_ROUNDS", "2"))
     MAX_SORT_CANDIDATES: int = int(os.getenv("MAX_SORT_CANDIDATES", "50"))
     # --- Embeddings (multilingual: the customers write in Spanish) ---
