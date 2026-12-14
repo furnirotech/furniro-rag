@@ -260,7 +260,12 @@ class VectorStore:
         wanted = limit or self.max_product_results
         # ask for one more than we show, to know if there are more
         results = self._query(self.products, query, where, wanted + 1)
-        if self.max_distance > 0 and not results.error:
+        # The threshold only discards unrelated searches (e.g. "un coche"). With a
+        # category or a range (price, size, weight) the filters already narrow it.
+        filtered = bool(category) or any(
+            x is not None for pair in ranges.values() for x in pair
+        )
+        if self.max_distance > 0 and not filtered and not results.error:
             results = results.keep_closer_than(self.max_distance)
         return results.cut(wanted)
 
