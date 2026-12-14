@@ -56,8 +56,8 @@ class Product(BaseModel):
         medidas = [
             f"{_num(valor)} cm de {nombre}"
             for valor, nombre in (
-                (self.largo_cm, "ancho"),
-                (self.ancho_cm, "fondo"),
+                (self.largo_cm, "largo"),
+                (self.ancho_cm, "ancho (profundidad)"),
                 (self.alto_cm, "alto"),
             )
             if valor is not None
