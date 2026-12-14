@@ -79,8 +79,14 @@ class ProductSearchTool(Tool):
         self.live_client = live_client  # cliente de FullStack; None = solo seed
         self.last_sources: List[str] = []
         self.categories = vector_store.get_categories()
-        data = vector_store.products.get(include=["metadatas"])
-        self.product_names = [normalize(m["name"]) for m in data.get("metadatas") or []]
+        self.product_names: List[str] = []
+
+    def _names(self) -> List[str]:
+        """Nombres normalizados del catálogo; se cargan la primera vez que hacen falta."""
+        if not self.product_names:
+            data = self.store.products.get(include=["metadatas"])
+            self.product_names = [normalize(m["name"]) for m in data.get("metadatas") or []]
+        return self.product_names    
 
     def get_tool_definition(self) -> Dict[str, Any]:
         category_param: Dict[str, Any] = {
@@ -234,8 +240,9 @@ class ProductSearchTool(Tool):
         if sort_by_price not in (None, "asc", "desc"):
             sort_by_price = None
 
-        if in_stock_only and any(name in normalize(query) for name in self.product_names):
+        if any(name in normalize(query) for name in self._names()):
             in_stock_only = False
+            category = None
         
         # 4. Busca
         results = self.store.search_products(
