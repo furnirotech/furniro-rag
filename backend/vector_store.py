@@ -228,7 +228,9 @@ class VectorStore:
         if category:
             # Chroma filters are exact: the model may send "sofás" when the
             # index stores "Sofás", so resolve against real categories first.
-            filters.append({"category": self._resolve_category(category) or category})
+            category = self._resolve_category(category) if category else None
+        if category:
+            filters.append({"category": category})
         if only_active:
             filters.append({"status": "ACTIVE"})
         if material:
@@ -258,17 +260,13 @@ class VectorStore:
         elif filters:
             where = {"$and": filters}
         wanted = limit or self.max_product_results
-
-        wanted = limit or self.max_product_results
         n = self.max_sort_candidates if sort_by_price else wanted + 1
         results = self._query(self.products, query, where, n)
         # The threshold only discards unrelated searches; a category or range already narrows it.
         filtered = bool(category) or any(
             x is not None for pair in ranges.values() for x in pair
         )
-        if self.max_distance > 0 and not filtered and not results.error:
-            results = results.keep_closer_than(self.max_distance)
-        if sort_by_price and not results.error:
+        if self.max_distance > 0 and not filtered and not sort_by_price and not results.error:
             results = results.keep_closer_than(self.max_distance)
         if sort_by_price and not results.error:
             orden = sorted(
