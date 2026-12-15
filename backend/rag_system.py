@@ -1,6 +1,7 @@
 import re  # para greeting con regex
 from typing import Dict, List, Optional, Tuple
 
+import json
 import embeddings
 from ai_generator import AIGenerator
 from catalog import (
@@ -8,6 +9,7 @@ from catalog import (
     load_enrichment,
     load_policy_chunks,
     load_products_from_seed,
+    
 )
 
 from fullstack_client import FullStackClient
@@ -38,7 +40,7 @@ class RAGSystem:
             config.MAX_RESULTS,
             embedding_signature=embeddings.embedding_signature(config),
             max_distance=config.MAX_DISTANCE,
-            max_product_results=config.MAX_PRODUCT_RESULTS,
+            max_sort_candidates=config.MAX_SORT_CANDIDATES,
         )
         self.ai_generator = AIGenerator(
             api_key=config.LLM_API_KEY,
@@ -47,6 +49,7 @@ class RAGSystem:
             temperature=config.LLM_TEMPERATURE,
             max_tokens=config.LLM_MAX_TOKENS,
             timeout=config.LLM_TIMEOUT_SECONDS,
+            extra_body=json.loads(config.LLM_EXTRA_BODY) if config.LLM_EXTRA_BODY else None,
             max_tool_rounds=config.MAX_TOOL_ROUNDS,
             client=llm_client,
         )
