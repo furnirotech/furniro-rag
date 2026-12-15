@@ -67,14 +67,14 @@ def test_documento_incluye_materiales_colores_y_medidas():
     texto = p.to_document()
     assert "Materiales: madera, tela." in texto
     assert "Colores: blanco." in texto
-    assert "Medidas: 45 cm de ancho, 52 cm de fondo, 88 cm de alto." in texto
+    assert "Medidas: 45 cm de largo, 52 cm de ancho (profundidad), 88 cm de alto." in texto
 
 
 def test_documento_con_medidas_parciales_y_peso():
     p = Product(**BASE, largo_cm=45, peso_kg=4.5)
     texto = p.to_document()
-    assert "Medidas: 45 cm de ancho." in texto
-    assert "fondo" not in texto
+    assert "Medidas: 45 cm de largo." in texto
+    assert "profundidad" not in texto
     assert "Peso: 4,5 kg." in texto
     assert "None" not in texto
 

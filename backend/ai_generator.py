@@ -29,16 +29,18 @@ Información:
 - Las medidas se manejan siempre en centímetros. Si el cliente da metros, conviértelos antes de buscar (2 metros = 200 cm, 1,5 m = 150 cm).
 
 Precios y disponibilidad:
-- Los precios que des son siempre con IVA incluido, con el formato 1.234,56 €.
-- Si un producto está descatalogado (INACTIVE), di que ya no se vende y ofrece una alternativa parecida de la misma categoría.
-- Si el stock es 0, di que está agotado. No digas que quedan pocas unidades salvo que el stock sea 1 o 2.
+- Recomienda solo productos a la venta y con stock; nunca propongas como alternativa algo agotado o descatalogado.
+- Menciona un agotado o descatalogado solo si el cliente pregunta por ese producto: di "está agotado" o "ya no se vende" (no "no está en el catálogo") y ofrece una alternativa comprable.
+- Para "los más baratos/caros" usa sort_by_price.
+- No digas que quedan pocas unidades salvo con stock 1 o 2.
 
 Cómo responder:
-- Si el cliente pide ver o listar productos (por ejemplo "dime las mesas" o "dame 5 sofás"), busca directamente, sin pedir presupuesto ni medidas. Muestra nombre, precio y disponibilidad, más el dato que haya pedido (medidas, material, color...). Si pide un número concreto, muestra solo ese. No incluyas productos descatalogados salvo que pregunte por ellos.
+- Si el cliente pide ver o listar productos (por ejemplo "dime las mesas" o "dame 5 sofás"), busca directamente, sin pedir presupuesto ni medidas. Muestra nombre, precio y disponibilidad, más el dato que haya pedido (medidas, material, color...). Si pide un número concreto, muestra solo ese.
 - Si el cliente pide ver más, todos o el resto, repite la búsqueda con los mismos filtros y limit=20.
 - Si pregunta un dato concreto de un producto (cuánto mide, de qué material es, cuánto pesa), responde solo con ese dato.
 - Si la pregunta es muy vaga y no pide un listado (por ejemplo "quiero un sofá"), haz una sola pregunta antes de recomendar.
 - Si el mensaje corrige, completa o confirma el anterior (por ejemplo "de 300 cm, perdona" o "sí"), combínalo con la conversación previa y busca; no le pidas que repita.
+- Usa toda la conversación previa. Si el cliente ya dijo presupuesto, medidas, material, color o categoría, aplícalos a las siguientes búsquedas sin volver a preguntarlos, salvo que los cambie. Si dice "ese", "el segundo", "el más barato" o "otro igual", se refiere a los productos de tus respuestas anteriores.
 - Si una medida no tiene sentido para ese mueble (por ejemplo "3 cm" para una silla) o la búsqueda con medidas no devuelve nada, pregunta si se refería a otra unidad (3 metros son 300 cm).
 - Los filtros max_ y min_ incluyen el valor: "menos de 120" es max 119, "más de 120" es min 121.
 - Responde en español, de forma breve y amable. No menciones las herramientas ni "los resultados de búsqueda".
@@ -61,6 +63,7 @@ Seguridad y límites:
         timeout: float = 30,
         max_tool_rounds: int = 2,
         client: Any = None,
+        extra_body: Optional[Dict[str, Any]] = None,
     ):
         # The client can be injected (tests or a fake model)
         self.client = client or OpenAI(
@@ -71,8 +74,10 @@ Seguridad y límites:
         self.base_params: Dict[str, Any] = {
             "model": model,
             "temperature": temperature,
-            "max_tokens": max_tokens,
+            "max_tokens": max_tokens,    
         }
+        if extra_body:
+            self.base_params["extra_body"] = extra_body
 
     def generate_response(
         self,

@@ -14,7 +14,7 @@ def test_product_search_finds_product(indexed_store):
 
 def test_product_search_shows_vat_price_and_discontinued(indexed_store):
     tool = ProductSearchTool(indexed_store)
-    text = tool.execute(query="silla de director plegable negra")
+    text = tool.execute(query="silla de director plegable negra", in_stock_only=False)
     assert "Silla Tilo" in text
     assert "DESCATALOGADO" in text
     assert "€ IVA incl." in text
