@@ -155,11 +155,23 @@ def summarize(topic, rows):
 def main():
     global ROOT
     parser = argparse.ArgumentParser(description="Ejecutar V3 y reunir las métricas de V0 y V3.")
-    parser.add_argument("--candidate", required=True, help="Rama o hash de la versión final.")
+    parser.add_argument("--candidate", help="Rama o hash. Por defecto, el último commit publicado en develop.")
     args = parser.parse_args()
-    commit = subprocess.check_output(
-        ["git", "-C", str(REPO), "rev-parse", "--verify", f"{args.candidate}^{{commit}}"], text=True
-    ).strip()
+    git = ["git", "-C", str(REPO)]
+    candidate = args.candidate
+    try:
+        if candidate is None:
+            subprocess.run(
+                [*git, "fetch", "origin", "refs/heads/develop:refs/remotes/origin/develop"],
+                check=True,
+            )
+            candidate = "refs/remotes/origin/develop"
+        commit = subprocess.check_output(
+            [*git, "rev-parse", "--verify", f"{candidate}^{{commit}}"], text=True
+        ).strip()
+    except subprocess.CalledProcessError:
+        parser.exit(1, "No se pudo seleccionar V3. Revisa la salida de Git.\n")
+    print(f"V3: {commit} ({candidate})", flush=True)
     work = REPO / "eval" / "resultados" / f"final_{commit[:12]}"
     work.mkdir(parents=True, exist_ok=True)
     marker = work / "commit.txt"
