@@ -84,6 +84,7 @@ class VectorStore:
         embedding_signature: str = "",
         max_distance: float = 0,
         max_product_results: int = 5,
+        max_sort_candidates: int = 50,
     ):
         """`embedding_signature` (provider:model) is stored with each collection:
         if it changes, the old vectors are useless and the collection is rebuilt."""
@@ -98,7 +99,8 @@ class VectorStore:
         self.products = self._create_collection(self.PRODUCTS)
         self.policies = self._create_collection(self.POLICIES)
         self.max_product_results = max_product_results
-
+        self.max_sort_candidates = max_sort_candidates
+        
     def _create_collection(self, name: str):
         """Create or get a ChromaDB collection (cosine distance).
 
@@ -219,13 +221,16 @@ class VectorStore:
         max_peso_kg: Optional[float] = None,
         min_precio: Optional[float] = None,
         max_precio: Optional[float] = None,
+        sort_by_price: Optional[str] = None,
     ) -> SearchResults:
         """Semantic search over products, with optional metadata filters."""
         filters: List[Dict[str, Any]] = []
         if category:
             # Chroma filters are exact: the model may send "sofás" when the
             # index stores "Sofás", so resolve against real categories first.
-            filters.append({"category": self._resolve_category(category) or category})
+            category = self._resolve_category(category) if category else None
+        if category:
+            filters.append({"category": category})
         if only_active:
             filters.append({"status": "ACTIVE"})
         if material:
@@ -234,7 +239,7 @@ class VectorStore:
             filters.append({f"color_{normalize(color)}": True})
         if in_stock_only:
             filters.append({"stock": {"$gt": 0}})
-
+            filters.append({"status": "ACTIVE"})
         ranges = {
             "price_eur": (min_precio, max_precio),
             "largo_cm": (min_largo_cm, max_largo_cm),
@@ -255,10 +260,25 @@ class VectorStore:
         elif filters:
             where = {"$and": filters}
         wanted = limit or self.max_product_results
-        # ask for one more than we show, to know if there are more
-        results = self._query(self.products, query, where, wanted + 1)
-        if self.max_distance > 0 and not results.error:
+        n = self.max_sort_candidates if sort_by_price else wanted + 1
+        results = self._query(self.products, query, where, n)
+        # The threshold only discards unrelated searches; a category or range already narrows it.
+        filtered = bool(category) or any(
+            x is not None for pair in ranges.values() for x in pair
+        )
+        if self.max_distance > 0 and not filtered and not sort_by_price and not results.error:
             results = results.keep_closer_than(self.max_distance)
+        if sort_by_price and not results.error:
+            orden = sorted(
+                range(len(results.documents)),
+                key=lambda i: results.metadata[i]["price_eur"],
+                reverse=(sort_by_price == "desc"),
+            )
+            results = SearchResults(
+                documents=[results.documents[i] for i in orden],
+                metadata=[results.metadata[i] for i in orden],
+                distances=[results.distances[i] for i in orden],
+            )
         return results.cut(wanted)
 
     def search_policies(self, query: str, limit: Optional[int] = None) -> SearchResults:

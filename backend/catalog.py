@@ -178,6 +178,15 @@ def _parts(raw: Optional[str]) -> List[str]:
                 result.append(item)
     return result
 
+def _components(raw: Optional[str]) -> Optional[Dict[str, Any]]:
+    """'{"sillón": {"unidades": 2, "largo_cm": 80, ...}}' -> dict · vacío o roto -> None"""
+    if not raw or not raw.strip():
+        return None
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        return None
+    return data if isinstance(data, dict) else None
 
 def load_enrichment(csv_path: str) -> Dict[str, Dict[str, Any]]:
     """Lee el CSV de Datos y devuelve {id_producto: {campo: valor}}."""
@@ -202,6 +211,7 @@ def load_enrichment(csv_path: str) -> Dict[str, Dict[str, Any]]:
                 "colores": _parts(row.get("colores")),
                 "montaje": _yes_no(row.get("montaje")),
                 "plazas": int(plazas) if plazas is not None else None,
+                "componentes": _components(row.get("componentes")),
             }
     return enrichment
 

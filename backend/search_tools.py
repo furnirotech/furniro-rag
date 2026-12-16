@@ -6,6 +6,7 @@ OpenAI-compatible provider understands (Gemini, Claude, Hugging Face, Ollama...)
 from concurrent.futures import ThreadPoolExecutor
 from abc import ABC, abstractmethod
 from typing import Any, Dict, List, Optional
+from text_utils import normalize
 
 from vector_store import SearchResults, VectorStore
 
@@ -78,6 +79,33 @@ class ProductSearchTool(Tool):
         self.live_client = live_client  # cliente de FullStack; None = solo seed
         self.last_sources: List[str] = []
         self.categories = vector_store.get_categories()
+        self.product_names: List[str] = []
+
+    def _names(self) -> List[str]:
+        """Nombres normalizados del catálogo; se cargan la primera vez que hacen falta."""
+        if not self.product_names:
+            data = self.store.products.get(include=["metadatas"])
+            self.product_names = [normalize(m["name"]) for m in data.get("metadatas") or []]
+        return self.product_names   
+
+    def _alternatives(self, results: SearchResults, query: str) -> str:
+        """Si el producto nombrado no se puede comprar, busca 3 parecidos que sí."""
+        q = normalize(query)
+        for doc, meta in zip(results.documents, results.metadata):
+            if normalize(meta["name"]) not in q:
+                continue
+            if meta.get("status") == "ACTIVE" and int(meta.get("stock", 0)) > 0:
+                return ""
+            alt = self.store.search_products(
+                query=doc, category=meta["category"], in_stock_only=True, limit=3
+            )
+            if alt.error or alt.is_empty():
+                return ""
+            return (
+                "\n\nALTERNATIVAS A LA VENTA (propón estas al cliente sin preguntarle antes):\n"
+                + self._format_results(alt)
+            )
+        return "" 
 
     def get_tool_definition(self) -> Dict[str, Any]:
         category_param: Dict[str, Any] = {
@@ -114,6 +142,7 @@ class ProductSearchTool(Tool):
                     "nombre un color, aunque también lo incluyas en query (opcional)"
                 ),
             },
+
             "only_active": {
                 "type": "boolean",
                 "description": (
@@ -125,11 +154,12 @@ class ProductSearchTool(Tool):
             "in_stock_only": {
                 "type": "boolean",
                 "description": (
-                    "true para mostrar solo productos con unidades disponibles. "
-                    "Úsalo si el cliente dice 'en stock', 'disponible' o 'que haya' "
-                    "(opcional)"
+                    "Por defecto true: solo productos con unidades disponibles. "
+                    "Ponlo a false únicamente si el cliente pregunta por un producto "
+                    "concreto por su nombre o pide ver también los agotados (opcional)"
                 ),
             },
+
             "limit": {
                 "type": "integer",
                 "description": (
@@ -138,6 +168,16 @@ class ProductSearchTool(Tool):
                     "No lo uses para devolver menos de 5 (opcional)."
                 ),
             },
+
+            "sort_by_price": {
+                "type": "string",
+                "enum": ["asc", "desc"],
+                "description": (
+                    "Ordena por precio: 'asc' si el cliente pide los más baratos, "
+                    "'desc' si pide los más caros (opcional)"
+                ),
+            },
+
         }
         properties.update({
             name: {"type": "number", "description": f"{desc} (opcional)"}
@@ -178,7 +218,7 @@ class ProductSearchTool(Tool):
     material: Optional[str] = None,
     color: Optional[str] = None,
     only_active: bool = False,
-    in_stock_only: bool = False,
+    in_stock_only: bool = True,
     limit: Optional[int] = None,
     max_largo_cm: Optional[float] = None,
     min_largo_cm: Optional[float] = None,
@@ -190,7 +230,8 @@ class ProductSearchTool(Tool):
     max_peso_kg: Optional[float] = None,
     min_precio: Optional[float] = None,
     max_precio: Optional[float] = None,
-) -> str:
+    sort_by_price: Optional[str] = None,
+    ) -> str:
         # 1. Agrupa los filtros numéricos que el modelo ha rellenado
         numeric = {k: v for k, v in {
             "min_precio": min_precio, "max_precio": max_precio,
@@ -215,6 +256,14 @@ class ProductSearchTool(Tool):
             if low is not None and high is not None and low > high:
                 return f"El mínimo de {base} no puede ser mayor que el máximo."
 
+        if sort_by_price not in (None, "asc", "desc"):
+            sort_by_price = None
+
+        named = any(name in normalize(query) for name in self._names())
+        if named:
+            in_stock_only = False
+            category = None
+        
         # 4. Busca
         results = self.store.search_products(
             query=query,
@@ -224,6 +273,7 @@ class ProductSearchTool(Tool):
             only_active=only_active,
             in_stock_only=in_stock_only,
             limit=limit,
+            sort_by_price=sort_by_price,
             **numeric,
         )
 
@@ -237,7 +287,10 @@ class ProductSearchTool(Tool):
                     "dato no se incluyen). No afirmes que no existen."
                 )
             return "No se han encontrado productos para esa búsqueda."
-        return self._format_results(results)
+        text = self._format_results(results)
+        if named:
+            text += self._alternatives(results, query)
+        return text
     
 
     def _live_data(self, metadata):
