@@ -14,6 +14,9 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 from typing import Any, Dict, List, Optional, Set
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,7 +32,6 @@ QUESTIONS_PATH = ROOT / "eval" / "preguntas_eval.json"
 RESULTS_DIR = ROOT / "eval" / "revisiones"
 
 CHECK_KEYS = ("responde", "correcta", "fiel", "adecuada")
-JUDGE_MAX_TOKENS = 400
 JUDGE_ATTEMPTS = 3
 
 JUDGE_SYSTEM_PROMPT = """Eres un evaluador objetivo (LLM juez) del asistente de
@@ -86,10 +88,46 @@ class LLMJudge:
         client: Any = None,
     ):
         # The client can be injected (tests or a fake model)
-        self.client = client or OpenAI(
-            api_key=api_key or "missing-key", base_url=base_url
-        )
+        self.replicate = client is None and urlsplit(base_url or "").hostname == "api.replicate.com"
+        self.api_key = api_key
+        self.client = client
+        if not self.replicate and self.client is None:
+            self.client = OpenAI(api_key=api_key or "missing-key", base_url=base_url)
         self.model = model
+        self.max_tokens = int(os.getenv("JUDGE_MAX_TOKENS", "1024"))
+
+    def _replicate_text(self, user_content: str) -> str:
+        if not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+", self.model):
+            raise ValueError("JUDGE_MODEL debe tener el formato propietario/modelo.")
+        url = f"https://api.replicate.com/v1/models/{self.model}/predictions"
+        payload = json.dumps({"input": {
+            "prompt": f"{JUDGE_SYSTEM_PROMPT}\n\n{user_content}",
+            "max_tokens": self.max_tokens,
+            "temperature": 0,
+        }}).encode("utf-8")
+        headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
+        request = Request(url, data=payload, headers={**headers, "Prefer": "wait=30"})
+        deadline = time.monotonic() + 120
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("Replicate no terminó la predicción a tiempo.")
+            with urlopen(request, timeout=min(remaining, 40)) as response:
+                prediction = json.load(response)
+            status = prediction["status"]
+            if status == "succeeded":
+                output = prediction["output"]
+                return output if isinstance(output, str) else "".join(output)
+            if status not in {"starting", "processing"}:
+                raise RuntimeError(f"Predicción de Replicate: {status}")
+            prediction_id = prediction["id"]
+            if not re.fullmatch(r"[a-zA-Z0-9_-]+", prediction_id):
+                raise ValueError("ID de predicción inválido.")
+            time.sleep(2)
+            request = Request(
+                f"https://api.replicate.com/v1/predictions/{prediction_id}",
+                headers=headers,
+            )
 
     def grade(self, question: dict, answer: str, sources: List[str]) -> Dict[str, Any]:
         """Return the judgment dict for one answer, or an error placeholder."""
@@ -100,30 +138,46 @@ class LLMJudge:
             f"FUENTES RECUPERADAS:\n{chr(10).join(sources) or '(ninguna)'}\n\n"
             f"RESPUESTA DEL ASISTENTE:\n{answer}"
         )
-        for attempt in range(JUDGE_ATTEMPTS):
+        attempts = 1 if self.replicate else JUDGE_ATTEMPTS
+        reason = "El juez no devolvió un JSON válido con nota de 1 a 5."
+        for attempt in range(attempts):
             try:
-                response = self.client.chat.completions.create(
-                    model=self.model,
-                    temperature=0,
-                    max_tokens=JUDGE_MAX_TOKENS,
-                    messages=[
-                        {"role": "system", "content": JUDGE_SYSTEM_PROMPT},
-                        {"role": "user", "content": user_content},
-                    ],
-                )
-                judgment = parse_judgment(response.choices[0].message.content or "")
+                if self.replicate:
+                    text = self._replicate_text(user_content)
+                else:
+                    response = self.client.chat.completions.create(
+                        model=self.model,
+                        temperature=0,
+                        max_tokens=self.max_tokens,
+                        messages=[
+                            {"role": "system", "content": JUDGE_SYSTEM_PROMPT},
+                            {"role": "user", "content": user_content},
+                        ],
+                    )
+                    text = response.choices[0].message.content or ""
+                judgment = parse_judgment(text)
                 if judgment:
                     judgment["veredicto"] = verdict(judgment["puntuacion"])
                     return judgment
-            except Exception as e:
-                logger.warning(
-                    "judge attempt %d failed for %s: %s", attempt + 1, question["id"], e
-                )
-            time.sleep(2)
+                finish = None if self.replicate else getattr(response.choices[0], "finish_reason", None)
+                if finish == "length":
+                    reason = "Salida truncada por el límite de tokens."
+                elif not text.strip():
+                    reason = "El proveedor devolvió una respuesta vacía."
+                else:
+                    reason = "El juez no devolvió un JSON válido con nota de 1 a 5."
+            except Exception as error:
+                status = error.code if isinstance(error, HTTPError) else getattr(error, "status_code", None)
+                reason = f"HTTP {status}" if status is not None else f"Error del proveedor: {type(error).__name__}"
+                if status in {400, 401, 402, 403, 404, 429}:
+                    break
+            logger.warning("%s, intento %d: %s", question["id"], attempt + 1, reason)
+            if attempt + 1 < attempts:
+                time.sleep(2)
         return {
             **{key: None for key in CHECK_KEYS},
             "puntuacion": 0,
-            "razon": "el juez no devolvió un JSON válido",
+            "razon": reason,
             "veredicto": "ERROR",
         }
 
@@ -147,21 +201,24 @@ def expected_criteria(question: dict) -> str:
 
 def parse_judgment(text: str) -> Optional[Dict[str, Any]]:
     """Parse the judge output even if it comes wrapped in prose or fences."""
-    match = re.search(r"\{.*\}", text, re.DOTALL)
-    if not match:
-        return None
-    try:
-        data = json.loads(match.group(0))
-    except json.JSONDecodeError:
-        return None
-    score = data.get("puntuacion")
-    if not isinstance(score, int) or not 1 <= score <= 5:
-        return None
-    return {
-        **{key: bool(data.get(key)) for key in CHECK_KEYS},
-        "puntuacion": score,
-        "razon": str(data.get("razon", "")),
-    }
+    decoder = json.JSONDecoder()
+    for match in re.finditer(r"\{", text):
+        try:
+            data, _ = decoder.raw_decode(text[match.start():])
+        except json.JSONDecodeError:
+            continue
+        score = data.get("puntuacion")
+        if isinstance(score, str) and score in {"1", "2", "3", "4", "5"}:
+            score = int(score)
+        if type(score) is not int or not 1 <= score <= 5:
+            continue
+        return {
+            **{key: data.get(key) if isinstance(data.get(key), bool) else None
+               for key in CHECK_KEYS},
+            "puntuacion": score,
+            "razon": str(data.get("razon", "")),
+        }
+    return None
 
 
 def verdict(score: int) -> str:
@@ -246,6 +303,22 @@ def summarize(rows: list, judge_model: str) -> None:
         print(f"\nAtención: {errors} juicios fallidos (veredicto ERROR)")
 
 
+REVIEW_FIELDS = (
+    "id", "pregunta", "respuesta_generada", "respuesta_correcta",
+    "puntuacion_juez", "juicio_respuesta", "juicio_respuesta_juez", "razon_juez",
+)
+JUDGE_FIELDS = ("puntuacion_juez", "juicio_respuesta_juez", "razon_juez")
+
+
+def write_review(path: Path, rows: list) -> None:
+    temporary = path.with_suffix(".tmp")
+    with temporary.open("w", newline="", encoding="utf-8-sig") as stream:
+        writer = csv.DictWriter(stream, fieldnames=REVIEW_FIELDS, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+    temporary.replace(path)
+
+
 def save_results(rows: list) -> Path:
     RESULTS_DIR.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
@@ -268,7 +341,7 @@ def latest_review() -> Path:
     return max(candidates)[2]
 
 
-def grade_csv(path: Path, questions: list, judge: LLMJudge, limit: int, ids: Set[str]):
+def grade_csv(path: Path, questions: list, judge: LLMJudge, limit: int, ids: Set[str], retry_errors: bool = False, checkpoint: Optional[Path] = None, resume: bool = False):
     criteria = {q["id"]: q for q in questions}
     with path.open(encoding="utf-8-sig", newline="") as stream:
         header = stream.readline()
@@ -278,15 +351,38 @@ def grade_csv(path: Path, questions: list, judge: LLMJudge, limit: int, ids: Set
         missing = required.difference(reader.fieldnames or [])
         if missing:
             raise ValueError(f"Faltan columnas en {path.name}: {sorted(missing)}")
-        rows = [r for r in reader if not ids or r["id"] in ids]
+        if retry_errors and "veredicto_juez" not in (reader.fieldnames or []):
+            raise ValueError("--retry-errors requiere un judge_*.csv con veredicto_juez.")
+        rows = [r for r in reader if checkpoint is not None or retry_errors or not ids or r["id"] in ids]
+    if resume:
+        with checkpoint.open(encoding="utf-8-sig", newline="") as stream:
+            previous = {row["id"]: row for row in csv.DictReader(stream)}
+        stable_fields = set(REVIEW_FIELDS) - set(JUDGE_FIELDS)
+        for row in rows:
+            saved = previous.get(row["id"])
+            if saved is None or any(saved.get(key, "") != row.get(key, "") for key in stable_fields):
+                raise ValueError(f"{row['id']} no coincide con el CSV de revisión. Usa el archivo original.")
+            row.update({key: saved[key] for key in JUDGE_FIELDS})
+        if len(previous) != len(rows):
+            raise ValueError("El CSV de revisión contiene un conjunto de IDs diferente.")
+    pending = [
+        row for row in rows
+        if (not retry_errors or row["veredicto_juez"] == "ERROR")
+        and (not resume or not row.get("puntuacion_juez"))
+        and (not ids or row["id"] in ids)
+    ]
     if limit:
-        rows = rows[:limit]
+        pending = pending[:limit]
+        if not retry_errors and checkpoint is None:
+            rows = pending
     for row in rows:
         question = criteria.get(row["id"])
         if question is None or question["pregunta"] != row["pregunta"]:
             raise ValueError(f"Pregunta distinta o desconocida: {row['id']}. Revisa la versión del dataset.")
-    for position, row in enumerate(rows, start=1):
-        print(f"[{position}/{len(rows)}] {row['id']}", flush=True)
+    if checkpoint is not None:
+        write_review(checkpoint, rows)
+    for position, row in enumerate(pending, start=1):
+        print(f"[{position}/{len(pending)}] {row['id']}", flush=True)
         if row.get("error_respuesta") or not row["respuesta_generada"].strip():
             score, label, reason = None, "SIN_RESPUESTA", "Consulta sin respuesta válida"
         else:
@@ -308,17 +404,28 @@ def grade_csv(path: Path, questions: list, judge: LLMJudge, limit: int, ids: Set
             correcta_juez=judge_binary,
             razon_juez=reason,
         )
+        if checkpoint is not None:
+            write_review(checkpoint, rows)
+        if label == "ERROR" and reason in {"HTTP 401", "HTTP 402", "HTTP 403", "HTTP 404", "HTTP 429"}:
+            print(f"Se pausa el lote por {reason}. Se conservan las notas anteriores.")
+            break
     return rows
 
 
-def main(limit: int = 0, ids: Optional[Set[str]] = None, input_csv: Optional[Path] = None, generate: bool = False) -> list:
+def main(limit: int = 0, ids: Optional[Set[str]] = None, input_csv: Optional[Path] = None, generate: bool = False, retry_errors: bool = False, resume_csv: Optional[Path] = None) -> list:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))["preguntas"]
+    if retry_errors and (generate or input_csv is None):
+        sys.exit("--retry-errors requiere --input-csv con un CSV del juez.")
     if not generate:
         input_csv = input_csv or latest_review()
         if not input_csv.is_file():
             sys.exit(f"CSV no encontrado: {input_csv}")
         print(f"CSV seleccionado: {input_csv}", flush=True)
+    if resume_csv is not None and (generate or retry_errors or not resume_csv.is_file()):
+        sys.exit("--resume-csv requiere un CSV de revisión existente en modo lectura de respuestas.")
+    if resume_csv is not None and resume_csv.resolve() == input_csv.resolve():
+        sys.exit("El CSV original y el de revisión deben ser archivos distintos.")
     judge_model = os.getenv("JUDGE_MODEL", config.LLM_MODEL)
     judge = LLMJudge(
         api_key=os.getenv("JUDGE_API_KEY") or config.LLM_API_KEY,
@@ -326,9 +433,14 @@ def main(limit: int = 0, ids: Optional[Set[str]] = None, input_csv: Optional[Pat
         base_url=os.getenv("JUDGE_BASE_URL") or config.LLM_BASE_URL,
     )
     if input_csv is not None:
-        rows = grade_csv(input_csv, questions, judge, limit, ids or set())
+        RESULTS_DIR.mkdir(exist_ok=True)
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        checkpoint = resume_csv or RESULTS_DIR / f"revision_{stamp}.csv"
+        print(f"CSV de revisión: {checkpoint}", flush=True)
+        rows = grade_csv(input_csv, questions, judge, limit, ids or set(),
+                         retry_errors, checkpoint, resume_csv is not None)
         comparable = [r for r in rows if (r.get("juicio_respuesta") or "").strip().lower()
-                      in {"correcto", "incorrecto"} and r["juicio_respuesta_juez"]]
+                      in {"correcto", "incorrecto"} and r.get("juicio_respuesta_juez")]
         differences = [r["id"] for r in comparable
                        if r["juicio_respuesta"].strip().lower() != r["juicio_respuesta_juez"]]
         print(f"Coincidencias: {len(comparable) - len(differences)}/{len(comparable)} filas comparables.")
@@ -337,7 +449,7 @@ def main(limit: int = 0, ids: Optional[Set[str]] = None, input_csv: Optional[Pat
         rows = evaluate(questions, build_rag_system(), judge, limit, ids or set())
         summarize(rows, judge_model)
     if rows:
-        print("CSV guardado:", save_results(rows))
+        print("CSV guardado:", checkpoint if input_csv is not None else save_results(rows))
     return rows
 
 
@@ -352,5 +464,7 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--generate", action="store_true", help="Generar respuestas nuevas")
     mode.add_argument("--input-csv", type=Path, help="Puntuar las respuestas guardadas del benchmark")
+    parser.add_argument("--retry-errors", action="store_true", help="Reintentar solo las filas ERROR de un CSV del juez")
+    parser.add_argument("--resume-csv", type=Path, help="Continuar un CSV de revisión sin repetir notas válidas")
     args = parser.parse_args()
-    main(args.limit, set(args.ids), args.input_csv, args.generate)
+    main(args.limit, set(args.ids), args.input_csv, args.generate, args.retry_errors, args.resume_csv)
