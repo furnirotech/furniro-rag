@@ -1,10 +1,10 @@
-﻿tema,preguntas,v0_con_texto,v0_vacias,v0_errores,v0_latencia_mediana_s,v0_revisadas_juez,v0_adecuadas_juez,v3_con_texto,v3_vacias,v3_errores,v3_latencia_mediana_s,v3_revisadas_juez,v3_adecuadas_juez
-Buscar un producto,10,10,0,0,2.41,2,0,8,2,0,3.18,2,0
-Medidas y espacio,10,7,3,0,2.75,2,0,8,2,0,4.49,2,1
-"Materiales, colores y uso",10,8,2,0,2.38,2,0,7,3,0,5.00,2,1
-"Presupuesto, disponibilidad y compra",10,9,1,0,2.19,2,0,7,2,1,2.03,2,2
-"Envío, entrega y montaje",10,8,2,0,2.11,2,2,9,1,0,1.29,2,1
-"Devoluciones, cancelaciones y cambios",10,4,6,0,1.82,2,1,10,0,0,2.23,2,2
-"Garantía, incidencias y atención al cliente",10,5,5,0,2.50,2,2,10,0,0,2.02,2,1
-"Privacidad, límites y preguntas poco concretas",10,10,0,0,1.85,2,2,10,0,0,1.27,2,1
-Total,80,61,19,0,2.28,16,7,69,10,1,2.35,16,9
+﻿tema,preguntas,v0_con_texto,v0_vacias,v0_errores,v0_latencia_mediana_s,v0_revisadas_juez,v0_adecuadas_juez,v1_con_texto,v1_vacias,v1_errores,v1_latencia_mediana_s,v1_revisadas_juez,v1_adecuadas_juez,v2_con_texto,v2_vacias,v2_errores,v2_latencia_mediana_s,v2_revisadas_juez,v2_adecuadas_juez,v3_con_texto,v3_vacias,v3_errores,v3_latencia_mediana_s,v3_revisadas_juez,v3_adecuadas_juez
+Buscar un producto,10,10,0,0,2.41,2,0,10,0,0,2.61,2,0,10,0,0,3.30,2,1,8,2,0,3.18,2,0
+Medidas y espacio,10,7,3,0,2.75,2,0,10,0,0,3.34,2,0,8,2,0,4.11,2,1,8,2,0,4.49,2,1
+"Materiales, colores y uso",10,8,2,0,2.38,2,0,9,1,0,2.79,2,0,7,3,0,2.95,2,0,7,3,0,5.00,2,1
+"Presupuesto, disponibilidad y compra",10,9,1,0,2.19,2,0,10,0,0,2.07,2,1,10,0,0,2.07,2,2,7,2,1,2.03,2,2
+"Envío, entrega y montaje",10,8,2,0,2.11,2,2,10,0,0,2.26,2,2,9,1,0,1.82,2,2,9,1,0,1.29,2,1
+"Devoluciones, cancelaciones y cambios",10,4,6,0,1.82,2,1,10,0,0,2.13,2,2,10,0,0,3.40,2,2,10,0,0,2.23,2,2
+"Garantía, incidencias y atención al cliente",10,5,5,0,2.50,2,2,10,0,0,2.51,2,2,10,0,0,2.21,2,1,10,0,0,2.02,2,1
+"Privacidad, límites y preguntas poco concretas",10,10,0,0,1.85,2,2,9,1,0,3.31,2,2,10,0,0,1.77,2,1,10,0,0,1.27,2,1
+Total,80,61,19,0,2.28,16,7,78,2,0,2.43,16,9,74,6,0,2.66,16,10,69,10,1,2.35,16,9
