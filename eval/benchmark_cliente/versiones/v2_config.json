@@ -1,0 +1,21 @@
+{
+  "version": "v2",
+  "commit": "ed8c4c15a4089e1f047c22830066b657a417ba1aec6601df5d56d3be7f64c776",
+  "modo": "real",
+  "modelo": "openai/gpt-oss-20b",
+  "proveedor_llm": "openrouter.ai",
+  "embeddings": "gemini-embedding-001",
+  "configuracion": {
+    "LLM_TEMPERATURE": "0",
+    "LLM_MAX_TOKENS": "800",
+    "MAX_TOOL_ROUNDS": "2",
+    "MAX_RESULTS": "5",
+    "MAX_PRODUCT_RESULTS": "5",
+    "POLICY_CHUNK_SIZE": "800",
+    "FULLSTACK_API_URL": ""
+  },
+  "indice": {
+    "products": 80,
+    "policy_chunks": 38
+  }
+}

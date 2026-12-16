@@ -19,6 +19,7 @@ class SearchResults:
     metadata: List[Dict[str, Any]]
     distances: List[float]
     error: Optional[str] = None
+    has_more: bool = False
 
     @classmethod
     def from_chroma(cls, chroma_results: Dict) -> "SearchResults":
@@ -44,6 +45,25 @@ class SearchResults:
         """Check if results are empty"""
         return len(self.documents) == 0
 
+    def keep_closer_than(self, max_distance: float) -> "SearchResults":
+        """Drop the results whose cosine distance is greater than `max_distance`."""
+        keep = [i for i, d in enumerate(self.distances) if d <= max_distance]
+        return SearchResults(
+            documents=[self.documents[i] for i in keep],
+            metadata=[self.metadata[i] for i in keep],
+            distances=[self.distances[i] for i in keep],
+        )
+
+    def cut(self, n: int) -> "SearchResults":
+        """Keep the first n results; has_more says whether there were more."""
+        return SearchResults(
+            documents=self.documents[:n],
+            metadata=self.metadata[:n],
+            distances=self.distances[:n],
+            error=self.error,
+            has_more=len(self.documents) > n,
+        )
+
 
 class VectorStore:
     """ChromaDB storage with two collections.
@@ -51,9 +71,6 @@ class VectorStore:
     - `products`: one document per product (Product.to_document()), with
       sku, name, category, price, stock and status as metadata.
     - `policies`: chunks of the policy / FAQ markdown files.
-
-    TODO (students): add filterable metadata (width_cm, material, colour...)
-    and use Chroma's operators ($lte, $gte, $and) in `search_products`.
     """
 
     PRODUCTS = "products"
@@ -65,10 +82,15 @@ class VectorStore:
         embedding_function,
         max_results: int = 5,
         embedding_signature: str = "",
+        max_distance: float = 0,
+        max_product_results: int = 5,
+        max_sort_candidates: int = 50,
     ):
         """`embedding_signature` (provider:model) is stored with each collection:
         if it changes, the old vectors are useless and the collection is rebuilt."""
         self.max_results = max_results
+        # Products farther than this (cosine distance) are not returned. 0 = off.
+        self.max_distance = max_distance
         self.embedding_function = embedding_function
         self.embedding_signature = embedding_signature
         self.client = chromadb.PersistentClient(
@@ -76,7 +98,9 @@ class VectorStore:
         )
         self.products = self._create_collection(self.PRODUCTS)
         self.policies = self._create_collection(self.POLICIES)
-
+        self.max_product_results = max_product_results
+        self.max_sort_candidates = max_sort_candidates
+        
     def _create_collection(self, name: str):
         """Create or get a ChromaDB collection (cosine distance).
 
@@ -132,16 +156,18 @@ class VectorStore:
             "status": p.status,
         }
         optional = {
-            "width_cm": p.width_cm,
-            "depth_cm": p.depth_cm,
-            "height_cm": p.height_cm,
-            "weight_kg": p.weight_kg,
-            "material": p.materials[0] if p.materials else None,
-            "color": p.colors[0] if p.colors else None,
+            "largo_cm": p.largo_cm,
+            "ancho_cm": p.ancho_cm,
+            "alto_cm": p.alto_cm,
+            "peso_kg": p.peso_kg,
         }
         for key, value in optional.items():
             if value is not None:
                 metadata[key] = value
+        for m in p.materiales:
+            metadata[f"material_{normalize(m)}"] = True
+        for c in p.colores:
+            metadata[f"color_{normalize(c)}"] = True
         return metadata
 
     def add_policy_chunks(self, chunks: List[PolicyChunk]):
@@ -174,43 +200,52 @@ class VectorStore:
 
     # ------------------------------------------------------------- reading ---
 
-    def search_products( #la llamada pasa a ser keyword-only
+    def search_products(
         self,
+        # la llamada pasa a ser keyword-only
         query: str,
         *,
         category: Optional[str] = None,
         material: Optional[str] = None,
         color: Optional[str] = None,
         only_active: bool = False,
+        in_stock_only: bool = False,
         limit: Optional[int] = None,
-        max_width_cm: Optional[float] = None,
-        min_width_cm: Optional[float] = None,
-        max_height_cm: Optional[float] = None,
-        min_height_cm: Optional[float] = None,
-        max_depth_cm: Optional[float] = None,
-        min_depth_cm: Optional[float] = None,
-        min_weight_kg: Optional[float] = None,
-        max_weight_kg: Optional[float] = None,
-        min_price: Optional[float] = None,
-        max_price: Optional[float] = None,
+        max_largo_cm: Optional[float] = None,
+        min_largo_cm: Optional[float] = None,
+        max_alto_cm: Optional[float] = None,
+        min_alto_cm: Optional[float] = None,
+        max_ancho_cm: Optional[float] = None,
+        min_ancho_cm: Optional[float] = None,
+        min_peso_kg: Optional[float] = None,
+        max_peso_kg: Optional[float] = None,
+        min_precio: Optional[float] = None,
+        max_precio: Optional[float] = None,
+        sort_by_price: Optional[str] = None,
     ) -> SearchResults:
         """Semantic search over products, with optional metadata filters."""
         filters: List[Dict[str, Any]] = []
+        if category:
+            # Chroma filters are exact: the model may send "sofás" when the
+            # index stores "Sofás", so resolve against real categories first.
+            category = self._resolve_category(category) if category else None
         if category:
             filters.append({"category": category})
         if only_active:
             filters.append({"status": "ACTIVE"})
         if material:
-            filters.append({"material": normalize(material)})
+            filters.append({f"material_{normalize(material)}": True})
         if color:
-            filters.append({"color": normalize(color)})
-
+            filters.append({f"color_{normalize(color)}": True})
+        if in_stock_only:
+            filters.append({"stock": {"$gt": 0}})
+            filters.append({"status": "ACTIVE"})
         ranges = {
-            "price_eur": (min_price, max_price),
-            "width_cm": (min_width_cm, max_width_cm),
-            "height_cm": (min_height_cm, max_height_cm),
-            "depth_cm": (min_depth_cm, max_depth_cm),
-            "weight_kg": (min_weight_kg, max_weight_kg),
+            "price_eur": (min_precio, max_precio),
+            "largo_cm": (min_largo_cm, max_largo_cm),
+            "alto_cm": (min_alto_cm, max_alto_cm),
+            "ancho_cm": (min_ancho_cm, max_ancho_cm),
+            "peso_kg": (min_peso_kg, max_peso_kg),
         }
 
         for key, (low, high) in ranges.items():
@@ -224,7 +259,27 @@ class VectorStore:
             where = filters[0]
         elif filters:
             where = {"$and": filters}
-        return self._query(self.products, query, where, limit)
+        wanted = limit or self.max_product_results
+        n = self.max_sort_candidates if sort_by_price else wanted + 1
+        results = self._query(self.products, query, where, n)
+        # The threshold only discards unrelated searches; a category or range already narrows it.
+        filtered = bool(category) or any(
+            x is not None for pair in ranges.values() for x in pair
+        )
+        if self.max_distance > 0 and not filtered and not sort_by_price and not results.error:
+            results = results.keep_closer_than(self.max_distance)
+        if sort_by_price and not results.error:
+            orden = sorted(
+                range(len(results.documents)),
+                key=lambda i: results.metadata[i]["price_eur"],
+                reverse=(sort_by_price == "desc"),
+            )
+            results = SearchResults(
+                documents=[results.documents[i] for i in orden],
+                metadata=[results.metadata[i] for i in orden],
+                distances=[results.distances[i] for i in orden],
+            )
+        return results.cut(wanted)
 
     def search_policies(self, query: str, limit: Optional[int] = None) -> SearchResults:
         """Semantic search over the policy / FAQ chunks."""
@@ -248,6 +303,14 @@ class VectorStore:
         """Distinct categories present in the index"""
         data = self.products.get(include=["metadatas"])
         return sorted({m["category"] for m in data.get("metadatas") or []})
+
+    def _resolve_category(self, category: str) -> Optional[str]:
+        """Map a category to its canonical form in the index (case-insensitive)."""
+        target = category.strip().casefold()
+        for known in self.get_categories():
+            if known.casefold() == target:
+                return known
+        return None
 
     def get_counts(self) -> Dict[str, int]:
         return {

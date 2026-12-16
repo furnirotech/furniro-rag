@@ -7,4 +7,4 @@ if [ ! -f ".env" ]; then
     exit 1
 fi
 
-cd backend && uv run uvicorn app:app --reload --port 8000
+cd backend && uv run uvicorn app:app --host 0.0.0.0 --port $PORT

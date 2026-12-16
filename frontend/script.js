@@ -1,269 +1,274 @@
-// API base URL - use relative path to work from any host
+// Furni · chat del asistente de Furniro.
+// API base URL - relative path, works from any host
 const API_URL = '/api';
+const AVATAR = 'furni.png';
 
 // Global state
 let currentSessionId = null;
 
 // DOM elements
-let chatMessages, chatInput, sendButton, totalCourses, courseTitles, newChatButton, themeToggle;
+let chatMessages, chatInput, sendButton, newChatButton, welcome;
 
-// Initialize
 document.addEventListener('DOMContentLoaded', () => {
-    // Get DOM elements after page loads
     chatMessages = document.getElementById('chatMessages');
     chatInput = document.getElementById('chatInput');
     sendButton = document.getElementById('sendButton');
-    totalCourses = document.getElementById('totalCourses');
-    courseTitles = document.getElementById('courseTitles');
     newChatButton = document.getElementById('newChatButton');
-    themeToggle = document.getElementById('themeToggle');
-    
+    welcome = document.getElementById('welcome');
+
     setupEventListeners();
-    initializeTheme();
-    createNewSession();
-    loadCourseStats();
+    chatInput.focus();
 });
 
-// Event Listeners
 function setupEventListeners() {
-    // Chat functionality
-    sendButton.addEventListener('click', sendMessage);
-    chatInput.addEventListener('keypress', (e) => {
+    sendButton.addEventListener('click', () => sendMessage());
+    chatInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') sendMessage();
     });
-    
-    // New chat button
     newChatButton.addEventListener('click', startNewChat);
-    
-    // Theme toggle
-    themeToggle.addEventListener('click', toggleTheme);
-    
-    // Keyboard shortcut for theme toggle (Ctrl/Cmd + Shift + T)
-    document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'T') {
-            e.preventDefault();
-            toggleTheme();
-        }
-    });
-    
-    // Suggested questions
-    document.querySelectorAll('.suggested-item').forEach(button => {
-        button.addEventListener('click', (e) => {
-            const question = e.target.getAttribute('data-question');
-            chatInput.value = question;
-            sendMessage();
-        });
+
+    // Frequent questions: clicking one asks it
+    document.querySelectorAll('.faq-item').forEach((button) => {
+        button.addEventListener('click', () => sendMessage(button.dataset.question));
     });
 }
 
+// ------------------------------------------------------------------ chat ---
 
-// Chat Functions
-async function sendMessage() {
-    const query = chatInput.value.trim();
+async function sendMessage(text) {
+    const query = (text ?? chatInput.value).trim();
     if (!query) return;
 
-    // Disable input
     chatInput.value = '';
-    chatInput.disabled = true;
-    sendButton.disabled = true;
+    setBusy(true);
+    welcome.classList.add('compact');  // hide the FAQ once the chat starts
 
-    // Add user message
     addMessage(query, 'user');
-
-    // Add loading message - create a unique container for it
-    const loadingMessage = createLoadingMessage();
-    chatMessages.appendChild(loadingMessage);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+    const typing = addTyping();
 
     try {
         const response = await fetch(`${API_URL}/query`, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                query: query,
-                session_id: currentSessionId
-            })
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: query, session_id: currentSessionId }),
         });
-
         if (!response.ok) throw new Error('No se ha podido obtener respuesta');
 
         const data = await response.json();
-        
-        // Update session ID if new
-        if (!currentSessionId) {
-            currentSessionId = data.session_id;
-        }
+        if (!currentSessionId) currentSessionId = data.session_id;
 
-        // Replace loading message with response
-        loadingMessage.remove();
+        typing.remove();
         addMessage(data.answer, 'assistant', data.sources);
-
     } catch (error) {
-        // Replace loading message with error
-        loadingMessage.remove();
-        addMessage(`Error: ${error.message}`, 'assistant');
+        typing.remove();
+        addMessage(
+            'Lo siento, ahora mismo no puedo responder. Inténtalo de nuevo en unos segundos.',
+            'assistant',
+            null,
+            true
+        );
+        console.error(error);
     } finally {
-        chatInput.disabled = false;
-        sendButton.disabled = false;
+        setBusy(false);
         chatInput.focus();
     }
 }
 
-function createLoadingMessage() {
-    const messageDiv = document.createElement('div');
-    messageDiv.className = 'message assistant';
-    messageDiv.innerHTML = `
-        <div class="message-content">
-            <div class="loading">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    `;
-    return messageDiv;
+function setBusy(busy) {
+    chatInput.disabled = busy;
+    sendButton.disabled = busy;
+    document.querySelectorAll('.faq-item').forEach((b) => (b.disabled = busy));
 }
 
-function addMessage(content, type, sources = null, sourceLinks = null, isWelcome = false) {
-    const messageId = Date.now();
-    const messageDiv = document.createElement('div');
-    messageDiv.className = `message ${type}${isWelcome ? ' welcome-message' : ''}`;
-    messageDiv.id = `message-${messageId}`;
-    
-    // Convert markdown to HTML for assistant messages
-    const displayContent = type === 'assistant' ? marked.parse(content) : escapeHtml(content);
-    
-    let html = `<div class="message-content">${displayContent}</div>`;
-    
-    if (sources && sources.length > 0) {
-        // Create sources with clickable links when available
-        const sourcesHtml = sources.map((source, index) => {
-            const link = sourceLinks && sourceLinks[index];
-            if (link) {
-                return `<a href="${link}" target="_blank" class="source-link">${escapeHtml(source)}</a>`;
-            } else {
-                return escapeHtml(source);
-            }
-        }).join(', ');
-        
-        html += `
-            <details class="sources-collapsible">
-                <summary class="sources-header">Fuentes</summary>
-                <div class="sources-content">${sourcesHtml}</div>
-            </details>
-        `;
+function addMessage(content, type, sources = null, isError = false) {
+    const message = document.createElement('div');
+    message.className = `message ${type}${isError ? ' error' : ''}`;
+
+    if (type === 'assistant') {
+        const avatar = document.createElement('img');
+        avatar.src = AVATAR;
+        avatar.alt = '';
+        avatar.className = 'message-avatar';
+        message.appendChild(avatar);
     }
-    
-    messageDiv.innerHTML = html;
-    chatMessages.appendChild(messageDiv);
+
+    const body = document.createElement('div');
+    body.className = 'message-body';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'message-content';
+    if (type === 'assistant') {
+        // The answer is Markdown; sanitize it before showing it
+        bubble.innerHTML = DOMPurify.sanitize(marked.parse(content));
+        formatTables(bubble);
+        if (bubble.querySelector('.table-cards')) message.classList.add('has-table-cards');
+    } else {
+        bubble.textContent = content;
+    }
+    body.appendChild(bubble);
+
+    /*if (sources && sources.length > 0) {
+        const details = document.createElement('details');
+        details.className = 'sources';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Fuentes';
+        const list = document.createElement('div');
+        list.className = 'sources-content';
+        list.textContent = sources.join(' · ');
+        details.append(summary, list);
+        body.appendChild(details);
+    }*/
+
+    message.appendChild(body);
+    chatMessages.appendChild(message);
+    scrollToBottom();
+    return message;
+}
+
+function formatTables(container) {
+    container.querySelectorAll('table').forEach((table) => {
+        if (table.parentElement.closest('table')) return;
+
+        const headers = table.tHead?.rows.length === 1
+            ? Array.from(table.tHead.rows[0].cells)
+            : [];
+        const rows = table.tBodies.length === 1
+            ? Array.from(table.tBodies[0].rows)
+            : [];
+        const simple = headers.length > 0 && rows.length > 0
+            && !table.caption && !table.tFoot && !table.querySelector('table')
+            && Array.from(table.children).every((child) =>
+                child === table.tHead || child === table.tBodies[0])
+            && headers.every((cell) =>
+                cell.tagName === 'TH' && cell.colSpan === 1 && cell.rowSpan === 1)
+            && rows.every((row) =>
+                row.cells.length === headers.length
+                && Array.from(row.cells).every((cell) =>
+                    cell.colSpan === 1 && cell.rowSpan === 1));
+
+        if (!simple) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'table-scroll';
+            wrapper.tabIndex = 0;
+            wrapper.setAttribute('role', 'region');
+            wrapper.setAttribute('aria-label', 'Tabla desplazable');
+            table.replaceWith(wrapper);
+            wrapper.appendChild(table);
+            return;
+        }
+
+        const headerNames = headers.map((header) => header.textContent
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase());
+        const priceIndex = headerNames.findIndex((name, index) =>
+            index > 0 && /^precio(?:\b|$)/.test(name));
+        const availabilityIndex = headerNames.findIndex((name, index) =>
+            index > 0 && /^(?:disponibilidad|stock|existencias)(?:\b|$)/.test(name));
+        const cards = document.createElement('div');
+        cards.className = 'table-cards';
+
+        rows.forEach((row) => {
+            const card = document.createElement('div');
+            card.className = 'table-card';
+            const title = document.createElement('div');
+            title.className = 'table-card-title';
+            title.append(...Array.from(row.cells[0].childNodes));
+            const titleLabel = document.createElement('div');
+            titleLabel.className = 'table-card-label';
+            if (/^(nombre(?: del producto)?|producto)$/.test(headerNames[0])) {
+                titleLabel.classList.add('table-card-label-hidden');
+            }
+            titleLabel.append(...Array.from(headers[0].childNodes, (node) => node.cloneNode(true)));
+            card.append(titleLabel, title);
+
+            const remaining = [];
+            Array.from(row.cells).slice(1).forEach((cell, offset) => {
+                const index = offset + 1;
+                const field = document.createElement('div');
+                field.className = 'table-card-field';
+                const label = document.createElement('div');
+                label.className = 'table-card-label';
+                if (index === priceIndex && /^precio(?:\s*\(€\))?$/.test(headerNames[index])) {
+                    label.classList.add('table-card-label-hidden');
+                }
+                label.append(...Array.from(headers[index].childNodes, (node) => node.cloneNode(true)));
+                const value = document.createElement('div');
+                value.className = 'table-card-value';
+                value.append(...Array.from(cell.childNodes));
+                if (index === priceIndex && /\(€\)/.test(headerNames[index])
+                    && value.textContent.trim() && !value.textContent.includes('€')) {
+                    value.append(' €');
+                }
+                field.append(label, value);
+
+                if (index === priceIndex || index === availabilityIndex) {
+                    field.classList.add(index === priceIndex ? 'table-card-price' : 'table-card-availability');
+                    card.appendChild(field);
+                } else {
+                    remaining.push(field);
+                }
+            });
+
+            if (remaining.length) {
+                const details = document.createElement('details');
+                details.className = 'table-card-details';
+                const summary = document.createElement('summary');
+                const summaryLabel = document.createElement('span');
+                summaryLabel.className = 'table-card-details-label';
+                summaryLabel.textContent = 'Ver detalles';
+                summary.appendChild(summaryLabel);
+                const availability = card.querySelector('.table-card-availability');
+                if (availability) summary.appendChild(availability);
+                const fields = document.createElement('div');
+                fields.className = 'table-card-fields';
+                fields.append(...remaining);
+                details.append(summary, fields);
+                card.appendChild(details);
+            }
+            cards.appendChild(card);
+        });
+        table.replaceWith(cards);
+    });
+}
+
+function addTyping() {
+    const message = document.createElement('div');
+    message.className = 'message assistant';
+    message.innerHTML = `
+        <img src="${AVATAR}" alt="" class="message-avatar">
+        <div class="message-body">
+            <div class="message-content" aria-label="Furni está escribiendo">
+                <div class="typing"><span></span><span></span><span></span></div>
+            </div>
+        </div>`;
+    chatMessages.appendChild(message);
+    scrollToBottom();
+    return message;
+}
+
+function scrollToBottom() {
     chatMessages.scrollTop = chatMessages.scrollHeight;
-    
-    return messageId;
 }
 
-// Helper function to escape HTML for user messages
-function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-}
-
-// Removed removeMessage function - no longer needed since we handle loading differently
+// -------------------------------------------------------------- new chat ---
 
 async function startNewChat() {
-    // Clear the current session on backend if exists
     if (currentSessionId) {
         try {
             await fetch(`${API_URL}/clear-session`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    session_id: currentSessionId
-                })
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ session_id: currentSessionId }),
             });
         } catch (error) {
             console.error('Error clearing session:', error);
-            // Continue with frontend cleanup even if backend fails
         }
     }
-    
-    // Clear frontend state and UI
-    await createNewSession();
-}
-
-async function createNewSession() {
     currentSessionId = null;
-    chatMessages.innerHTML = '';
+
+    // Remove the conversation but keep the welcome (Furni + FAQ)
+    chatMessages.querySelectorAll('.message').forEach((m) => m.remove());
+    welcome.classList.remove('compact');
     chatInput.value = '';
-    chatInput.disabled = false;
-    sendButton.disabled = false;
-    addMessage('¡Hola! Soy el asistente de Furniro. Puedo ayudarte con nuestros productos, envíos y pedidos. ¿En qué te ayudo?', 'assistant', null, null, true);
-}
-
-// Load course statistics
-async function loadCourseStats() {
-    try {
-        console.log('Loading course stats...');
-        const response = await fetch(`${API_URL}/catalog`);
-        if (!response.ok) throw new Error('Failed to load catalog stats');
-        
-        const data = await response.json();
-        console.log('Course data received:', data);
-        
-        // Update stats in UI
-        if (totalCourses) {
-            totalCourses.textContent = data.products;
-        }
-        
-        // Update course titles
-        if (courseTitles) {
-            if (data.categories && data.categories.length > 0) {
-                courseTitles.innerHTML = data.categories
-                    .map(title => `<div class="course-title-item">${escapeHtml(title)}</div>`)
-                    .join('');
-            } else {
-                courseTitles.innerHTML = '<span class="no-courses">Sin productos</span>';
-            }
-        }
-        
-    } catch (error) {
-        console.error('Error loading course stats:', error);
-        // Set default values on error
-        if (totalCourses) {
-            totalCourses.textContent = '0';
-        }
-        if (courseTitles) {
-            courseTitles.innerHTML = '<span class="error">No se ha podido cargar el catálogo</span>';
-        }
-    }
-}
-
-// Theme Functions
-function initializeTheme() {
-    // Get saved theme preference or default to dark
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    setTheme(savedTheme);
-}
-
-function toggleTheme() {
-    const currentTheme = document.documentElement.getAttribute('data-theme');
-    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-}
-
-function setTheme(theme) {
-    if (theme === 'light') {
-        document.documentElement.setAttribute('data-theme', 'light');
-        themeToggle.setAttribute('aria-label', 'Switch to dark theme');
-    } else {
-        document.documentElement.removeAttribute('data-theme');
-        themeToggle.setAttribute('aria-label', 'Switch to light theme');
-    }
-    
-    // Save theme preference
-    localStorage.setItem('theme', theme);
+    setBusy(false);
+    chatInput.focus();
 }
